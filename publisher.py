@@ -32,11 +32,12 @@ def ocr_last_frames(path):
     return " ".join(texts)
 
 def check_item(it, path):
-    cap = it["caption"].lower()
-    for b in BAD_TEXT:
-        if b in cap: die(f"banned text '{b}' in caption of {it['file']}")
-    if "63927 71476" not in it["caption"] and "6392771476" not in it["caption"]:
-        die(f"caption of {it['file']} lacks the public number 63927 71476")
+    caps = [it["caption"]] + list(it.get("per_platform_caption", {}).values())
+    for c in caps:
+        for b in BAD_TEXT:
+            if b in c.lower(): die(f"banned text '{b}' in caption of {it['file']}")
+        if "63927 71476" not in c and "6392771476" not in c:
+            die(f"a caption of {it['file']} lacks the public number 63927 71476")
     if not os.path.exists(path): die(f"missing file {path}")
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
     if it.get("sha256") != sha: die(f"sha256 mismatch for {it['file']} (file changed after approval)")
@@ -74,6 +75,8 @@ def fb(url, cap, tok, page_id):
 def main():
     q = json.load(open("queue.json")); posted = json.load(open("posted.json")) if os.path.exists("posted.json") else {}
     tok = os.environ.get("META_TOKEN"); ig_id = os.environ.get("IG_ID", "17841472215305990"); page = os.environ.get("PAGE_ID", "1408297795709670")
+    if ig_id != "17841472215305990": die("IG_ID is not the Aviral Instagram account (refusing to run)")
+    if page != "1408297795709670": die("PAGE_ID is not the Aviral Facebook Page (refusing to run)")
     if not DRY and not tok: die("META_TOKEN secret missing")
     if not DRY and not in_daytime(): die(f"outside daytime window (IST {now_ist():%H:%M})")
     done = 0
@@ -82,17 +85,19 @@ def main():
         due = dt.datetime.fromisoformat(it["publish_after_ist"]).replace(tzinfo=IST) if "publish_after_ist" in it else now_ist()
         if due > now_ist(): continue
         for plat in it.get("platforms", ["ig", "fb"]):
+            if plat not in ("ig", "fb"): continue      # yt/threads/etc. are not published by this script yet
             if f"{key}:{plat}" in posted: continue
             if done >= MAX_PER_RUN: print("per-run cap reached"); break
             print(f"{'DRY-RUN ' if DRY else ''}{key} -> {plat}")
             check_item(it, os.path.join("approved", key))
             if DRY: continue
             url = BASE + urllib.parse.quote(key)
-            pid = ig(url, it["caption"], tok, ig_id) if plat == "ig" else fb(url, it["caption"], tok, page)
+            cap = it.get("per_platform_caption", {}).get(plat, it["caption"])
+            pid = ig(url, cap, tok, ig_id) if plat == "ig" else fb(url, cap, tok, page)
             posted[f"{key}:{plat}"] = {"id": pid, "at_ist": now_ist().isoformat(timespec="seconds")}
             json.dump(posted, open("posted.json", "w"), indent=1)
             with open("posted_log.csv", "a", newline="") as f:
-                csv.writer(f).writerow([now_ist().date(), f"{now_ist():%H:%M}", plat, key, pid, it["caption"][:80].replace("\n", " ")])
+                csv.writer(f).writerow([now_ist().date(), f"{now_ist():%H:%M}", plat, key, pid, cap[:80].replace("\n", " ")])
             done += 1
     print("done", done, "dry" if DRY else "live")
 
