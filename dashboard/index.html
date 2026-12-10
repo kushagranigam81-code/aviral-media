@@ -34,7 +34,7 @@ a{color:var(--gold)}.hide{display:none}.prog{height:6px;background:var(--card2);
 <nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
 <script>
 const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube Shorts','--yt'],threads:['Threads','--th'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],wa:['WhatsApp Channel','--wa']};
-const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],yt:['wait','Semi','1 Short a day via Windsor trial; own route pending Google review'],threads:['off','Planned','Next stage, needs its own login'],x:['off','Planned','To check: posting may cost money'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
+const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],yt:['wait','In review','Connected. Google review sent 10 Dec; no videos queued yet'],threads:['off','Planned','Next stage, needs its own login'],x:['off','Planned','To check: posting may cost money'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
 const LINK={fb:'https://www.facebook.com/profile.php?id=61596782024822',ig:'https://www.instagram.com/aviral.infratech/',yt:'https://studio.youtube.com'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),T=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'');
@@ -48,7 +48,7 @@ function model(D){
  for(const i of D.qy||[]) items.push({id:i.id,key:i.id,p:'yt',at:i.publish_at||i.upload_after_ist,kind:'short',title:i.id});
  const log=(D.log||'').trim().split('\n').filter(Boolean).map(l=>{const c=l.split(',');return{date:c[0],time:c[1],p:c[2],id:c[3],post:c[4],cap:c.slice(5).join(',')}}).reverse();
  const n=nowIst(),today=isoI(n).slice(0,10);
- for(const it of items){const got=posted[it.key];it.st=got?'posted':((it.at||'')<isoI(n)?(n.getUTCHours()>=15?'missed':'due'):'scheduled')}
+ for(const it of items){const got=posted[it.key];it.st=got?'posted':((it.at||'')<isoI(n)?(n.getUTCHours()>=21?'missed':'due'):'scheduled')}
  return{items,log,today,n,posted};
 }
 function streak(M){let s=0,d=new Date(M.n);const days=new Set(M.log.map(l=>l.date));for(let i=0;i<60;i++){const k=d.toISOString().slice(0,10);if(days.has(k))s++;else if(i>0)break;d=new Date(d-864e5)}return s}
@@ -80,7 +80,8 @@ function render(D){
   const di=M.items.filter(i=>(i.at||'').slice(0,10)===d).sort((x,y)=>(x.at||'').localeCompare(y.at||''));
   const dl=k<=0?M.log.filter(l=>l.date===d):[];
   const label=new Date(d+'T00:00:00Z').toUTCString().slice(0,11);
-  c+=`<div class="day ${k===0?'today':''}"><h3>${k===0?'Today · ':''}${label}</h3>`+(di.map(i=>`<div class="chip"><span class="dot" style="background:var(${PL[i.p]?.[1]||'--off'})"></span><span class="grow">${esc(i.title)}</span><span class="mut">${esc((i.at||'').slice(11))}</span><span class="pill ${{posted:'ok',scheduled:'wait',due:'wait',missed:'bad'}[i.st]}">${i.st}</span></div>`).join('')||'<div class="mut">–</div>')+`</div>`}
+  const rows=di.concat(dl.filter(l=>!di.some(i=>i.key===l.id+':'+l.p||(i.p===l.p&&i.id===l.id))).map(l=>({p:l.p,title:l.id,at:l.date+'T'+l.time,st:'posted'})));
+  c+=`<div class="day ${k===0?'today':''}"><h3>${k===0?'Today · ':''}${label}</h3>`+(rows.map(i=>`<div class="chip"><span class="dot" style="background:var(${PL[i.p]?.[1]||'--off'})"></span><span class="grow">${esc(i.title)}</span><span class="mut">${esc((i.at||'').slice(11))}</span><span class="pill ${{posted:'ok',scheduled:'wait',due:'wait',missed:'bad'}[i.st]}">${i.st}</span></div>`).join('')||'<div class="mut">–</div>')+`</div>`}
  document.getElementById('v-cal').innerHTML='<h2>Calendar (IST)</h2>'+c;
  // activity
  const hrs=Array(24).fill(0);M.log.forEach(l=>{const h=parseInt((l.time||'').split(':')[0]);if(h>=0)hrs[h]++});const mx=Math.max(1,...hrs);
