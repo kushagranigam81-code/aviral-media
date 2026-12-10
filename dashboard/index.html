@@ -1,48 +1,97 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Aviral publishing desk</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#111214"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aviral Posts">
+<title>Aviral Post Command Central</title>
 <style>
-:root{--bg:#0f1014;--card:#171920;--gold:#c8a45a;--text:#f3efe6;--mut:#9a9a94;--ok:#6fcf97;--bad:#eb5757;--wait:#e2b93b}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;padding:16px;max-width:980px;margin:auto}
-h1{font-family:Georgia,serif;color:var(--gold);margin:8px 0 2px}h2{font-size:16px;color:var(--gold);margin:22px 0 8px}
-.card{background:var(--card);border:1px solid #2a2c35;border-radius:10px;padding:10px 12px;margin:6px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.pill{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#111}.ok{background:var(--ok)}.bad{background:var(--bad)}.wait{background:var(--wait)}.off{background:#555;color:#eee}
-.mut{color:var(--mut);font-size:13px}.grow{flex:1;min-width:200px}a{color:var(--gold)}
-</style></head><body>
-<h1>Aviral publishing desk</h1><div class="mut" id="stamp">Loading…</div>
-<h2>Needs attention</h2><div id="alerts"></div>
-<h2>Queue and calendar (IST)</h2><div id="queue"></div>
-<h2>Posted</h2><div id="posted"></div>
-<h2>Accounts</h2><div id="accounts"></div>
+:root{--bg:#111214;--card:#181a1e;--card2:#1f2227;--line:#2c2f36;--gold:#C2A063;--ivory:#FAF7F1;--grey:#AAA8A0;--ok:#7bd88f;--wait:#e6c25a;--bad:#ef6a6a;--off:#6b6d73;--fb:#5b8def;--ig:#e1306c;--yt:#ff4e45;--th:#aaa;--pin:#e60023;--li:#2f7fd1;--x:#ccc;--gbp:#4caf50;--wa:#25d366}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ivory);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+.wrap{max-width:760px;margin:auto;padding:14px 14px 0}
+header{display:flex;align-items:center;gap:12px;padding:10px 0 4px}header img{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold)}
+h1{font:700 20px Georgia,serif;margin:0;color:var(--gold)}.sub{color:var(--grey);font-size:12px}
+button.r{margin-left:auto;background:none;border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:6px 12px;font-size:13px}
+h2{font:700 15px Georgia,serif;color:var(--gold);margin:20px 0 8px;letter-spacing:.3px}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}.stat b{display:block;font:700 26px Georgia,serif}.stat span{font-size:11px;color:var(--grey)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:150px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;color:#111}.ok{background:var(--ok)}.wait{background:var(--wait)}.bad{background:var(--bad)}.off{background:var(--off);color:#eee}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.mut{color:var(--grey);font-size:12.5px}.big{font:700 22px Georgia,serif}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.kv div{background:var(--card2);border-radius:10px;padding:8px;text-align:center}.kv b{display:block;font-size:17px}.kv span{font-size:11px;color:var(--grey)}
+.day{border-left:2px solid var(--line);margin:0 0 10px 6px;padding-left:12px}.day h3{margin:0 0 4px;font-size:13px;color:var(--ivory)}.today h3{color:var(--gold)}
+.chip{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:6px}.bars i{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}.bars i.z{background:var(--line)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c0d0f;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 max(6px,env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--grey);font-size:11px;padding:6px 14px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button b{font-size:19px}nav button.on{color:var(--gold)}
+a{color:var(--gold)}.hide{display:none}.prog{height:6px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--gold)}
+.install{display:none;margin:8px 0}.install button{width:100%;background:var(--gold);color:#111;border:0;border-radius:12px;padding:11px;font-weight:700}
+</style></head><body><div class="wrap">
+<header><img src="icon-192.png" alt=""><div><h1>Post Command Central</h1><div class="sub" id="stamp">Loading…</div></div><button class="r" onclick="load()">↻ Refresh</button></header>
+<div class="install" id="inst"><button id="instBtn">⬇ Install this app on your phone / laptop</button></div>
+<section id="v-today"></section><section id="v-acc" class="hide"></section><section id="v-cal" class="hide"></section><section id="v-act" class="hide"></section>
+</div>
+<nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
 <script>
-const J=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-const T=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'');
-const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-(async()=>{
- const base='../';
- const [qr,qp,pr,pp,log]=await Promise.all([J(base+'queue.json'),J(base+'queue_posts.json'),J(base+'posted.json'),J(base+'posted_posts.json'),T(base+'posted_log.csv')]);
- const posted=Object.assign({},pr||{},pp||{});
- const items=[...(qr||[]).map(i=>({...i,id:i.id||i.file,kind:'reel'})),...(qp||[]).map(i=>({...i,kind:i.type}))];
- const now=new Date(Date.now()+5.5*3600e3);
- const nowIst=now.toISOString().slice(0,16);
- const rows=[],alerts=[];
- items.sort((a,b)=>(a.publish_after_ist||'').localeCompare(b.publish_after_ist||''));
- for(const it of items){
-  for(const p of (it.platforms||[])){
-   if(!['ig','fb'].includes(p)) {rows.push([it,p,'manual','off']);continue;}
-   const key=(it.kind==='reel'?it.file:it.id)+':'+p; const got=posted[key];
-   let st='scheduled',cls='wait';
-   if(got){st='posted';cls='ok'}
-   else if((it.publish_after_ist||'')<nowIst){
-     const late=now.getUTCHours()>=15; st=late?'MISSED today':'due, retrying';cls=late?'bad':'wait';
-     if(late)alerts.push(`${it.id} (${p}) did not post today`);
-   }
-   rows.push([it,p,st,cls]);
-  }}
- document.getElementById('queue').innerHTML=rows.map(([it,p,st,cls])=>`<div class="card"><span class="pill ${cls}">${st}</span><div class="grow"><b>${esc(it.id)}</b> <span class="mut">${esc(it.kind)} → ${p.toUpperCase()}</span><br><span class="mut">${esc((it.publish_after_ist||'now').replace('T',' '))} IST · ${esc(it.keyword||'')}</span></div></div>`).join('')||'<div class="mut">Queue empty</div>';
- document.getElementById('alerts').innerHTML=alerts.length?alerts.map(a=>`<div class="card"><span class="pill bad">alert</span> ${esc(a)}</div>`).join(''):'<div class="card"><span class="pill ok">all good</span> nothing missed</div>';
- const lines=log.trim().split('\n').filter(Boolean).reverse().slice(0,40);
- document.getElementById('posted').innerHTML=lines.map(l=>{const c=l.split(',');return `<div class="card"><span class="pill ok">${esc(c[2])}</span><div class="grow">${esc(c[3])}<br><span class="mut">${esc(c[0])} ${esc(c[1])} · id ${esc(c[4])}</span></div></div>`}).join('')||'<div class="mut">Nothing posted yet</div>';
- document.getElementById('accounts').innerHTML=[['Facebook Page (Aviral): reels, photos, carousels, text, stories','ok','automatic'],['Instagram aviral.infratech: reels, photos, carousels, stories','ok','automatic'],['YouTube Shorts','off','YouTube Studio scheduling (laptop)'],['Threads / LinkedIn / Pinterest / GBP / X','off','later stages'],['WhatsApp Channel','off','manual (no posting API)']].map(a=>`<div class="card"><span class="pill ${a[1]}">${a[2]}</span> ${a[0]}</div>`).join('');
- document.getElementById('stamp').textContent='Updated '+now.toISOString().slice(0,16).replace('T',' ')+' IST · refreshes when you reload';
-})();
+const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube Shorts','--yt'],threads:['Threads','--th'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],wa:['WhatsApp Channel','--wa']};
+const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],yt:['wait','Semi','1 Short a day via Windsor trial; own route pending Google review'],threads:['off','Planned','Next stage, needs its own login'],x:['off','Planned','To check: posting may cost money'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
+const LINK={fb:'https://www.facebook.com/profile.php?id=61596782024822',ig:'https://www.instagram.com/aviral.infratech/',yt:'https://studio.youtube.com'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),T=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'');
+const nowIst=()=>new Date(Date.now()+5.5*3600e3), isoI=d=>d.toISOString().slice(0,16);
+function rel(iso){if(!iso)return'never';const a=new Date(iso+'+05:30'),m=Math.round((Date.now()-a)/60000);if(m<-60*24)return'in '+Math.round(-m/1440)+' d';if(m<0)return'in '+Math.round(-m/60*10)/10+' h';if(m<60)return m+' min ago';if(m<1440)return Math.round(m/60)+' h ago';return Math.round(m/1440)+' d ago'}
+function model(D){
+ const posted=Object.assign({},D.pr||{},D.pp||{},D.py||{});
+ const items=[];
+ for(const i of D.qr||[]) for(const p of i.platforms||[]) items.push({id:i.id||i.file,key:i.file+':'+p,p,at:i.publish_after_ist,kind:'reel',title:i.id||i.file});
+ for(const i of D.qp||[]) for(const p of i.platforms||[]) items.push({id:i.id,key:i.id+':'+p,p,at:i.publish_after_ist,kind:i.type,title:i.id});
+ for(const i of D.qy||[]) items.push({id:i.id,key:i.id,p:'yt',at:i.publish_at||i.upload_after_ist,kind:'short',title:i.id});
+ const log=(D.log||'').trim().split('\n').filter(Boolean).map(l=>{const c=l.split(',');return{date:c[0],time:c[1],p:c[2],id:c[3],post:c[4],cap:c.slice(5).join(',')}}).reverse();
+ const n=nowIst(),today=isoI(n).slice(0,10);
+ for(const it of items){const got=posted[it.key];it.st=got?'posted':((it.at||'')<isoI(n)?(n.getUTCHours()>=15?'missed':'due'):'scheduled')}
+ return{items,log,today,n,posted};
+}
+function streak(M){let s=0,d=new Date(M.n);const days=new Set(M.log.map(l=>l.date));for(let i=0;i<60;i++){const k=d.toISOString().slice(0,10);if(days.has(k))s++;else if(i>0)break;d=new Date(d-864e5)}return s}
+function render(D){
+ const M=model(D),n=M.n,st=D.stats||{};
+ const tp=M.log.filter(l=>l.date===M.today).length,sch=M.items.filter(i=>(i.at||'').slice(0,10)===M.today&&i.st==='scheduled').length,mis=M.items.filter(i=>i.st==='missed').length;
+ const next=M.items.filter(i=>i.st==='scheduled'||i.st==='due').sort((a,b)=>(a.at||'').localeCompare(b.at||''))[0];
+ let h=`<div class="hero"><div class="stat"><b>${tp}</b><span>posted today</span></div><div class="stat"><b>${sch}</b><span>coming today</span></div><div class="stat"><b style="color:${mis?'var(--bad)':'var(--ok)'}">${mis}</b><span>missed</span></div><div class="stat"><b>${streak(M)}🔥</b><span>day streak</span></div></div>`;
+ h+=`<h2>Next up</h2>`+(next?`<div class="card row"><span class="dot" style="background:var(${PL[next.p]?.[1]||'--off'})"></span><div class="grow"><div class="big">${esc(next.title)}</div><div class="mut">${esc(PL[next.p]?.[0]||next.p)} · ${esc((next.at||'').replace('T',' '))} IST · ${rel(next.at)}</div></div><span class="pill ${next.st==='due'?'wait':'ok'}">${next.st==='due'?'retrying':'scheduled'}</span></div>`:'<div class="card mut">Nothing queued: ask Growth HQ to add reels.</div>');
+ const alerts=[];if(mis)alerts.push(mis+' post(s) missed today');const qDays=new Set(M.items.filter(i=>i.st==='scheduled').map(i=>(i.at||'').slice(0,10)));
+ for(let k=1;k<=4;k++){const d=new Date(n.getTime()+k*864e5).toISOString().slice(0,10);if(!qDays.has(d))alerts.push('No post queued for '+d)}
+ h+=`<h2>Needs attention</h2>`+(alerts.length?alerts.map(a=>`<div class="card row"><span class="pill bad">!</span> ${esc(a)}</div>`).join(''):'<div class="card row"><span class="pill ok">all good</span> every day is covered</div>');
+ const fbF=st.fb?.followers_count??st.fb?.fan_count,igF=st.ig?.followers_count;
+ h+=`<h2>Audience</h2><div class="kv"><div><b>${fbF??'–'}</b><span>Facebook followers</span></div><div><b>${igF??'–'}</b><span>Instagram followers</span></div><div><b>${st.ig?.media_count??'–'}</b><span>Instagram posts</span></div></div>`;
+ document.getElementById('v-today').innerHTML=h;
+ // accounts
+ let a='';for(const p of Object.keys(PL)){
+  const mine=M.log.filter(l=>l.p===p),its=M.items.filter(i=>i.p===p),nx=its.filter(i=>i.st==='scheduled'||i.st==='due').sort((x,y)=>(x.at||'').localeCompare(y.at||''))[0],last=mine[0];
+  const mode=MODE[p];const fol=p==='fb'?fbF:p==='ig'?igF:null;
+  a+=`<div class="card"><div class="row"><span class="dot" style="background:var(${PL[p][1]})"></span><b class="grow">${PL[p][0]}</b><span class="pill ${mode[0]}">${esc(mode[1])}</span></div><div class="mut">${esc(mode[2])}</div>
+  <div class="kv"><div><b>${fol??'–'}</b><span>followers</span></div><div><b>${mine.length}</b><span>posts sent</span></div><div><b>${its.filter(i=>i.st==='scheduled').length}</b><span>scheduled</span></div></div>
+  <div class="mut" style="margin-top:8px">Last: ${last?esc(last.date+' '+last.time+' · '+last.id):'none yet'} · Next: ${nx?esc((nx.at||'').replace('T',' ')+' · '+nx.title):'none'}</div>
+  ${LINK[p]?`<div style="margin-top:6px"><a href="${LINK[p]}" target="_blank" rel="noopener">Open ${PL[p][0]} ↗</a></div>`:''}
+  ${p==='ig'&&st.ig_posts?.length?`<div class="mut" style="margin-top:8px">Latest posts</div>`+st.ig_posts.slice(0,5).map(x=>`<div class="chip"><span class="grow">${esc((x.timestamp||'').slice(0,10))} · ${esc(x.media_product_type||'')}</span><span>👁 ${x.views??'–'}</span><span>⌖ ${x.reach??'–'}</span><span>🔖 ${x.saved??'–'}</span><span>↗ ${x.shares??'–'}</span></div>`).join(''):''}
+  ${p==='fb'&&st.fb_insights?.page_media_view!=null?`<div class="mut" style="margin-top:8px">Last 28 days: ${st.fb_insights.page_media_view} content views · ${st.fb_insights.page_total_media_view_unique??'–'} people reached</div>`:''}</div>`}
+ document.getElementById('v-acc').innerHTML=a;
+ // calendar
+ let c='';for(let k=-3;k<=14;k++){const d=new Date(n.getTime()+k*864e5).toISOString().slice(0,10);
+  const di=M.items.filter(i=>(i.at||'').slice(0,10)===d).sort((x,y)=>(x.at||'').localeCompare(y.at||''));
+  const dl=k<=0?M.log.filter(l=>l.date===d):[];
+  const label=new Date(d+'T00:00:00Z').toUTCString().slice(0,11);
+  c+=`<div class="day ${k===0?'today':''}"><h3>${k===0?'Today · ':''}${label}</h3>`+(di.map(i=>`<div class="chip"><span class="dot" style="background:var(${PL[i.p]?.[1]||'--off'})"></span><span class="grow">${esc(i.title)}</span><span class="mut">${esc((i.at||'').slice(11))}</span><span class="pill ${{posted:'ok',scheduled:'wait',due:'wait',missed:'bad'}[i.st]}">${i.st}</span></div>`).join('')||'<div class="mut">–</div>')+`</div>`}
+ document.getElementById('v-cal').innerHTML='<h2>Calendar (IST)</h2>'+c;
+ // activity
+ const hrs=Array(24).fill(0);M.log.forEach(l=>{const h=parseInt((l.time||'').split(':')[0]);if(h>=0)hrs[h]++});const mx=Math.max(1,...hrs);
+ let v=`<h2>When we post</h2><div class="card"><div class="bars">${hrs.map(x=>`<i class="${x?'':'z'}" style="height:${Math.max(3,x/mx*100)}%"></i>`).join('')}</div><div class="mut" style="display:flex;justify-content:space-between"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div></div><h2>Everything posted</h2>`;
+ v+=M.log.slice(0,60).map(l=>`<div class="chip"><span class="dot" style="background:var(${PL[l.p]?.[1]||'--off'})"></span><span class="grow">${esc(l.id)}<br><span class="mut">${esc(l.date)} ${esc(l.time)} · ${esc(PL[l.p]?.[0]||l.p)}</span></span><span class="pill ok">live</span></div>`).join('')||'<div class="card mut">Nothing posted yet</div>';
+ document.getElementById('v-act').innerHTML=v;
+ document.getElementById('stamp').textContent='Updated '+isoI(n).replace('T',' ')+' IST'+(st.updated?' · stats '+st.updated.slice(0,16).replace('T',' '):'');
+}
+async function load(){const b='../',[qr,qp,qy,pr,pp,py,log,stats]=await Promise.all([J(b+'queue.json'),J(b+'queue_posts.json'),J(b+'queue_youtube.json'),J(b+'posted.json'),J(b+'posted_posts.json'),J(b+'posted_youtube.json'),T(b+'posted_log.csv'),J(b+'stats.json')]);render({qr,qp,qy,pr,pp,py,log,stats})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','acc','cal','act'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hide',v!==b.dataset.v));scrollTo(0,0)});
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;inst.style.display='block'});instBtn.onclick=()=>ip&&ip.prompt();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+load();setInterval(load,300000);
 </script></body></html>
