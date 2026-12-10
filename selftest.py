@@ -137,4 +137,71 @@ rec(metas[1]["status"]["privacyStatus"] == "public" and "publishAt" not in metas
 json.dump([yt], open("queue_youtube.json", "w")); Y.DRY = True; code, out = run(Y.main)
 rec(code is None and "DRY-RUN upload yt1" in out, "the YouTube dry run picks up a due Short")
 
+print("== 5. New post from the app (nothing is posted) ==")
+import intake as N, notify as A
+urllib.request.urlopen = no_network
+os.chdir(tempfile.mkdtemp()); json.dump([], open("queue.json", "w")); json.dump([], open("queue_posts.json", "w"))
+NOW = dt.datetime(2026, 12, 11, 10, 0, tzinfo=P.IST)
+GOOD = "Plot ke kagaz check karein. WhatsApp +91 63927 71476."
+URL = "https://github.com/user-attachments/assets/abc-123"
+def issue(cap=GOOD, plats="fb, ig", when="2026-12-12 12:30", test="no", url=URL, who="kushagranigam81-code", n=7):
+    body = f"platforms: {plats}\nwhen: {when}\ntest: {test}\n--- caption ---\n{cap}\n--- end caption ---\nAdd your photo or video below this line:\n" + (f"![x]({url})" if url else "")
+    return {"number": n, "user": {"login": who}, "body": body.replace("\n", "\r\n")}
+jpg = open(ROOT + "/approved_images/pin-1-five-documents-plot-lucknow-onyx.png", "rb").read()
+mp4 = open(ROOT + "/approved/" + reel, "rb").read()
+os.mkdir("approved_images"); os.mkdir("approved")
+ff("-f", "lavfi", "-i", "color=c=white:s=1080x1080", "-frames:v", "1", "-vf", f"drawtext=fontfile={FONT}:text='Call 70806 66665':fontsize=100:x=60:y=480:fontcolor=black", "bad.jpg")
+badjpg = open("bad.jpg", "rb").read()
+def saved(): return len(json.load(open("queue.json"))) + len(json.load(open("queue_posts.json")))
+def media(): return sorted(os.listdir("approved") + os.listdir("approved_images"))
+def refused(name, iss, data=jpg):
+    before = (saved(), media())
+    try: msg = N.handle(iss, NOW, lambda u: data); rec(False, name + " is blocked", msg[:90])
+    except N.Blocked as e: rec((saved(), media()) == before, name + " is blocked", str(e)[:100])
+    except Exception as e: rec(False, name + " is blocked", type(e).__name__ + " " + str(e)[:90])
+def accepted(name, iss, data, expect):
+    before = saved()
+    try: msg = N.handle(iss, NOW, lambda u: data)
+    except Exception as e: rec(False, name, type(e).__name__ + " " + str(e)[:120]); return
+    rec(msg.startswith(expect) and saved() == before + (1 if expect == "ACCEPTED" else 0), name, msg[:90])
+accepted("a test request passes and saves nothing", issue(test="yes"), jpg, "TEST PASSED")
+rec(not media(), "a test request leaves no file behind")
+refused("a bad caption (private number)", issue(cap="Call 70806 66665 or 63927 71476"))
+refused("a caption with a price", issue(cap="Plot 15 lakh mein. 63927 71476"))
+refused("a caption with Rs amount", issue(cap="Plot Rs 900 se. 63927 71476"))
+refused("a caption with RERA", issue(cap="RERA approved. 63927 71476"))
+refused("a caption without the public number", issue(cap="Plot ke kagaz"))
+refused("a photo showing the private number", issue(), badjpg)
+refused("a request from anyone else", issue(who="someone-else"))
+refused("a late-night time", issue(when="2026-12-12 23:00"))
+refused("a past date", issue(when="2026-12-01 12:00"))
+refused("Instagram without a photo or video", issue(url=""))
+refused("a link that is not a GitHub attachment, for Instagram", issue(url="https://example.com/a.jpg"))
+refused("a file that is not a photo or video", issue(), b"hello this is text")
+accepted("a good photo post is added to the queue", issue(n=11), jpg, "ACCEPTED")
+accepted("a good video post is added to the reel queue", issue(n=12, when="2026-12-13 12:30"), mp4, "ACCEPTED")
+accepted("a good text post is added (Facebook only)", issue(n=13, plats="fb", url=""), jpg, "ACCEPTED")
+I.DRY = True; real = I.now_ist; I.now_ist = at(14, 13); code, out = run(I.main); I.now_ist = real
+rec(code is None and "app-2026-12-12-11" in out and "app-2026-12-12-13" in out, "the photo and text publisher accepts what the app added", out.strip()[-90:])
+json.dump({}, open("posted.json", "w")); P.DRY = True; real = P.now_ist; P.now_ist = at(14, 13); code, out = run(P.main); P.now_ist = real
+rec(code is None and "app-2026-12-13-12.mp4" in out, "the reel publisher accepts what the app added", out.strip()[-90:])
+
+print("== 6. Phone alerts (nothing is sent) ==")
+os.chdir(tempfile.mkdtemp()); subprocess.run(["git", "init", "-q"], check=True)
+json.dump({}, open("posted.json", "w")); subprocess.run(["git", "add", "posted.json"], check=True)
+subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "x"], check=True)
+out_msgs = []; real_send = A.send
+A.send = lambda t, m: out_msgs.append((t, m)) or True
+os.environ["EVENT"] = "schedule"; os.environ["JOB_STATUS"] = "success"
+json.dump({"a.mp4:ig": {"id": "1", "at_ist": "2026-12-11T12:31:00+05:30"}}, open("posted.json", "w"))
+A.main(at(11, 13)())
+rec(out_msgs == [("Post published", "Instagram: your post went out at 12:31.")], "a published post sends one alert", str(out_msgs)[:90])
+subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qam", "y"], check=True)
+out_msgs.clear(); os.environ["JOB_STATUS"] = "failure"; A.main(at(11, 13)()); A.main(at(11, 14)())
+rec([t for t, _ in out_msgs] == ["Post problem"], "a failed run alerts once a day, not every 30 minutes")
+out_msgs.clear(); os.environ["JOB_STATUS"] = "success"; A.main(at(12, 17)()); n0 = len(out_msgs); A.main(at(12, 18)()); A.main(at(12, 19)())
+rec(n0 == 0 and [t for t, _ in out_msgs] == ["No post today"], "a day with no post alerts once, after 6 PM")
+A.send = real_send; os.environ.pop("NTFY_TOPIC", None); code, out = run(lambda: A.send("x", "y"))
+rec(code is None and "not set up" in out, "without the secret, alerts are skipped and nothing breaks")
+
 print(f"\nSUMMARY: {sum(R)} passed, {len(R) - sum(R)} failed")
