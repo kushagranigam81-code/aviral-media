@@ -18,6 +18,15 @@ def ocr_image(path):
     if out.returncode != 0: die("tesseract missing or failed (fail closed)")
     return out.stdout.lower()
 
+def ocr_video(path):
+    d = tempfile.mkdtemp()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", "fps=2,scale=720:-1", f"{d}/f%03d.png"], check=True)
+    frames = sorted(x for x in os.listdir(d) if x.endswith(".png"))
+    if not frames: die("no frames extracted (fail closed)")
+    return " ".join(ocr_image(f"{d}/{x}") for x in frames)
+
+def is_video(f): return f.lower().endswith((".mp4", ".mov"))
+
 def check_item(it):
     caps = [it.get("caption", "")] + list(it.get("per_platform_caption", {}).values())
     for c in caps:
@@ -25,12 +34,12 @@ def check_item(it):
             if b in c.lower(): die(f"banned text '{b}' in caption of {it['id']}")
         if "63927 71476" not in c and "6392771476" not in c: die(f"a caption of {it['id']} lacks the public number 63927 71476")
     for f in it.get("files", []):
-        p = os.path.join("approved_images", f)
+        p = os.path.join("approved" if is_video(f) else "approved_images", f)
         if not os.path.exists(p): die(f"missing {p}")
         if hashlib.sha256(open(p, "rb").read()).hexdigest() != it.get("sha256", {}).get(f): die(f"sha256 mismatch for {f}")
-        if "ig" in it["platforms"] and not f.lower().endswith((".jpg", ".jpeg")): die(f"{f}: Instagram needs JPEG")
+        if "ig" in it["platforms"] and not is_video(f) and not f.lower().endswith((".jpg", ".jpeg")): die(f"{f}: Instagram needs JPEG")
         if os.environ.get("SKIP_OCR") == "1" and DRY: continue
-        t = ocr_image(p).replace(" ", "")
+        t = (ocr_video(p) if is_video(f) else ocr_image(p)).replace(" ", "")
         for b in ["70806", "66665", "rera", "₹"]:
             if b in t: die(f"banned text '{b}' read inside image {f}")
     if it["type"] != "text" and not it.get("checked_by"): die(f"{it['id']} not marked checked_by")
@@ -41,12 +50,22 @@ def api(method, url, tok, **p):
     try: return json.load(urllib.request.urlopen(req, timeout=120))
     except urllib.error.HTTPError as e: die(f"Meta API error {e.code}: {e.read().decode()[:300].replace(tok, '***')}")
 
-def url_of(f): return BASE + urllib.parse.quote(f)
+VIDEO_BASE = os.environ.get("VIDEO_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved/")
+
+def url_of(f): return (VIDEO_BASE if is_video(f) else BASE) + urllib.parse.quote(f)
 
 def fb_post(it, cap, tok, page):
     # Posting to a Page needs that Page's own token; fetch it with the system-user token. Never printed or saved.
     tok = api("GET", f"{V}/{page}", tok, fields="access_token").get("access_token") or die("could not get a Page token")
     t, files = it["type"], it.get("files", [])
+    if t == "story_image":
+        pid = api("POST", f"{V}/{page}/photos", tok, url=url_of(files[0]), published="false")["id"]
+        return api("POST", f"{V}/{page}/photo_stories", tok, photo_id=pid)["post_id"]
+    if t == "story_video":
+        st = api("POST", f"{V}/{page}/video_stories", tok, upload_phase="start")
+        r = urllib.request.Request(st["upload_url"], method="POST", headers={"Authorization": "OAuth " + tok, "file_url": url_of(files[0])})
+        urllib.request.urlopen(r, timeout=300).read()
+        return api("POST", f"{V}/{page}/video_stories", tok, upload_phase="finish", video_id=st["video_id"])["post_id"]
     if t == "text": return api("POST", f"{V}/{page}/feed", tok, message=cap)["id"]
     if t == "image": return api("POST", f"{V}/{page}/photos", tok, url=url_of(files[0]), caption=cap, published="true")["post_id"]
     ids = [api("POST", f"{V}/{page}/photos", tok, url=url_of(f), published="false")["id"] for f in files]
@@ -64,7 +83,11 @@ def wait(c, tok):
 
 def ig_post(it, cap, tok, ig):
     files = it["files"]
-    if it["type"] == "image":
+    if it["type"] == "story_image":
+        c = api("POST", f"{V}/{ig}/media", tok, media_type="STORIES", image_url=url_of(files[0]))["id"]
+    elif it["type"] == "story_video":
+        c = api("POST", f"{V}/{ig}/media", tok, media_type="STORIES", video_url=url_of(files[0]))["id"]
+    elif it["type"] == "image":
         c = api("POST", f"{V}/{ig}/media", tok, image_url=url_of(files[0]), caption=cap)["id"]
     else:
         kids = [api("POST", f"{V}/{ig}/media", tok, image_url=url_of(f), is_carousel_item="true", **({"alt_text": it["alt_text"][i]} if it.get("alt_text") and i < len(it["alt_text"]) else {}))["id"] for i, f in enumerate(files)]
@@ -88,6 +111,7 @@ def main():
             if plat not in ("ig", "fb"): continue
             if f"{it['id']}:{plat}" in posted: continue
             if plat == "ig" and it["type"] == "text": continue     # IG has no text-only posts
+            if it["type"].startswith("story") and it.get("caption") is None: it["caption"] = "WhatsApp +91 63927 71476"   # stories take no caption; keeps the gate uniform
             if done >= MAX_PER_RUN: print("per-run cap reached"); break
             print(f"{'DRY-RUN ' if DRY else ''}{it['id']} ({it['type']}) -> {plat}")
             check_item(it)
