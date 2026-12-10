@@ -43,5 +43,35 @@ PASS a Short without #Shorts is blocked
 PASS a scheduled Short is sent as private with its release time
 PASS an unscheduled Short is sent as public (YouTube keeps it private until the audit passes)
 PASS the YouTube dry run picks up a due Short
+== 5. New post from the app (nothing is posted) ==
+PASS a test request passes and saves nothing  [TEST PASSED. This post would be accepted for Facebook and Instagram on 12 Dec, 12:30 PM. N]
+PASS a test request leaves no file behind
+PASS a bad caption (private number) is blocked  [The caption contains '70806', which is not allowed (private number, RERA or price words).]
+PASS a caption with a price is blocked  [The caption contains 'lakh', which is not allowed (private number, RERA or price words).]
+PASS a caption with Rs amount is blocked  [The caption looks like it has a price.]
+PASS a caption with RERA is blocked  [The caption contains 'rera', which is not allowed (private number, RERA or price words).]
+PASS a caption without the public number is blocked  [The caption must include the public number 63927 71476.]
+PASS a photo showing the private number is blocked  ['70806' is visible inside the photo.]
+PASS a request from anyone else is blocked  [Only the owner can add posts.]
+PASS a late-night time is blocked  [Pick a time between 8:30 AM and 8:30 PM.]
+PASS a past date is blocked  [That date has already passed.]
+PASS Instagram without a photo or video is blocked  [Instagram needs a photo or video. Attach one, or choose Facebook only.]
+PASS a link that is not a GitHub attachment, for Instagram is blocked  [Instagram needs a photo or video. Attach one, or choose Facebook only.]
+PASS a file that is not a photo or video is blocked  [Only a JPG or PNG photo, or an MP4 video, can be posted.]
+PASS a good photo post is added to the queue  [ACCEPTED. It will go out on Facebook and Instagram on 12 Dec, 12:30 PM IST (within about 3]
+PASS a good video post is added to the reel queue  [ACCEPTED. It will go out on Facebook and Instagram on 13 Dec, 12:30 PM IST (within about 3]
+PASS a good text post is added (Facebook only)  [ACCEPTED. It will go out on Facebook on 12 Dec, 12:30 PM IST (within about 30 minutes of t]
+PASS the photo and text publisher accepts what the app added  [
+DRY-RUN app-2026-12-12-11 (image) -> ig
+DRY-RUN app-2026-12-12-13 (text) -> fb
+done 0 dry]
+PASS the reel publisher accepts what the app added  [DRY-RUN app-2026-12-13-12.mp4 -> fb
+DRY-RUN app-2026-12-13-12.mp4 -> ig
+done 0 dry]
+== 6. Phone alerts (nothing is sent) ==
+PASS a published post sends one alert  [[('Post published', 'Instagram: your post went out at 12:31.')]]
+PASS a failed run alerts once a day, not every 30 minutes
+PASS a day with no post alerts once, after 6 PM
+PASS without the secret, alerts are skipped and nothing breaks
 
-SUMMARY: 39 passed, 1 failed
+SUMMARY: 62 passed, 1 failed
