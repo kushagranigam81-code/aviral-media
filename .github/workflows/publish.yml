@@ -31,6 +31,14 @@ jobs:
           PAGE_ID: ${{ vars.PAGE_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 publish_images.py
+      - name: Upload due YouTube Shorts
+        if: ${{ !cancelled() }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+        run: python3 youtube_publish.py
       - name: Check Instagram access (read only, manual runs)
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
         continue-on-error: true
@@ -42,5 +50,5 @@ jobs:
         if: always()
         run: |
           git config user.name "aviral-publisher"; git config user.email "info@aviralinfratech.com"
-          for f in posted.json posted_log.csv posted_posts.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in posted.json posted_log.csv posted_posts.json posted_youtube.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "log posts" && git push)
