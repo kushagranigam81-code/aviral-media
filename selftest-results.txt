@@ -21,9 +21,9 @@ PASS before the 12:00 slot nothing is posted
 PASS a slipped 12:00 slot is posted by a later run the same day  [fb mutation-reel-v3.mp4, ig 2026-12-18-bhunaksha-reel.mp4]
 PASS the next run does not post the same reel again
 PASS late night (11 PM) is refused
-FAIL if Instagram fails, the Facebook post still goes out  [sent: nothing]
+PASS if Instagram fails, the Facebook post still goes out  [sent: ['fb stamp-reel-v3.mp4']]
 PASS a failed post marks the run as failed (so it is visible)
-PASS the failed Instagram post is retried at the next run  [ig stamp-reel-v3.mp4, fb stamp-reel-v3.mp4]
+PASS the failed Instagram post is retried at the next run  [ig stamp-reel-v3.mp4]
 PASS any other Instagram account is refused
 == 3. Photo, carousel, text and story posts (dry run) ==
 PASS image passes the dry run
@@ -44,4 +44,4 @@ PASS a scheduled Short is sent as private with its release time
 PASS an unscheduled Short is sent as public (YouTube keeps it private until the audit passes)
 PASS the YouTube dry run picks up a due Short
 
-SUMMARY: 38 passed, 2 failed
+SUMMARY: 39 passed, 1 failed
