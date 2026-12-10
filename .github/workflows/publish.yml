@@ -1,0 +1,31 @@
+name: publish-reels
+on:
+  schedule:
+    - cron: "*/30 3-15 * * *"   # every 30 min, 8:30 AM-8:30 PM IST: a missed slot is picked up at the next run the same day
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = dry run (default), 0 = publish for real"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr ffmpeg
+      - name: Publish due, approved reels
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_ID: ${{ vars.IG_ID }}
+          PAGE_ID: ${{ vars.PAGE_ID }}
+          # Timer runs are LIVE only when repo variable LIVE=1 is set by the owner; manual runs follow the input.
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+        run: python3 publisher.py
+      - name: Save log
+        if: always()
+        run: |
+          git config user.name "aviral-publisher"; git config user.email "info@aviralinfratech.com"
+          git add posted.json posted_log.csv 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "log posts" && git push)
