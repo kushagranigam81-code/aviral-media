@@ -46,9 +46,17 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           IG_ID: ${{ vars.IG_ID }}
         run: python3 check_ig.py
+      - name: Collect account stats (read only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_ID: ${{ vars.IG_ID }}
+          PAGE_ID: ${{ vars.PAGE_ID }}
+        run: python3 stats.py
       - name: Save log
         if: always()
         run: |
           git config user.name "aviral-publisher"; git config user.email "info@aviralinfratech.com"
-          for f in posted.json posted_log.csv posted_posts.json posted_youtube.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in posted.json posted_log.csv posted_posts.json posted_youtube.json stats.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "log posts" && git push)
