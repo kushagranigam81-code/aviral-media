@@ -25,13 +25,30 @@ h2{font:700 15px Georgia,serif;color:var(--gold);margin:20px 0 8px;letter-spacin
 nav{position:fixed;bottom:0;left:0;right:0;background:#0c0d0f;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 max(6px,env(safe-area-inset-bottom))}
 nav button{background:none;border:0;color:var(--grey);font-size:11px;padding:6px 14px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button b{font-size:19px}nav button.on{color:var(--gold)}
 a{color:var(--gold)}.hide{display:none}.prog{height:6px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--gold)}
+.f label{display:block;margin:10px 0 4px;font-size:12.5px;color:var(--grey)}.f textarea,.f input[type=date],.f input[type=time]{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--ivory);border-radius:10px;padding:10px;font:inherit;color-scheme:dark}.f .tick{display:inline-flex;gap:6px;align-items:center;margin-right:16px;color:var(--ivory);font-size:14px}
+.f button{width:100%;background:var(--gold);color:#111;border:0;border-radius:12px;padding:13px;font-weight:700;margin-top:14px}.f button:disabled{opacity:.4}
 .install{display:none;margin:8px 0}.install button{width:100%;background:var(--gold);color:#111;border:0;border-radius:12px;padding:11px;font-weight:700}
 </style></head><body><div class="wrap">
 <header><img src="icon-192.png" alt=""><div><h1>Post Command Central</h1><div class="sub" id="stamp">Loading…</div></div><button class="r" onclick="load()">↻ Refresh</button></header>
 <div class="install" id="inst"><button id="instBtn">⬇ Install this app on your phone / laptop</button></div>
 <section id="v-today"></section><section id="v-acc" class="hide"></section><section id="v-cal" class="hide"></section><section id="v-act" class="hide"></section>
+<section id="v-new" class="hide f">
+<h2>New post</h2>
+<div class="card">
+<label for="npCap">Caption</label><textarea id="npCap" rows="7">
+
+WhatsApp or call +91 63927 71476.</textarea>
+<label>Where</label><span class="tick"><input type="checkbox" id="npFb" checked> Facebook</span><span class="tick"><input type="checkbox" id="npIg" checked> Instagram</span>
+<label for="npDate">Date</label><input type="date" id="npDate">
+<label for="npTime">Time (India), 8:30 AM to 8:30 PM</label><input type="time" id="npTime" value="12:30">
+<label>Check</label><span class="tick"><input type="checkbox" id="npTest"> Test only, post nothing</span>
+<div id="npMsg" style="margin-top:10px"></div>
+<button id="npGo">Continue</button>
 </div>
-<nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
+<div class="card mut">Next page is GitHub (only your login can send):<br>1. Add your photo or video under the last line (video up to 10 MB). For text only, add nothing and choose Facebook.<br>2. Press <b>Submit new issue</b>. The answer appears there in about 2 minutes: accepted, or blocked with the reason.</div>
+</section>
+</div>
+<nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="new"><b>＋</b>New post</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
 <script>
 const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube Shorts','--yt'],threads:['Threads','--th'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],wa:['WhatsApp Channel','--wa']};
 const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],yt:['wait','In review','Connected. Google review sent 10 Dec; no videos queued yet'],threads:['off','Planned','Next stage, needs its own login'],x:['off','Planned','To check: posting may cost money'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
@@ -91,8 +108,25 @@ function render(D){
  document.getElementById('stamp').textContent='Updated '+isoI(n).replace('T',' ')+' IST'+(st.updated?' · stats '+st.updated.slice(0,16).replace('T',' '):'');
 }
 async function load(){const b='../',[qr,qp,qy,pr,pp,py,log,stats]=await Promise.all([J(b+'queue.json'),J(b+'queue_posts.json'),J(b+'queue_youtube.json'),J(b+'posted.json'),J(b+'posted_posts.json'),J(b+'posted_youtube.json'),T(b+'posted_log.csv'),J(b+'stats.json')]);render({qr,qp,qy,pr,pp,py,log,stats})}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','acc','cal','act'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hide',v!==b.dataset.v));scrollTo(0,0)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','new','acc','cal','act'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hide',v!==b.dataset.v));scrollTo(0,0)});
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;inst.style.display='block'});instBtn.onclick=()=>ip&&ip.prompt();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+// New post: this page cannot post anything. It only opens a filled-in request on GitHub, where only the owner's login counts.
+const BADW=['70806','66665','rera','₹','lakh','lac ','per sq','discount','offer'];
+npDate.value=new Date(nowIst().getTime()+864e5).toISOString().slice(0,10);
+function npProblem(){const c=npCap.value.trim(),l=c.toLowerCase(),b=BADW.find(w=>l.includes(w))||(/\brs\.?\s*\d|\binr\b|\bprice\s*:/.test(l)?'a price':null);
+ if(c.replace(/WhatsApp or call \+91 63927 71476\./,'').trim().length<5)return'Write your caption above the phone number.';
+ if(b)return'Not allowed in a caption: '+b;
+ if(!c.includes('63927 71476')&&!c.includes('6392771476'))return'The caption must include 63927 71476.';
+ if(!npFb.checked&&!npIg.checked)return'Choose Facebook, Instagram or both.';
+ if(!npDate.value||npDate.value<isoI(nowIst()).slice(0,10))return'Pick today or a later date.';
+ if(npTime.value<'08:30'||npTime.value>'20:30')return'Pick a time between 8:30 AM and 8:30 PM.';
+ return''}
+function npShow(){const p=npProblem();npMsg.innerHTML=p?`<span class="pill bad">!</span> ${esc(p)}`:'<span class="pill ok">ready</span>';npGo.disabled=!!p}
+function npUrl(){const plats=[npFb.checked&&'fb',npIg.checked&&'ig'].filter(Boolean).join(', ');
+ const body=`platforms: ${plats}\nwhen: ${npDate.value} ${npTime.value}\ntest: ${npTest.checked?'yes':'no'}\n--- caption ---\n${npCap.value.trim()}\n--- end caption ---\nAdd your photo or video below this line:\n`;
+ return'https://github.com/kushagranigam81-code/aviral-media/issues/new?'+new URLSearchParams({title:`[post] ${npDate.value} ${npTime.value}${npTest.checked?' (test)':''}`,body})}
+['npCap','npFb','npIg','npDate','npTime','npTest'].forEach(i=>document.getElementById(i).addEventListener('input',npShow));
+npGo.onclick=()=>window.open(npUrl(),'_blank','noopener');npShow();
 load();setInterval(load,300000);
 </script></body></html>
