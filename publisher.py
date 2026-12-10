@@ -86,7 +86,7 @@ def main():
     if page != "1408297795709670": die("PAGE_ID is not the Aviral Facebook Page (refusing to run)")
     if not DRY and not tok: die("META_TOKEN secret missing")
     if not DRY and not in_daytime(): die(f"outside daytime window (IST {now_ist():%H:%M})")
-    done = 0
+    done = 0; failed = 0
     for it in q:
         key = it["file"]
         due = dt.datetime.fromisoformat(it["publish_after_ist"]).replace(tzinfo=IST) if "publish_after_ist" in it else now_ist()
@@ -100,12 +100,15 @@ def main():
             if DRY: continue
             url = BASE + urllib.parse.quote(key)
             cap = it.get("per_platform_caption", {}).get(plat, it["caption"])
-            pid = ig(url, cap, tok, ig_id) if plat == "ig" else fb(url, cap, tok, page)
+            try: pid = ig(url, cap, tok, ig_id) if plat == "ig" else fb(url, cap, tok, page)
+            except (SystemExit, Exception) as e:      # one platform failing must not block the others; it is retried next run
+                print("FAILED", key, plat, type(e).__name__, str(e).replace(tok, "***")[:200]); failed += 1; continue
             posted[f"{key}:{plat}"] = {"id": pid, "at_ist": now_ist().isoformat(timespec="seconds")}
             json.dump(posted, open("posted.json", "w"), indent=1)
             with open("posted_log.csv", "a", newline="") as f:
                 csv.writer(f).writerow([now_ist().date(), f"{now_ist():%H:%M}", plat, key, pid, cap[:80].replace("\n", " ")])
             done += 1
     print("done", done, "dry" if DRY else "live")
+    if failed: die(f"{failed} post(s) failed; they will be tried again at the next run")
 
 if __name__ == "__main__": main()
