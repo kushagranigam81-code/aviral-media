@@ -2,7 +2,10 @@
     {
         "file":  "nri-reel-v3.mp4",
         "caption":  "NRI ho aur Lucknow mein plot lena hai? Paisa NRE ya NRO account se jayega, aur registry ke liye India aana zaroori nahi. Save kar lo. WhatsApp or call +91 63927 71476. #NRIProperty #PlotInLucknow #LucknowProperty #PropertyPapers",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "sha256":  "60877dc3007ec875d044cad4de31ee4ce72c7e416fc18cc39125a572b4a8e6cb",
         "last_frame_checked_by":  "claude-visual"
     },
@@ -19,7 +22,10 @@
     {
         "file":  "stamp-reel-v3.mp4",
         "caption":  "Registry ke time stamp duty kitni lagegi? Circle rate dekh ke hi hisaab lagao. Save kar lo. WhatsApp or call +91 63927 71476. #StampDuty #CircleRate #PlotInLucknow",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "sha256":  "9edc3991e5a8a1433f4b5febaab447ad2f75b4aea91c1ee47a68072d6f73f2b4",
         "last_frame_checked_by":  "claude-visual",
         "publish_after_ist":  "2026-12-12T12:00"
@@ -27,7 +33,10 @@
     {
         "id":  "2026-12-13-dhara80-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "file":  "2026-12-13-dhara80-reel.mp4",
         "caption":  "Khet ki zameen par ghar bana sakte hain? Pehle yeh check karo: zameen krishi ke naam hai ya abadi ke? Krishi zameen ko ghar ke liye SDM office se Dhara 80 ke tahat badalna padta hai. Order ki certified copy maango, bina uske token mat dijiye.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#Dhara80 #LandUse #PlotInLucknow #Khatauni #UPBhulekh #LucknowProperty #KanpurRoad #PropertyPapers #PlotBuyingTips",
         "per_platform_caption":  {
@@ -47,7 +56,10 @@
     {
         "id":  "2026-12-14-site-visit-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "file":  "2026-12-14-site-visit-reel.mp4",
         "caption":  "Plot dekhne jaao to yeh 5 cheezein zaroor dekho: pakki road, paani nikalne ka raasta, boundary pillar, bijli ka khamba aur padosiyon se baat. Kagaz ke saath site bhi khud dekho.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#SiteVisit #PlotInLucknow #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia #PropertyPapers",
         "per_platform_caption":  {
@@ -67,7 +79,10 @@
     {
         "id":  "2026-12-15-naapi-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "file":  "2026-12-15-naapi-reel.mp4",
         "caption":  "Registry se pehle zameen ki naapi karwao. Kagaz ka size aur zameen ka size match hona chahiye. Kam nikli to sauda pehle hi saaf karo, baad mein sudhaar mushkil hota hai.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#Naapi #LandMeasurement #PlotInLucknow #Khatauni #LucknowProperty #KanpurRoad #PlotBuyingTips",
         "per_platform_caption":  {
@@ -87,7 +102,10 @@
     {
         "id":  "2026-12-16-poa-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "file":  "2026-12-16-poa-reel.mp4",
         "caption":  "POA (power of attorney) par plot kharid rahe ho? Asli maalik se khud milo, POA registered hai ya nahi dekho, aur yaad rakho maalik ke nidhan par POA khatam ho jata hai. Safe rasta: seedhe maalik se registry.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PowerOfAttorney #POA #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips",
         "per_platform_caption":  {
@@ -107,7 +125,10 @@
     {
         "id":  "2026-12-17-joint-khata-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "file":  "2026-12-17-joint-khata-reel.mp4",
         "caption":  "Khatauni mein kai naam hain? Har hissedar ka naam aur hissa dekho, sabki sahmati aur sign zaroori hai, aur batwara hua hai ya nahi yeh bhi check karo. Token se pehle sab hissedar ek saath milo.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#JointKhata #Khatauni #UPBhulekh #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers",
         "per_platform_caption":  {
@@ -127,7 +148,9 @@
     {
         "id":  "2026-12-18-bhunaksha-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "fb"
+                      ],
         "file":  "2026-12-18-bhunaksha-reel.mp4",
         "caption":  "Naksha se plot ki location match karo: upbhulekh.gov.in kholiye, zila aur tehsil chuniye, gata number se naksha dekhiye. Online naksha sirf madad hai, final jaanch kagaz aur site se karo.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#Bhunaksha #UPBhulekh #PlotInLucknow #LucknowProperty #KanpurRoad #PlotBuyingTips #PropertyPapers",
         "per_platform_caption":  {
@@ -147,7 +170,10 @@
     {
         "id":  "2026-12-19-token-receipt-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "file":  "2026-12-19-token-receipt-reel.mp4",
         "caption":  "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
         "per_platform_caption":  {
@@ -167,7 +193,10 @@
     {
         "id":  "2026-12-20-saturday-desk-reel",
         "type":  "reel",
-        "platforms":  ["ig", "fb"],
+        "platforms":  [
+                          "ig",
+                          "fb"
+                      ],
         "file":  "2026-12-20-saturday-desk-reel.mp4",
         "caption":  "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
         "per_platform_caption":  {
@@ -182,6 +211,28 @@
         "style":  1,
         "source":  "growth-hq",
         "sha256":  "6cc11e16800a90c876be98ff6a80b3e422a70df8b3068c3685dd76e28e06b020",
+        "last_frame_checked_by":  "growth-hq: generated from text constants, no 70806; last frame and all slides viewed"
+    },
+    {
+        "id":  "2026-12-11-bhunaksha-ig",
+        "type":  "reel",
+        "platforms":  [
+                          "ig"
+                      ],
+        "file":  "2026-12-18-bhunaksha-reel.mp4",
+        "caption":  "Naksha se plot ki location match karo: upbhulekh.gov.in kholiye, zila aur tehsil chuniye, gata number se naksha dekhiye. Online naksha sirf madad hai, final jaanch kagaz aur site se karo.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#Bhunaksha #UPBhulekh #PlotInLucknow #LucknowProperty #KanpurRoad #PlotBuyingTips #PropertyPapers",
+        "per_platform_caption":  {
+                                     "ig":  "Naksha se plot ki location match karo: upbhulekh.gov.in kholiye, zila aur tehsil chuniye, gata number se naksha dekhiye. Online naksha sirf madad hai, final jaanch kagaz aur site se karo.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#Bhunaksha #UPBhulekh #PlotInLucknow #LucknowProperty #KanpurRoad #PlotBuyingTips #PropertyPapers",
+                                     "fb":  "Naksha se plot ki location match karo: upbhulekh.gov.in kholiye, zila aur tehsil chuniye, gata number se naksha dekhiye. Online naksha sirf madad hai, final jaanch kagaz aur site se karo.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
+                                     "yt":  "Naksha se plot ki location match karo: upbhulekh.gov.in kholiye, zila aur tehsil chuniye, gata number se naksha dekhiye. Online naksha sirf madad hai, final jaanch kagaz aur site se karo.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#Bhunaksha #UPBhulekh #PlotInLucknow #LucknowProperty #KanpurRoad #PlotBuyingTips #PropertyPapers"
+                                 },
+        "yt_title":  "Bhunaksha se plot check karein #Shorts",
+        "yt_privacy":  "public",
+        "publish_after_ist":  "2026-12-11T12:30",
+        "keyword":  "CHECKLIST",
+        "style":  1,
+        "source":  "growth-hq",
+        "sha256":  "9b119cabb59dc7d20f4f3815518bbc82bdb2bb9fbc0ac10011ab283f55d15375",
         "last_frame_checked_by":  "growth-hq: generated from text constants, no 70806; last frame and all slides viewed"
     }
 ]
