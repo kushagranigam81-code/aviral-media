@@ -65,7 +65,14 @@ def ig(url, cap, tok, ig_id):
     else: die("IG container timeout")
     return api("POST", f"{V}/{ig_id}/media_publish", tok, creation_id=c)["id"]
 
+def page_token(tok, page_id):
+    """Posting to a Page needs that Page's own token; fetch it with the system-user token. Never printed or saved."""
+    r = api("GET", f"{V}/{page_id}", tok, fields="access_token")
+    if not r.get("access_token"): die("could not get a Page token (check the system user's access to the Page)")
+    return r["access_token"]
+
 def fb(url, cap, tok, page_id):
+    tok = page_token(tok, page_id)
     s = api("POST", f"{V}/{page_id}/video_reels", tok, upload_phase="start")
     req = urllib.request.Request(s["upload_url"], method="POST", headers={"Authorization": "OAuth " + tok, "file_url": url})
     urllib.request.urlopen(req, timeout=300).read()
