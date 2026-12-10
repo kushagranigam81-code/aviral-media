@@ -1,0 +1,47 @@
+== 1. Reel queue ==
+PASS no reel is queued twice for the same platform
+PASS no two reel files are identical  [12 files]
+     already posted: nri-reel-v3.mp4
+PASS 2026-12-11T12:00 mutation-reel-v3.mp4 -> fb
+FAIL 2026-12-12T12:00 stamp-reel-v3.mp4 -> ig,fb  [read inside video: lakh]
+PASS 2026-12-13T12:30 2026-12-13-dhara80-reel.mp4 -> ig,fb
+PASS 2026-12-14T12:30 2026-12-14-site-visit-reel.mp4 -> ig,fb
+PASS 2026-12-15T12:30 2026-12-15-naapi-reel.mp4 -> ig,fb
+PASS 2026-12-16T12:30 2026-12-16-poa-reel.mp4 -> ig,fb
+PASS 2026-12-17T12:30 2026-12-17-joint-khata-reel.mp4 -> ig,fb
+PASS 2026-12-18T12:30 2026-12-18-bhunaksha-reel.mp4 -> fb
+PASS 2026-12-19T12:30 2026-12-19-token-receipt-reel.mp4 -> ig,fb
+PASS 2026-12-20T12:30 2026-12-20-saturday-desk-reel.mp4 -> ig,fb
+PASS 2026-12-11T12:30 2026-12-18-bhunaksha-reel.mp4 -> ig
+PASS 2026-12-18T12:30 2026-12-18-registry-day-reel.mp4 -> ig
+PASS Facebook: exactly one reel every day 11-20 Dec
+PASS Instagram: exactly one reel every day 11-20 Dec
+== 2. Timer, retry and safety behaviour (fake posting) ==
+PASS before the 12:00 slot nothing is posted
+PASS a slipped 12:00 slot is posted by a later run the same day  [fb mutation-reel-v3.mp4, ig 2026-12-18-bhunaksha-reel.mp4]
+PASS the next run does not post the same reel again
+PASS late night (11 PM) is refused
+FAIL if Instagram fails, the Facebook post still goes out  [sent: nothing]
+PASS a failed post marks the run as failed (so it is visible)
+PASS the failed Instagram post is retried at the next run  [ig stamp-reel-v3.mp4, fb stamp-reel-v3.mp4]
+PASS any other Instagram account is refused
+== 3. Photo, carousel, text and story posts (dry run) ==
+PASS image passes the dry run
+PASS carousel passes the dry run
+PASS text (Facebook only) passes the dry run
+PASS photo story passes the dry run
+PASS video story passes the dry run
+PASS caption with the private number is blocked  [STOP: banned text '70806' in caption of g1]
+PASS caption with a price is blocked  [STOP: banned text 'lakh' in caption of g2]
+PASS caption without 63927 71476 is blocked  [STOP: a caption of g3 lacks the public number 63927 71476]
+PASS picture showing the private number is blocked  [STOP: banned text '70806' read inside image bad.jpg]
+PASS a file changed after approval is blocked  [STOP: sha256 mismatch for a.jpg]
+PASS an item nobody checked is blocked  [STOP: g6 not marked checked_by]
+== 4. YouTube (dry run, fake upload) ==
+PASS a correct Short passes the checks (including reading the video)
+PASS a Short without #Shorts is blocked
+PASS a scheduled Short is sent as private with its release time
+PASS an unscheduled Short is sent as public (YouTube keeps it private until the audit passes)
+PASS the YouTube dry run picks up a due Short
+
+SUMMARY: 38 passed, 2 failed
