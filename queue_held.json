@@ -1,0 +1,14 @@
+[
+    {
+        "held_on": "2026-12-10",
+        "held_reason": "No-price rule: the video shows rupee and lakh figures. Not read by any publisher. To release, move 'item' back into queue.json.",
+        "item": {
+            "file": "stamp-reel-v3.mp4",
+            "caption": "Registry ke time stamp duty kitni lagegi? Circle rate dekh ke hi hisaab lagao. Save kar lo. WhatsApp or call +91 63927 71476. #StampDuty #CircleRate #PlotInLucknow",
+            "platforms": ["ig", "fb"],
+            "sha256": "9edc3991e5a8a1433f4b5febaab447ad2f75b4aea91c1ee47a68072d6f73f2b4",
+            "last_frame_checked_by": "claude-visual",
+            "publish_after_ist": "2026-12-12T12:00"
+        }
+    }
+]
