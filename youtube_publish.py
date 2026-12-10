@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Own YouTube Shorts publisher (official YouTube Data API v3, free). Runs in GitHub Actions.
+Until Google audits the API project, uploads are forced to PRIVATE by YouTube; after the audit they follow privacy_status.
+Secrets (env only): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Queue: queue_youtube.json. DRY_RUN=1 default.
+Same safety gate as the other publishers (public number only, no banned text, sha256, daytime IST, whole-video OCR)."""
+import csv, datetime as dt, hashlib, json, os, subprocess, sys, tempfile, urllib.parse, urllib.request
+DRY = os.environ.get("DRY_RUN", "1") != "0"
+BAD = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+def die(m): print("STOP:", m); sys.exit(1)
+def now(): return dt.datetime.now(IST)
+def ocr(path):
+    d = tempfile.mkdtemp(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", "fps=2,scale=720:-1", f"{d}/f%03d.png"], check=True)
+    out = []
+    for f in sorted(os.listdir(d)):
+        r = subprocess.run(["tesseract", f"{d}/{f}", "-", "--psm", "6"], capture_output=True, text=True)
+        if r.returncode != 0: die("tesseract missing (fail closed)")
+        out.append(r.stdout.lower())
+    if not out: die("no frames extracted (fail closed)")
+    return " ".join(out).replace(" ", "")
+def check(it, path):
+    for t in (it["title"], it["description"]):
+        for b in BAD:
+            if b in t.lower(): die(f"banned '{b}' in text of {it['id']}")
+    if "63927 71476" not in it["description"]: die("description lacks 63927 71476")
+    if "#shorts" not in (it["title"] + it["description"]).lower(): die("needs #Shorts")
+    if hashlib.sha256(open(path, "rb").read()).hexdigest() != it["sha256"]: die("sha256 mismatch")
+    if not (os.environ.get("SKIP_OCR") == "1" and DRY):
+        t = ocr(path)
+        for b in ["70806", "66665", "rera", "₹"]:
+            if b in t: die(f"'{b}' read inside video {it['id']}")
+def token():
+    d = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+    return json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", d), timeout=60))["access_token"]
+def upload(it, path, tok):
+    meta = {"snippet": {"title": it["title"], "description": it["description"], "tags": it.get("tags", []), "categoryId": "22"},
+            "status": {"privacyStatus": "private" if it.get("publish_at") else it.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
+    if it.get("publish_at"): meta["status"]["publishAt"] = it["publish_at"]
+    size = os.path.getsize(path)
+    r = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(meta).encode(), method="POST",
+        headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"})
+    loc = urllib.request.urlopen(r, timeout=60).headers["Location"]
+    put = urllib.request.Request(loc, open(path, "rb").read(), method="PUT", headers={"Content-Type": "video/mp4"})
+    return json.load(urllib.request.urlopen(put, timeout=600))["id"]
+def main():
+    q = json.load(open("queue_youtube.json")) if os.path.exists("queue_youtube.json") else []
+    posted = json.load(open("posted_youtube.json")) if os.path.exists("posted_youtube.json") else {}
+    if not DRY and not (8 <= now().hour < 21): die("outside daytime window")
+    tok = None; done = 0
+    for it in q:
+        if it["id"] in posted: continue
+        due = dt.datetime.fromisoformat(it["upload_after_ist"]).replace(tzinfo=IST) if "upload_after_ist" in it else now()
+        if due > now() or done >= 1: continue         # max 1 upload per run (quota discipline)
+        path = os.path.join("approved", it["file"]); check(it, path)
+        print(("DRY-RUN " if DRY else "") + "upload", it["id"])
+        if DRY: continue
+        tok = tok or token(); vid = upload(it, path, tok)
+        posted[it["id"]] = {"video_id": vid, "at_ist": now().isoformat(timespec="seconds")}
+        json.dump(posted, open("posted_youtube.json", "w"), indent=1)
+        with open("posted_log.csv", "a", newline="") as f: csv.writer(f).writerow([now().date(), f"{now():%H:%M}", "yt", it["id"], vid, it["title"][:80]])
+        done += 1
+    print("done", done)
+if __name__ == "__main__": main()
