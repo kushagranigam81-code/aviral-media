@@ -47,6 +47,8 @@ def main():
     posted = json.load(open("posted_youtube.json")) if os.path.exists("posted_youtube.json") else {}
     if not DRY and not (8 <= now().hour < 21): die("outside daytime window")
     tok = None; done = 0
+    if DRY and os.environ.get("YT_REFRESH_TOKEN"):    # test runs prove the keys work; the key is never printed
+        token(); print("YouTube sign-in OK")
     for it in q:
         if it["id"] in posted: continue
         due = dt.datetime.fromisoformat(it["upload_after_ist"]).replace(tzinfo=IST) if "upload_after_ist" in it else now()
