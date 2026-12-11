@@ -1,8 +1,10 @@
 name: publish-reels
 on:
   schedule:
-    - cron: "*/30 3-14 * * *"   # every 30 min, 8:30 AM-8:00 PM IST: a missed slot is picked up at the next run the same day
-    - cron: "0 15 * * *"        # last run 8:30 PM IST (a 9 PM run would be refused as late night)
+    # GitHub starts timed runs late or skips them, so ask often and avoid the busy :00 and :30 minutes.
+    - cron: "37,47,57 2 * * *"                # 8:07-8:27 AM IST
+    - cron: "7,17,27,37,47,57 3-14 * * *"     # every 10 min, 8:37 AM-8:27 PM IST
+    - cron: "4,9,14,19 15 * * *"              # late fallback, 8:34-8:49 PM IST (nothing is posted after 9 PM)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -14,10 +16,28 @@ on:
 permissions:
   contents: write
 jobs:
-  publish:
+  wait:
+    # A timed run that starts a little early waits for today's next post.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: python3 wait.py
+  publish:
+    needs: wait
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    # one publisher at a time, always on the newest log, so nothing is posted twice
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr ffmpeg
       - name: Publish due, approved reels
         env:
