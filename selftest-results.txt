@@ -1,5 +1,18 @@
-PASS stamp reel passes the publisher gate 
-PASS no private number, RERA or rupee amounts seen in the video 
-PASS public number 63927 71476 seen in the video
-PASS YouTube Short passes the gate 
+PASS before its time nothing posts, and yesterday's is not carried over
+PASS a late run (8:45 PM) still posts today's item, and only today's
+PASS the next run does not post it twice
+PASS after 9 PM nothing is posted
+PASS text/photo posts: only today's, only once
+PASS YouTube: only today's, only once
+PASS no reminder before 6 PM
+PASS one reminder at 6 PM naming the platforms
+PASS one urgent alert at 8 PM
+PASS only the platform still missing is named
+PASS all posted: no reminders
+PASS a missed day is reported once next morning
+PASS a run at 10:30 waits for the 12:30 post
+PASS a run 4 hours early does not wait
+PASS something overdue today: post at once
+PASS nothing left today: no wait
+real queue, pending today: ['Facebook', 'Instagram']
 SUMMARY: 0 failed
