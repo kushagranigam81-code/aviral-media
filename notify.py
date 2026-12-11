@@ -2,17 +2,17 @@
 """Free phone alerts through ntfy.sh. The topic name is the only key: it lives in the GitHub secret NTFY_TOPIC
 and is never printed. An alert problem never stops or fails a publishing run."""
 import datetime as dt, json, os, subprocess, urllib.request
+import days
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NAMES = {"fb": "Facebook", "ig": "Instagram", "yt": "YouTube"}
 POSTED = ["posted.json", "posted_posts.json", "posted_youtube.json"]
-QUEUES = ["queue.json", "queue_posts.json", "queue_youtube.json"]
 
 def send(title, message):
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
         print("alerts not set up yet (no NTFY_TOPIC secret)"); return False
     try:
-        body = json.dumps({"topic": topic, "title": title, "message": message}).encode()
+        body = json.dumps({"topic": topic, "title": title, "message": message, "priority": 5, "tags": ["bell"]}).encode()   # 5 = loudest
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", body, {"Content-Type": "application/json"}), timeout=30).read()
         print("alert sent:", title); return True
     except Exception as e:
@@ -37,12 +37,23 @@ def new_posts():
             out.append((NAMES.get(plat, plat), v.get("at_ist", "")[11:16]))
     return out
 
-def day_status(today):
-    """(something went out today, something is scheduled today)"""
-    sent = any(v.get("at_ist", "").startswith(today) for f in POSTED for v in load(f, {}).values())
-    due = any(str(i.get("publish_after_ist") or i.get("publish_at") or i.get("upload_after_ist") or "").startswith(today)
-              for f in QUEUES for i in load(f, []))
-    return sent, due
+def reminders(now, state):
+    """6 PM: still pending. 8 PM: urgent. Next morning: say it was missed (it is not moved to another day)."""
+    today = now.date().isoformat(); yday = now.date() - dt.timedelta(days=1)
+    left = days.pending(now.date())
+    names = ", ".join(left)
+    missed = days.pending(yday)
+    if missed and state.get("eight") != yday.isoformat() and state.get("missed") != yday.isoformat():
+        if send("Yesterday's post was missed", f"Not posted yesterday: {', '.join(missed)}. It was not moved to today."):
+            state["missed"] = yday.isoformat()
+    if 18 <= now.hour < 20 and state.get("six") != today:
+        if left:
+            if send("Today's post is still pending", f"Not out yet: {names}. It keeps trying until 9 PM."): state["six"] = today
+        elif not days.on_day(now.date()) and not any(v.get("at_ist", "").startswith(today) for f in POSTED for v in load(f, {}).values()):
+            if send("No post today", "No post is scheduled for today."): state["six"] = today
+    if now.hour >= 20 and left and state.get("eight") != today:
+        msg = f"Still not out: {names}. Last chance is before 9 PM." if now.hour < 21 else f"Missed today: {names}."
+        if send("URGENT: today's post has not gone out", msg): state["eight"] = today
 
 def main(now=None):
     now = now or dt.datetime.now(IST); today = now.date().isoformat()
@@ -55,11 +66,7 @@ def main(now=None):
     if os.environ.get("JOB_STATUS") == "failure" and state.get("failed") != today:
         if send("Post problem", "A post failed or was blocked by the safety check. It is retried today. Open GitHub Actions to see why."):
             state["failed"] = today
-    if 18 <= now.hour < 21 and state.get("quiet") != today:
-        sent, due = day_status(today)
-        if not sent:
-            msg = "Today's post has not gone out yet." if due else "No post is scheduled for today."
-            if send("No post today", msg): state["quiet"] = today
+    reminders(now, state)
     if state: json.dump(state, open("alert_state.json", "w"), indent=1)
 
 if __name__ == "__main__":
