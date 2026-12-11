@@ -12,7 +12,7 @@ def send(title, message):
     if not topic:
         print("alerts not set up yet (no NTFY_TOPIC secret)"); return False
     try:
-        body = json.dumps({"topic": topic, "title": title, "message": message}).encode()
+        body = json.dumps({"topic": topic, "title": title, "message": message, "priority": 5, "tags": ["bell"]}).encode()   # 5 = loudest
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", body, {"Content-Type": "application/json"}), timeout=30).read()
         print("alert sent:", title); return True
     except Exception as e:
