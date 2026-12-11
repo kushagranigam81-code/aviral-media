@@ -45,7 +45,7 @@ def upload(it, path, tok):
 def main():
     q = json.load(open("queue_youtube.json")) if os.path.exists("queue_youtube.json") else []
     posted = json.load(open("posted_youtube.json")) if os.path.exists("posted_youtube.json") else {}
-    if not DRY and not (8 <= now().hour < 21): die("outside daytime window")
+    if not DRY and not (8 <= now().hour < 21): print("outside daytime window: nothing uploaded"); return
     tok = None; done = 0
     if DRY and os.environ.get("YT_REFRESH_TOKEN"):    # test runs prove the keys work; the key is never printed
         token(); print("YouTube sign-in OK")
@@ -53,6 +53,7 @@ def main():
         if it["id"] in posted: continue
         due = dt.datetime.fromisoformat(it["upload_after_ist"]).replace(tzinfo=IST) if "upload_after_ist" in it else now()
         if due > now() or done >= 1: continue         # max 1 upload per run (quota discipline)
+        if due.date() < now().date() and not it.get("publish_at"): continue      # its day is over: never carried to another day
         path = os.path.join("approved", it["file"]); check(it, path)
         print(("DRY-RUN " if DRY else "") + "upload", it["id"])
         if DRY: continue

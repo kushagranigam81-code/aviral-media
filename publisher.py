@@ -85,12 +85,13 @@ def main():
     if ig_id != "17841472215305990": die("IG_ID is not the Aviral Instagram account (refusing to run)")
     if page != "1408297795709670": die("PAGE_ID is not the Aviral Facebook Page (refusing to run)")
     if not DRY and not tok: die("META_TOKEN secret missing")
-    if not DRY and not in_daytime(): die(f"outside daytime window (IST {now_ist():%H:%M})")
+    if not DRY and not in_daytime(): print(f"outside daytime window (IST {now_ist():%H:%M}): nothing posted"); return
     done = 0; failed = 0
     for it in q:
         key = it["file"]
         due = dt.datetime.fromisoformat(it["publish_after_ist"]).replace(tzinfo=IST) if "publish_after_ist" in it else now_ist()
         if due > now_ist(): continue
+        if due.date() < now_ist().date(): continue      # its day is over: never carried to another day
         for plat in it.get("platforms", ["ig", "fb"]):
             if plat not in ("ig", "fb"): continue      # yt/threads/etc. are not published by this script yet
             if f"{key}:{plat}" in posted: continue
