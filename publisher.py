@@ -16,7 +16,7 @@ def now_ist(): return dt.datetime.now(IST)
 
 def in_daytime():
     h = now_ist().hour
-    return 8 <= h < 21        # never late night
+    return 8 <= h < 23        # planned slots are daytime; a slipped same-day post may still go until 11 PM, never after
 
 def ocr_last_frames(path):
     """Fail closed: OCR a frame every 0.5 s of the WHOLE video (a flash of 0.5 s must be caught)."""
@@ -85,7 +85,7 @@ def main():
     if ig_id != "17841472215305990": die("IG_ID is not the Aviral Instagram account (refusing to run)")
     if page != "1408297795709670": die("PAGE_ID is not the Aviral Facebook Page (refusing to run)")
     if not DRY and not tok: die("META_TOKEN secret missing")
-    if not DRY and not in_daytime(): print(f"outside daytime window (IST {now_ist():%H:%M}): nothing posted"); return
+    if not DRY and not in_daytime(): print(f"outside posting window (8 AM-11 PM) (IST {now_ist():%H:%M}): nothing posted"); return
     done = 0; failed = 0
     for it in q:
         key = it["file"]

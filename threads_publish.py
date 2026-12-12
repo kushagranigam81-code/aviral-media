@@ -71,7 +71,7 @@ def main():
     if not DRY and not tok: die("THREADS_TOKEN secret missing")
     override = os.environ.get("OWNER_OVERRIDE_TIME_WINDOW", "0") == "1"   # one manual run, set by the owner's own instruction; content checks still apply
     if override and not DRY: print(f"OWNER OVERRIDE: daytime window skipped for this manual run at {now_ist():%H:%M} IST")
-    elif not DRY and not (8 <= now_ist().hour < 21): print("outside daytime window: nothing posted"); return
+    elif not DRY and not (8 <= now_ist().hour < 23): print("outside posting window (8 AM-11 PM IST): nothing posted"); return
     uid = None
     if tok: uid = whoami(tok); print("Threads sign-in OK (Aviral account)")
     elif DRY: print("Threads key not added yet: checking the queue only")

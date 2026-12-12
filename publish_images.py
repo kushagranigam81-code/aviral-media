@@ -102,7 +102,7 @@ def main():
     if ig != IG_ID_OK: die("IG_ID is not the Aviral Instagram account")
     if page != PAGE_ID_OK: die("PAGE_ID is not the Aviral Facebook Page")
     if not DRY and not tok: die("META_TOKEN missing")
-    if not DRY and not (8 <= now_ist().hour < 21): print("outside daytime window: nothing posted"); return
+    if not DRY and not (8 <= now_ist().hour < 23): print("outside posting window (8 AM-11 PM IST): nothing posted"); return
     done = 0
     for it in q:
         due = dt.datetime.fromisoformat(it["publish_after_ist"]).replace(tzinfo=IST) if "publish_after_ist" in it else now_ist()

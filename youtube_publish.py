@@ -45,7 +45,7 @@ def upload(it, path, tok):
 def main():
     q = json.load(open("queue_youtube.json")) if os.path.exists("queue_youtube.json") else []
     posted = json.load(open("posted_youtube.json")) if os.path.exists("posted_youtube.json") else {}
-    if not DRY and not (8 <= now().hour < 21): print("outside daytime window: nothing uploaded"); return
+    if not DRY and not (8 <= now().hour < 23): print("outside posting window (8 AM-11 PM IST): nothing uploaded"); return
     tok = None; done = 0
     if DRY and os.environ.get("YT_REFRESH_TOKEN"):    # test runs prove the keys work; the key is never printed
         token(); print("YouTube sign-in OK")

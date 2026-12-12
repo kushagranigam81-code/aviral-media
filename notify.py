@@ -48,13 +48,13 @@ def reminders(now, state):
     if missed and state.get("eight") != yday.isoformat() and state.get("missed") != yday.isoformat():
         if send("Yesterday's post was missed", f"Not posted yesterday: {', '.join(missed)}. It was not moved to today."):
             state["missed"] = yday.isoformat()
-    if 18 <= now.hour < 20 and state.get("six") != today:
+    if 18 <= now.hour < 22 and state.get("six") != today:
         if left:
-            if send("Today's post is still pending", f"Not out yet: {names}. It keeps trying until 9 PM."): state["six"] = today
+            if send("Today's post is still pending", f"Not out yet: {names}. It keeps trying until 11 PM."): state["six"] = today
         elif not days.on_day(now.date()) and not any(v.get("at_ist", "").startswith(today) for f in POSTED for v in load(f, {}).values()):
             if send("No post today", "No post is scheduled for today."): state["six"] = today
-    if now.hour >= 20 and left and state.get("eight") != today:
-        msg = f"Still not out: {names}. Last chance is before 9 PM." if now.hour < 21 else f"Missed today: {names}."
+    if now.hour >= 22 and left and state.get("eight") != today:
+        msg = f"Still not out: {names}. Last chance is before 11 PM." if now.hour < 23 else f"Missed today: {names}."
         if send("URGENT: today's post has not gone out", msg): state["eight"] = today
 
 def main(now=None):
