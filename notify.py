@@ -4,15 +4,17 @@ and is never printed. An alert problem never stops or fails a publishing run."""
 import datetime as dt, json, os, subprocess, urllib.request
 import days
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-NAMES = {"fb": "Facebook", "ig": "Instagram", "yt": "YouTube"}
-POSTED = ["posted.json", "posted_posts.json", "posted_youtube.json"]
+NAMES = {"fb": "Facebook", "ig": "Instagram", "yt": "YouTube", "threads": "Threads"}
+POSTED = ["posted.json", "posted_posts.json", "posted_youtube.json", "posted_threads.json"]
 
-def send(title, message):
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
+def send(title, message, topic_env="NTFY_TOPIC", click=None):
+    topic = os.environ.get(topic_env, "").strip()
     if not topic:
-        print("alerts not set up yet (no NTFY_TOPIC secret)"); return False
+        print(f"alerts not set up yet (no {topic_env} secret)"); return False
     try:
-        body = json.dumps({"topic": topic, "title": title, "message": message, "priority": 5, "tags": ["bell"]}).encode()   # 5 = loudest
+        msg = {"topic": topic, "title": title, "message": message, "priority": 5, "tags": ["bell"]}   # 5 = loudest
+        if click: msg["click"] = click
+        body = json.dumps(msg).encode()
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", body, {"Content-Type": "application/json"}), timeout=30).read()
         print("alert sent:", title); return True
     except Exception as e:
@@ -33,7 +35,7 @@ def new_posts():
         old = before(f)
         for key, v in load(f, {}).items():
             if key in old: continue
-            plat = "yt" if f == "posted_youtube.json" else key.rsplit(":", 1)[-1]
+            plat = "yt" if f == "posted_youtube.json" else "threads" if f == "posted_threads.json" else key.rsplit(":", 1)[-1]
             out.append((NAMES.get(plat, plat), v.get("at_ist", "")[11:16]))
     return out
 
