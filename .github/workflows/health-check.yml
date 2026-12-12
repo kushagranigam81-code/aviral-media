@@ -1,0 +1,15 @@
+name: health-check
+on:
+  schedule:
+    - cron: "30 3 * * *"    # 9:00 AM IST
+    - cron: "30 12 * * *"   # 6:00 PM IST, catches slipped posts while there is time
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 health_check.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
