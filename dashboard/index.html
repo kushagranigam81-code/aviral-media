@@ -23,15 +23,25 @@ h2{font:700 15px Georgia,serif;color:var(--gold);margin:20px 0 8px;letter-spacin
 .chip{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;font-size:13px}
 .bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:6px}.bars i{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}.bars i.z{background:var(--line)}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0c0d0f;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 max(6px,env(safe-area-inset-bottom))}
-nav button{background:none;border:0;color:var(--grey);font-size:11px;padding:6px 14px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button b{font-size:19px}nav button.on{color:var(--gold)}
+nav button{background:none;border:0;color:var(--grey);font-size:11px;padding:6px 8px;min-width:54px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button b{font-size:19px}nav button.on{color:var(--gold)}
 a{color:var(--gold)}.hide{display:none}.prog{height:6px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--gold)}
 .f label{display:block;margin:10px 0 4px;font-size:12.5px;color:var(--grey)}.f textarea,.f input[type=date],.f input[type=time]{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--ivory);border-radius:10px;padding:10px;font:inherit;color-scheme:dark}.f .tick{display:inline-flex;gap:6px;align-items:center;margin-right:16px;color:var(--ivory);font-size:14px}
 .f button{width:100%;background:var(--gold);color:#111;border:0;border-radius:12px;padding:13px;font-weight:700;margin-top:14px}.f button:disabled{opacity:.4}
+.lead{background:linear-gradient(180deg,#1d1f24,#15171a);border:1px solid var(--gold);border-radius:18px;padding:22px 14px;text-align:center;margin:8px 0}.lead b{display:block;font:700 76px/1 Georgia,serif;color:var(--gold)}.lead.zero b{color:var(--ok)}.lead span{display:block;margin-top:8px;color:var(--ivory);font-size:14px}
+.lead.old b{opacity:.55}.cta{display:block;text-align:center;background:var(--gold);color:#111;text-decoration:none;border-radius:12px;padding:13px;font-weight:700;margin-top:14px}
 .install{display:none;margin:8px 0}.install button{width:100%;background:var(--gold);color:#111;border:0;border-radius:12px;padding:11px;font-weight:700}
 </style></head><body><div class="wrap">
 <header><img src="icon-192.png" alt=""><div><h1>Post Command Central</h1><div class="sub" id="stamp">Loading…</div></div><button class="r" onclick="load()">↻ Refresh</button></header>
 <div class="install" id="inst"><button id="instBtn">⬇ Install this app on your phone / laptop</button></div>
 <section id="v-today"></section><section id="v-acc" class="hide"></section><section id="v-cal" class="hide"></section><section id="v-act" class="hide"></section>
+<section id="v-leads" class="hide">
+<h2>Leads</h2>
+<div class="lead" id="ldMain"><b id="ldWait">–</b><span>waiting for first call</span></div>
+<div class="hero" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b id="ldToday">–</b><span>today</span></div><div class="stat"><b id="ldWeek">–</b><span>this week</span></div><div class="stat"><b id="ldTotal">–</b><span>all time</span></div></div>
+<div class="card mut" id="ldMsg">Loading…</div>
+<a class="cta" id="ldOpen" href="https://aviral-crm.vercel.app" target="_blank" rel="noopener">Open CRM ↗</a>
+<div class="mut" style="margin-top:10px">Counts only. Names and phone numbers stay in the CRM.</div>
+</section>
 <section id="v-new" class="hide f">
 <h2>New post</h2>
 <div class="card">
@@ -48,7 +58,7 @@ WhatsApp or call +91 63927 71476.</textarea>
 <div class="card mut">Next page is GitHub (only your login can send):<br>1. Add your photo or video under the last line (video up to 10 MB). For text only, add nothing and choose Facebook.<br>2. Press the green <b>Create</b> button. The answer appears there in about 2 minutes: accepted, or blocked with the reason.</div>
 </section>
 </div>
-<nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="new"><b>＋</b>New post</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
+<nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="new"><b>＋</b>New post</button><button data-v="leads"><b>☎</b>Leads</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
 <script>
 const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube Shorts','--yt'],threads:['Threads','--th'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],wa:['WhatsApp Channel','--wa']};
 const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 8:30 PM'],yt:['wait','In review','Connected. Google review sent 10 Dec; no videos queued yet'],threads:['off','Planned','Next stage, needs its own login'],x:['off','Planned','To check: posting may cost money'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
@@ -108,7 +118,26 @@ function render(D){
  document.getElementById('stamp').textContent='Updated '+isoI(n).replace('T',' ')+' IST'+(st.updated?' · stats '+st.updated.slice(0,16).replace('T',' '):'');
 }
 async function load(){const b='../',[qr,qp,qy,pr,pp,py,log,stats]=await Promise.all([J(b+'queue.json'),J(b+'queue_posts.json'),J(b+'queue_youtube.json'),J(b+'posted.json'),J(b+'posted_posts.json'),J(b+'posted_youtube.json'),T(b+'posted_log.csv'),J(b+'stats.json')]);render({qr,qp,qy,pr,pp,py,log,stats})}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','new','acc','cal','act'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hide',v!==b.dataset.v));scrollTo(0,0)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','new','leads','acc','cal','act'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hide',v!==b.dataset.v));scrollTo(0,0);leadsWatch(b.dataset.v==='leads')});
+// Leads: counts only (no names, no phones), read from one sheet endpoint. Polls every 60 s only while this tab is open and visible; never cached by the service worker.
+const LEADS_URL='https://script.google.com/macros/s/AKfycbwmJKPGWC1fsyl1c-12-3KsdG0BDsAoKh8H4KZ030qOpeFhooFgSQza0e4YYpS1Ml4BHw/exec?stats=1';
+let ldTimer=null,ldBusy=false,ldLast=null;
+const ldNum=v=>Number.isFinite(+v)&&v!==null&&v!==''?String(Math.max(0,Math.trunc(+v))):'–';
+function ldShow(d,fresh){
+ ldWait.textContent=ldNum(d.waiting);ldToday.textContent=ldNum(d.today);ldWeek.textContent=ldNum(d.week);ldTotal.textContent=ldNum(d.total);
+ ldMain.className='lead'+(+d.waiting===0?' zero':'')+(fresh?'':' old');
+ let when='';if(d.asOf){const t=new Date(d.asOf);when=isNaN(t)?String(d.asOf).slice(0,40):new Date(t.getTime()+5.5*3600e3).toISOString().slice(0,16).replace('T',' ')+' IST'}
+ ldMsg.innerHTML=fresh?`<span class="pill ok">live</span> Updated ${esc(when||'just now')}`:`<span class="pill wait">old numbers</span> Can't reach the leads sheet right now. Last update ${esc(when||'unknown')}. Trying again in a minute.`}
+async function loadLeads(){
+ if(ldBusy)return;ldBusy=true;
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
+ try{const r=await fetch(LEADS_URL,{cache:'no-store',signal:ac.signal});const d=r.ok?await r.json():null;
+  if(!d||d.ok!==true||!Number.isFinite(+d.waiting))throw new Error('bad');
+  ldLast={waiting:d.waiting,today:d.today,week:d.week,total:d.total,asOf:d.asOf};ldShow(ldLast,true)}
+ catch(e){if(ldLast)ldShow(ldLast,false);else{ldMain.className='lead old';ldWait.textContent='–';ldToday.textContent=ldWeek.textContent=ldTotal.textContent='–';ldMsg.innerHTML='<span class="pill bad">!</span> Can\'t reach the leads sheet right now. Trying again in a minute. You can still open the CRM below.'}}
+ finally{clearTimeout(to);ldBusy=false}}
+function leadsWatch(on){clearInterval(ldTimer);ldTimer=null;if(on){loadLeads();ldTimer=setInterval(()=>{if(!document.hidden)loadLeads()},60000)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ldTimer)loadLeads()});
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;inst.style.display='block'});instBtn.onclick=()=>ip&&ip.prompt();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // New post: this page cannot post anything. It only opens a filled-in request on GitHub, where only the owner's login counts.
