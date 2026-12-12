@@ -13,6 +13,9 @@ on:
       test_alert:
         description: "1 = also send a test alert to the phone"
         default: "0"
+      owner_override_time_window:
+        description: "1 = Threads only: skip the 8 AM-9 PM check for this one manual run (owner's instruction). Default 0."
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -67,6 +70,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          OWNER_OVERRIDE_TIME_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.owner_override_time_window || '0' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 threads_publish.py
       - name: Check Instagram access (read only, manual runs)
