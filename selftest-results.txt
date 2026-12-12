@@ -1,17 +1,10 @@
 PASS no duplicate ids
 PASS one evening post per day
-STOP: missing approved_images/2026-12-12-mutation-c3-1.jpg
-FAIL gate refused 2026-12-12-mutation-carousel
-STOP: missing approved_images/2026-12-13-khatauni-khasra.jpg
-FAIL gate refused 2026-12-13-khatauni-khasra
-STOP: missing approved_images/2026-12-14-seller-id.jpg
-FAIL gate refused 2026-12-14-seller-id
-STOP: missing approved_images/2026-12-15-road-access.jpg
-FAIL gate refused 2026-12-15-road-access
-STOP: missing approved_images/2026-12-16-seller-papers.jpg
-FAIL gate refused 2026-12-16-seller-papers
-STOP: missing approved_images/2026-12-17-site-visit.jpg
-FAIL gate refused 2026-12-17-site-visit
-STOP: missing approved_images/2026-12-18-no-dues.jpg
-FAIL gate refused 2026-12-18-no-dues
-SUMMARY: 7 failed
+PASS gate accepts 2026-12-12-mutation-carousel carousel ['ig', 'fb'] 2026-12-12T19:30
+PASS gate accepts 2026-12-13-khatauni-khasra image ['ig', 'fb'] 2026-12-13T19:30
+PASS gate accepts 2026-12-14-seller-id image ['ig', 'fb'] 2026-12-14T19:30
+PASS gate accepts 2026-12-15-road-access image ['ig', 'fb'] 2026-12-15T19:30
+PASS gate accepts 2026-12-16-seller-papers image ['ig', 'fb'] 2026-12-16T19:30
+PASS gate accepts 2026-12-17-site-visit image ['ig', 'fb'] 2026-12-17T19:30
+PASS gate accepts 2026-12-18-no-dues image ['ig', 'fb'] 2026-12-18T19:30
+SUMMARY: 0 failed
