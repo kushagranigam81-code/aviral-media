@@ -69,7 +69,9 @@ def main():
     posted = json.load(open("posted_threads.json")) if os.path.exists("posted_threads.json") else {}
     tok = os.environ.get("THREADS_TOKEN", "").strip()
     if not DRY and not tok: die("THREADS_TOKEN secret missing")
-    if not DRY and not (8 <= now_ist().hour < 21): print("outside daytime window: nothing posted"); return
+    override = os.environ.get("OWNER_OVERRIDE_TIME_WINDOW", "0") == "1"   # one manual run, set by the owner's own instruction; content checks still apply
+    if override and not DRY: print(f"OWNER OVERRIDE: daytime window skipped for this manual run at {now_ist():%H:%M} IST")
+    elif not DRY and not (8 <= now_ist().hour < 21): print("outside daytime window: nothing posted"); return
     uid = None
     if tok: uid = whoami(tok); print("Threads sign-in OK (Aviral account)")
     elif DRY: print("Threads key not added yet: checking the queue only")
