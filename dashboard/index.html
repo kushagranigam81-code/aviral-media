@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aviral Posts">
 <title>Aviral Post Command Central</title>
 <style>
-:root{--bg:#111214;--card:#181a1e;--card2:#1f2227;--line:#2c2f36;--gold:#C2A063;--ivory:#FAF7F1;--grey:#AAA8A0;--ok:#7bd88f;--wait:#e6c25a;--bad:#ef6a6a;--off:#6b6d73;--fb:#5b8def;--ig:#e1306c;--yt:#ff4e45;--th:#aaa;--pin:#e60023;--li:#2f7fd1;--x:#ccc;--gbp:#4caf50;--wa:#25d366}
+:root{--bg:#111214;--card:#181a1e;--card2:#1f2227;--line:#2c2f36;--gold:#C2A063;--ivory:#FAF7F1;--grey:#AAA8A0;--ok:#7bd88f;--wait:#e6c25a;--bad:#ef6a6a;--off:#6b6d73;--fb:#5b8def;--ig:#e1306c;--yt:#ff4e45;--th:#aaa;--pin:#e60023;--li:#2f7fd1;--x:#ccc;--gbp:#4caf50;--wa:#25d366;--tg:#2aabee}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ivory);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
 .wrap{max-width:760px;margin:auto;padding:14px 14px 0}
 header{display:flex;align-items:center;gap:12px;padding:10px 0 4px}header img{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold)}
@@ -60,20 +60,21 @@ WhatsApp or call +91 63927 71476.</textarea>
 </div>
 <nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="new"><b>＋</b>New post</button><button data-v="leads"><b>☎</b>Leads</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
 <script>
-const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube Shorts','--yt'],threads:['Threads','--th'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],wa:['WhatsApp Channel','--wa']};
-const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 11 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 11 PM'],yt:['wait','In review','Connected. Google review sent 10 Dec; no videos queued yet'],threads:['ok','Live','First post out 12 Dec. Two text posts a day (12:40 PM and 7:50 PM), automatic'],x:['off','Planned','To check: posting may cost money'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
+const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube Shorts','--yt'],threads:['Threads','--th'],telegram:['Telegram','--tg'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],wa:['WhatsApp Channel','--wa']};
+const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 11 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 11 PM'],yt:['wait','In review','Connected. Google review sent 10 Dec; no videos queued yet'],threads:['ok','Live','First post out 12 Dec. Two text posts a day (12:40 PM and 7:50 PM), automatic'],telegram:['ok','Ready','Bot is channel admin. Test text post 13 Dec noon, then a picture each evening at 7:40 PM, automatic'],x:['off','One tap','One tap, no free API: ready-to-tap card with alert'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
 const LINK={fb:'https://www.facebook.com/profile.php?id=61596782024822',ig:'https://www.instagram.com/aviral.infratech/',yt:'https://studio.youtube.com'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),T=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'');
 const nowIst=()=>new Date(Date.now()+5.5*3600e3), isoI=d=>d.toISOString().slice(0,16);
 function rel(iso){if(!iso)return'never';const a=new Date(iso+'+05:30'),m=Math.round((Date.now()-a)/60000);if(m<-60*24)return'in '+Math.round(-m/1440)+' d';if(m<0)return'in '+Math.round(-m/60*10)/10+' h';if(m<60)return m+' min ago';if(m<1440)return Math.round(m/60)+' h ago';return Math.round(m/1440)+' d ago'}
 function model(D){
- const posted=Object.assign({},D.pr||{},D.pp||{},D.py||{},D.pt||{});
+ const posted=Object.assign({},D.pr||{},D.pp||{},D.py||{},D.pt||{},D.pg||{});
  const items=[];
  for(const i of D.qr||[]) for(const p of i.platforms||[]) items.push({id:i.id||i.file,key:i.file+':'+p,p,at:i.publish_after_ist,kind:'reel',title:i.id||i.file});
  for(const i of D.qp||[]) for(const p of i.platforms||[]) items.push({id:i.id,key:i.id+':'+p,p,at:i.publish_after_ist,kind:i.type,title:i.id});
  for(const i of D.qy||[]) items.push({id:i.id,key:i.id,p:'yt',at:i.publish_at||i.upload_after_ist,kind:'short',title:i.id});
  for(const i of D.qt||[]) items.push({id:i.id,key:i.id,p:'threads',at:i.publish_after_ist,kind:'text',title:i.id});
+ for(const i of D.qg||[]) items.push({id:i.id,key:i.id,p:'telegram',at:i.publish_after_ist,kind:i.type,title:i.id});
   const log=(D.log||'').trim().split('\n').filter(Boolean).map(l=>{const c=l.split(',');return{date:c[0],time:c[1],p:c[2],id:c[3],post:c[4],cap:c.slice(5).join(',')}}).reverse();
  const n=nowIst(),today=isoI(n).slice(0,10);
  for(const it of items){const got=posted[it.key];it.st=got?'posted':((it.at||'')<isoI(n)?(n.getUTCHours()>=23?'missed':'due'):'scheduled')}
@@ -118,7 +119,7 @@ function render(D){
  document.getElementById('v-act').innerHTML=v;
  document.getElementById('stamp').textContent='Updated '+isoI(n).replace('T',' ')+' IST'+(st.updated?' · stats '+st.updated.slice(0,16).replace('T',' '):'');
 }
-async function load(){const b='../',[qr,qp,qy,pr,pp,py,log,stats,qt,pt]=await Promise.all([J(b+'queue.json'),J(b+'queue_posts.json'),J(b+'queue_youtube.json'),J(b+'posted.json'),J(b+'posted_posts.json'),J(b+'posted_youtube.json'),T(b+'posted_log.csv'),J(b+'stats.json'),J(b+'queue_threads.json'),J(b+'posted_threads.json')]);render({qr,qp,qy,pr,pp,py,log,stats,qt,pt})}
+async function load(){const b='../',[qr,qp,qy,pr,pp,py,log,stats,qt,pt,qg,pg]=await Promise.all([J(b+'queue.json'),J(b+'queue_posts.json'),J(b+'queue_youtube.json'),J(b+'posted.json'),J(b+'posted_posts.json'),J(b+'posted_youtube.json'),T(b+'posted_log.csv'),J(b+'stats.json'),J(b+'queue_threads.json'),J(b+'posted_threads.json'),J(b+'queue_telegram.json'),J(b+'posted_telegram.json')]);render({qr,qp,qy,pr,pp,py,log,stats,qt,pt,qg,pg})}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','new','leads','acc','cal','act'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hide',v!==b.dataset.v));scrollTo(0,0);leadsWatch(b.dataset.v==='leads')});
 // Leads: counts only (no names, no phones), read from one sheet endpoint. Polls every 60 s only while this tab is open and visible; never cached by the service worker.
 const LEADS_URL='https://script.google.com/macros/s/AKfycbwmJKPGWC1fsyl1c-12-3KsdG0BDsAoKh8H4KZ030qOpeFhooFgSQza0e4YYpS1Ml4BHw/exec?stats=1';
