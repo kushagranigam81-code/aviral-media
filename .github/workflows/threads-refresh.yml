@@ -1,0 +1,35 @@
+name: threads-refresh
+# Renews the Threads key before it runs out (keys last 60 days). Posts nothing.
+on:
+  schedule:
+    - cron: "23 5 * * 1"      # Mondays, about 10:53 AM IST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Renew the key if it is old enough
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CAN_SAVE: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+        run: python3 threads_refresh.py
+      - name: Save the new key into the secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -f new_threads_token.txt ]; then
+            echo "::add-mask::$(cat new_threads_token.txt)"
+            gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" < new_threads_token.txt
+            rm -f new_threads_token.txt
+            echo "{\"token_set_on\": \"$(TZ=Asia/Kolkata date +%F)\"}" > threads_state.json
+            git config user.name "aviral-publisher"; git config user.email "info@aviralinfratech.com"
+            git add threads_state.json; git commit -m "Threads key renewed"
+            for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+            exit 1
+          fi

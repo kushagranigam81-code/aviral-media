@@ -63,6 +63,12 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 youtube_publish.py
+      - name: Post to Threads (only once a key is added)
+        if: ${{ !cancelled() }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+        run: python3 threads_publish.py
       - name: Check Instagram access (read only, manual runs)
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
         continue-on-error: true
@@ -87,11 +93,19 @@ jobs:
           EVENT: ${{ github.event_name }}
           TEST_ALERT: ${{ github.event_name == 'workflow_dispatch' && inputs.test_alert || '0' }}
         run: python3 notify.py
+      - name: WhatsApp Channel card for Sahil
+        if: always()
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC_SAHIL: ${{ secrets.NTFY_TOPIC_SAHIL }}
+          NTFY_TOPIC_DONE: ${{ secrets.NTFY_TOPIC_DONE }}
+        run: python3 whatsapp_card.py
       - name: Save log
         if: always()
         run: |
           git config user.name "aviral-publisher"; git config user.email "info@aviralinfratech.com"
-          for f in posted.json posted_log.csv posted_posts.json posted_youtube.json stats.json alert_state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in posted.json posted_log.csv posted_posts.json posted_youtube.json posted_threads.json stats.json alert_state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "log posts"
           # a post sent from the app may have been saved meanwhile: take it first, so the log is never lost
