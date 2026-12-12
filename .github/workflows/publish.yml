@@ -4,7 +4,8 @@ on:
     # GitHub starts timed runs late or skips them, so ask often and avoid the busy :00 and :30 minutes.
     - cron: "37,47,57 2 * * *"                # 8:07-8:27 AM IST
     - cron: "7,17,27,37,47,57 3-14 * * *"     # every 10 min, 8:37 AM-8:27 PM IST
-    - cron: "4,9,14,19 15 * * *"              # late fallback, 8:34-8:49 PM IST (nothing is posted after 9 PM)
+    - cron: "4,19,34,49 15,16 * * *"         # late fallback, 8:34-10:49 PM IST
+    - cron: "4,19 17 * * *"                 # last runs 10:34 and 10:49 PM IST (nothing is posted after 11 PM)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -14,7 +15,7 @@ on:
         description: "1 = also send a test alert to the phone"
         default: "0"
       owner_override_time_window:
-        description: "1 = Threads only: skip the 8 AM-9 PM check for this one manual run (owner's instruction). Default 0."
+        description: "1 = Threads only: skip the posting-window check for this one manual run (owner's instruction). Default 0."
         default: "0"
 permissions:
   contents: write
