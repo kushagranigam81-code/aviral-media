@@ -71,7 +71,7 @@ def main():
     if not DRY and not tok: die("THREADS_TOKEN secret missing")
     if not DRY and not (8 <= now_ist().hour < 21): print("outside daytime window: nothing posted"); return
     uid = None
-    if tok and (not DRY or q): uid = whoami(tok); print("Threads sign-in OK (Aviral account)")
+    if tok: uid = whoami(tok); print("Threads sign-in OK (Aviral account)")
     elif DRY: print("Threads key not added yet: checking the queue only")
     done = 0; failed = 0
     for it in q:
