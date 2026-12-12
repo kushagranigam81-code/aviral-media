@@ -1,1 +1,172 @@
-[]
+[
+ {
+  "id": "2026-12-12-mutation-carousel",
+  "type": "carousel",
+  "platforms": [
+   "ig",
+   "fb"
+  ],
+  "files": [
+   "2026-12-12-mutation-c3-1.jpg",
+   "2026-12-12-mutation-c3-2.jpg",
+   "2026-12-12-mutation-c3-3.jpg",
+   "2026-12-12-mutation-c3-4.jpg",
+   "2026-12-12-mutation-c3-5.jpg",
+   "2026-12-12-mutation-c3-6.jpg",
+   "2026-12-12-mutation-c3-7.jpg"
+  ],
+  "sha256": {
+   "2026-12-12-mutation-c3-1.jpg": "a349ee4f99b7a718c1952cdad496d768b4c5193a470e9a3260df2214907aca4a",
+   "2026-12-12-mutation-c3-2.jpg": "897d86a277e2b4f70d2415bf2ab2a00a0ffe0ba76e7d8905a5eb5d0ef9a94e8c",
+   "2026-12-12-mutation-c3-3.jpg": "c6d1c88b00f91e970b8b6400bd87755089fa7d9c001fb1419bc54c7d5c35326f",
+   "2026-12-12-mutation-c3-4.jpg": "6f8fa5821c441cd0541db941173e5cb6ae3c2c2932ede6526fa2ff2a2b6897bd",
+   "2026-12-12-mutation-c3-5.jpg": "374e1ae73ad58245fc98481bf4c52a2d44123838253ef9abda2acb0f31b823df",
+   "2026-12-12-mutation-c3-6.jpg": "a5badf42f9cbf71643e825afee7dbb073898a0c23359b13bd77547f6d5daabde",
+   "2026-12-12-mutation-c3-7.jpg": "6eb9d25e7f16cb3e75caa291b9e654f28087d1d842c6c5b4feef2f13bce194a6"
+  },
+  "caption": "Registry ke baad khatauni mein naam kaise chadhta hai? Dakhil-kharij (mutation) 5 steps: registry, mutation case, public notice, lekhpal report aur tehsildar order, phir khatauni mein naam.\n\nFree guide aur paper check: WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Mutation #DakhilKharij #Khatauni #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers",
+  "publish_after_ist": "2026-12-12T19:30",
+  "keyword": "PAPERS",
+  "style": "onyx-gold",
+  "source": "growth-hq",
+  "checked_by": "claude-visual"
+ },
+ {
+  "id": "2026-12-13-khatauni-khasra",
+  "type": "image",
+  "platforms": [
+   "ig",
+   "fb"
+  ],
+  "files": [
+   "2026-12-13-khatauni-khasra.jpg"
+  ],
+  "sha256": {
+   "2026-12-13-khatauni-khasra.jpg": "6d13bee39c7db4a8f3cddc550979c140b84676b26752b5775c4af7de74a9d1e8"
+  },
+  "caption": "Khatauni aur khasra ka fark pata hai? Khasra zameen ka number hai, khatauni mein khasra, khata aur malik ka naam hota hai. Dono seller ke kagaz se match karein. upbhulekh.gov.in par free check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Khatauni #Khasra #PlotInLucknow #UPBhulekh #LucknowProperty #KanpurRoad #PropertyPapers",
+  "publish_after_ist": "2026-12-13T19:30",
+  "keyword": "PAPERS",
+  "style": "onyx-gold",
+  "source": "growth-hq",
+  "checked_by": "claude-visual",
+  "alt_text": [
+   "KHATAUNI vs KHASRA: Khasra number kya batata hai?"
+  ]
+ },
+ {
+  "id": "2026-12-14-seller-id",
+  "type": "image",
+  "platforms": [
+   "ig",
+   "fb"
+  ],
+  "files": [
+   "2026-12-14-seller-id.jpg"
+  ],
+  "sha256": {
+   "2026-12-14-seller-id.jpg": "b8e78f28da23394a7245bb45bc1a70fdce8e494bcab684f216496429a967e51c"
+  },
+  "caption": "Seller ka naam Aadhaar, khatauni aur purani registry, teeno par ek jaisa hona chahiye. Spelling ya pita ke naam mein farq ho toh pehle sahi karwayein, phir token.\n\nFree checklist: WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#PlotBuyingTips #Lucknow #PlotInLucknow #PropertyPapers #KanpurRoad #LucknowRealEstate",
+  "publish_after_ist": "2026-12-14T19:30",
+  "keyword": "CHECKLIST",
+  "style": "onyx-gold",
+  "source": "growth-hq",
+  "checked_by": "claude-visual",
+  "alt_text": [
+   "SELLER CHECK: Seller ka naam sab kagaz par ek jaisa?"
+  ]
+ },
+ {
+  "id": "2026-12-15-road-access",
+  "type": "image",
+  "platforms": [
+   "ig",
+   "fb"
+  ],
+  "files": [
+   "2026-12-15-road-access.jpg"
+  ],
+  "sha256": {
+   "2026-12-15-road-access.jpg": "1b729d4501dfdcb331953d45116b73bfdb699b33d38db1149b1148ba9dc48993"
+  },
+  "caption": "Plot tak jaane ka rasta kagaz par hai ya sirf zubaani? Layout map mein road ki chaudai dekhein aur pata karein rasta kiski zameen se jata hai. Site par khud chal ke dekhein.\n\nFree checklist: WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo.\n\n#PlotInLucknow #KanpurRoad #LayoutMap #PropertyPapers #LucknowProperty #PlotBuyingTips",
+  "publish_after_ist": "2026-12-15T19:30",
+  "keyword": "CHECKLIST",
+  "style": "onyx-gold",
+  "source": "growth-hq",
+  "checked_by": "claude-visual",
+  "alt_text": [
+   "ROAD ACCESS: Plot tak jaane ka rasta kagaz par hai?"
+  ]
+ },
+ {
+  "id": "2026-12-16-seller-papers",
+  "type": "image",
+  "platforms": [
+   "ig",
+   "fb"
+  ],
+  "files": [
+   "2026-12-16-seller-papers.jpg"
+  ],
+  "sha256": {
+   "2026-12-16-seller-papers.jpg": "12b59014222032f6ca34db505676a4c701f3273ed6c6bd1d34f3252c35b5f77f"
+  },
+  "caption": "Token dene se pehle seller se 3 kagaz maangein: khatauni aur purani registry, encumbrance certificate (EC), aur Aadhaar-PAN. Photocopy nahi, original dekhein.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#PlotPapers #Lucknow #PlotInLucknow #EncumbranceCertificate #KanpurRoad #PropertyPapers",
+  "publish_after_ist": "2026-12-16T19:30",
+  "keyword": "PAPERS",
+  "style": "onyx-gold",
+  "source": "growth-hq",
+  "checked_by": "claude-visual",
+  "alt_text": [
+   "SELLER SE MAANGEIN: Token se pehle 3 kagaz zaroor"
+  ]
+ },
+ {
+  "id": "2026-12-17-site-visit",
+  "type": "image",
+  "platforms": [
+   "ig",
+   "fb"
+  ],
+  "files": [
+   "2026-12-17-site-visit.jpg"
+  ],
+  "sha256": {
+   "2026-12-17-site-visit.jpg": "69af51dc00fd6a8b12809e46e35fabc0d26d0b8ad4c6def2b892952d22167773"
+  },
+  "caption": "Site visit par 3 cheezein dekhein: boundary aur naapi kagaz se match karein, road aur paani-bijli, aas-paas ka vikas.\n\nFree checklist: WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#SiteVisit #PlotInLucknow #Lucknow #KanpurRoad #PlotBuyingTips #LucknowRealEstate",
+  "publish_after_ist": "2026-12-17T19:30",
+  "keyword": "CHECKLIST",
+  "style": "onyx-gold",
+  "source": "growth-hq",
+  "checked_by": "claude-visual",
+  "alt_text": [
+   "SITE VISIT: Site par jaake ye 3 cheezein dekhein"
+  ]
+ },
+ {
+  "id": "2026-12-18-no-dues",
+  "type": "image",
+  "platforms": [
+   "ig",
+   "fb"
+  ],
+  "files": [
+   "2026-12-18-no-dues.jpg"
+  ],
+  "sha256": {
+   "2026-12-18-no-dues.jpg": "8b3c1915b68cc7635d64780e28b014f8e3e7df80a74e365e6ed6a06b1b287c21"
+  },
+  "caption": "Plot par loan ya court case toh nahi? EC se registered sale aur mortgage dikhte hain, court case ka check alag se karwayein. Seller se likhit mein 'koi dues nahi' lein.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo.\n\n#PlotPapers #Lucknow #PlotInLucknow #KanpurRoad #PropertyPapers #LucknowProperty",
+  "publish_after_ist": "2026-12-18T19:30",
+  "keyword": "PAPERS",
+  "style": "onyx-gold",
+  "source": "growth-hq",
+  "checked_by": "claude-visual",
+  "alt_text": [
+   "LOAN YA CASE?: Plot par loan ya case toh nahi?"
+  ]
+ }
+]
