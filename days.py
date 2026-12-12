@@ -2,7 +2,7 @@
 """What is scheduled for a given day. Owner's rule: a post's time may move, its day may not."""
 import datetime as dt, json
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-NAMES = {"fb": "Facebook", "ig": "Instagram", "yt": "YouTube", "threads": "Threads"}
+NAMES = {"fb": "Facebook", "ig": "Instagram", "yt": "YouTube", "threads": "Threads", "telegram": "Telegram"}
 
 def load(path, default):
     try: return json.load(open(path, encoding="utf-8-sig"))
@@ -27,6 +27,8 @@ def entries():
         if not it.get("publish_at"): add(it.get("upload_after_ist"), "yt", it.get("id") in yt)
     th = load("posted_threads.json", {})
     for it in load("queue_threads.json", []): add(it.get("publish_after_ist"), "threads", it.get("id") in th)
+    tg = load("posted_telegram.json", {})
+    for it in load("queue_telegram.json", []): add(it.get("publish_after_ist"), "telegram", it.get("id") in tg)
     return out
 
 def on_day(day):
