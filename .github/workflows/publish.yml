@@ -74,6 +74,12 @@ jobs:
           OWNER_OVERRIDE_TIME_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.owner_override_time_window || '0' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 threads_publish.py
+      - name: Post to Telegram channel (only once the bot token is added)
+        if: ${{ !cancelled() }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+        run: python3 telegram_publish.py
       - name: Check Instagram access (read only, manual runs)
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
         continue-on-error: true
@@ -110,7 +116,7 @@ jobs:
         if: always()
         run: |
           git config user.name "aviral-publisher"; git config user.email "info@aviralinfratech.com"
-          for f in posted.json posted_log.csv posted_posts.json posted_youtube.json posted_threads.json stats.json alert_state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in posted.json posted_log.csv posted_posts.json posted_youtube.json posted_threads.json posted_telegram.json stats.json alert_state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "log posts"
           # a post sent from the app may have been saved meanwhile: take it first, so the log is never lost
