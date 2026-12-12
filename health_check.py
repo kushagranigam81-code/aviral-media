@@ -38,8 +38,9 @@ for it in load("queue.json", []):
 for it in load("queue_posts.json", []):
     for p in it.get("platforms", []): add(p, (it.get("publish_after_ist") or "")[:10])
 for it in load("queue_threads.json", []): add("threads", (it.get("publish_after_ist") or "")[:10])
+for it in load("queue_telegram.json", []): add("telegram", (it.get("publish_after_ist") or "")[:10])
 for it in load("queue_youtube.json", []): add("yt", (it.get("publish_at") or it.get("upload_after_ist") or "")[:10])
-for p in ("ig", "fb", "threads", "yt"):
+for p in ("ig", "fb", "threads", "yt", "telegram"):
     if len(days.get(p, ())) < 3: bad.append(f"queue low for {p}: {len(days.get(p, ()))} future day(s)")
 # scheduler alive: stats.json is rewritten every publish run
 st = load("stats.json", {}).get("history", [])
