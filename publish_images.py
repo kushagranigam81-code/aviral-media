@@ -44,9 +44,9 @@ def check_item(it):
             if b in t: die(f"banned text '{b}' read inside image {f}")
     if it["type"] != "text" and not it.get("checked_by"): die(f"{it['id']} not marked checked_by")
 
-def api(method, url, tok, **p):
+def api(method, endpoint, tok, **p):
     p["access_token"] = tok; data = urllib.parse.urlencode(p)
-    req = urllib.request.Request(url, data.encode(), method="POST") if method == "POST" else urllib.request.Request(url + "?" + data)
+    req = urllib.request.Request(endpoint, data.encode(), method="POST") if method == "POST" else urllib.request.Request(endpoint + "?" + data)
     try: return json.load(urllib.request.urlopen(req, timeout=120))
     except urllib.error.HTTPError as e: die(f"Meta API error {e.code}: {e.read().decode()[:300].replace(tok, '***')}")
 
