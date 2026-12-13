@@ -10,7 +10,13 @@ PAGE = "https://kushagranigam81-code.github.io/aviral-media/sahil/"
 BAD = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
 READY_FROM, NUDGE_FROM = (12, 45), 20          # alert at about 12:45 PM; owner reminder from 8 PM
 
+def wa_items(today):
+    """Updates written for the WhatsApp Channel itself (queue_whatsapp.json). When there is one today, it is used instead of the Instagram/Facebook captions."""
+    return [(it.get("id"), it.get("text", ""), str(it.get("publish_after_ist", ""))[11:16] or None) for it in days.load("queue_whatsapp.json", []) if str(it.get("publish_after_ist", "")).startswith(today)]
+
 def todays_items(today):
+    own = wa_items(today)
+    if own: return [(n, t) for n, t, _ in own]
     out = []
     for f, key in (("queue_posts.json", "id"), ("queue.json", "file")):
         for it in days.load(f, []):
@@ -38,7 +44,10 @@ def main(now=None):
     if not sahil or not done: print("WhatsApp card not set up yet (Sahil's topics missing)"); return
     state = notify.load("alert_state.json", {})
     items = todays_items(today)
-    if (now.hour, now.minute) >= READY_FROM and now.hour < NUDGE_FROM and state.get("wa_ready") != today:
+    ready = READY_FROM
+    own = [w for _, _, w in wa_items(today) if w]
+    if own: h, m = min(own).split(":"); ready = (int(h), int(m))         # a Channel update can set its own alert time
+    if (now.hour, now.minute) >= ready and now.hour < NUDGE_FROM and state.get("wa_ready") != today:
         if not items:
             print("nothing scheduled today for the WhatsApp card")
         else:
