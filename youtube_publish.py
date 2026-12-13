@@ -9,8 +9,8 @@ BAD = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "o
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 def die(m): print("STOP:", m); sys.exit(1)
 def now(): return dt.datetime.now(IST)
-def ocr(path):
-    d = tempfile.mkdtemp(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", "fps=2,scale=720:-1", f"{d}/f%03d.png"], check=True)
+def ocr(path, fps=2):
+    d = tempfile.mkdtemp(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", f"fps={fps},scale=720:-1", f"{d}/f%03d.png"], check=True)
     out = []
     for f in sorted(os.listdir(d)):
         r = subprocess.run(["tesseract", f"{d}/{f}", "-", "--psm", "6"], capture_output=True, text=True)
@@ -23,17 +23,28 @@ def check(it, path):
         for b in BAD:
             if b in t.lower(): die(f"banned '{b}' in text of {it['id']}")
     if "63927 71476" not in it["description"]: die("description lacks 63927 71476")
-    if "#shorts" not in (it["title"] + it["description"]).lower(): die("needs #Shorts")
+    long = it.get("kind") == "long"                  # a normal long video: no #Shorts, scanned once a second
+    if not long and "#shorts" not in (it["title"] + it["description"]).lower(): die("needs #Shorts")
+    if long and "#shorts" in (it["title"] + it["description"]).lower(): die("a long video must not be tagged #Shorts")
     if hashlib.sha256(open(path, "rb").read()).hexdigest() != it["sha256"]: die("sha256 mismatch")
+    th = os.path.join("approved", it["thumbnail"]) if it.get("thumbnail") else None
+    if th:
+        if not os.path.exists(th): die(f"missing {th}")
+        if hashlib.sha256(open(th, "rb").read()).hexdigest() != it.get("thumbnail_sha256"): die("thumbnail sha256 mismatch")
     if not (os.environ.get("SKIP_OCR") == "1" and DRY):
-        t = ocr(path)
+        t = ocr(path, 1 if long else 2)
+        if th: t += ocr_image(th)
         for b in ["70806", "66665", "rera", "₹"]:
             if b in t: die(f"'{b}' read inside video {it['id']}")
+def ocr_image(path):
+    r = subprocess.run(["tesseract", path, "-", "--psm", "6"], capture_output=True, text=True)
+    if r.returncode != 0: die("tesseract missing (fail closed)")
+    return r.stdout.lower().replace(" ", "")
 def token():
     d = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
     return json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", d), timeout=60))["access_token"]
 def upload(it, path, tok):
-    meta = {"snippet": {"title": it["title"], "description": it["description"], "tags": it.get("tags", []), "categoryId": "22"},
+    meta = {"snippet": {"title": it["title"], "description": it["description"], "tags": it.get("tags", []), "categoryId": "27" if it.get("kind") == "long" else "22"},
             "status": {"privacyStatus": "private" if it.get("publish_at") else it.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
     if it.get("publish_at"): meta["status"]["publishAt"] = it["publish_at"]
     size = os.path.getsize(path)
@@ -41,7 +52,14 @@ def upload(it, path, tok):
         headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"})
     loc = urllib.request.urlopen(r, timeout=60).headers["Location"]
     put = urllib.request.Request(loc, open(path, "rb").read(), method="PUT", headers={"Content-Type": "video/mp4"})
-    return json.load(urllib.request.urlopen(put, timeout=600))["id"]
+    vid = json.load(urllib.request.urlopen(put, timeout=900))["id"]
+    if it.get("thumbnail"):                       # custom thumbnail: if YouTube does not allow it yet, the video still stays up
+        try:
+            tp = os.path.join("approved", it["thumbnail"])
+            urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", open(tp, "rb").read(), method="POST",
+                headers={"Authorization": "Bearer " + tok, "Content-Type": "image/jpeg"}), timeout=120); print("thumbnail set")
+        except Exception as e: print("thumbnail not set (video is up):", type(e).__name__, str(e)[:120])
+    return vid
 def main():
     q = json.load(open("queue_youtube.json")) if os.path.exists("queue_youtube.json") else []
     posted = json.load(open("posted_youtube.json")) if os.path.exists("posted_youtube.json") else {}
