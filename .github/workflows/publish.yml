@@ -17,8 +17,16 @@ on:
       owner_override_time_window:
         description: "1 = Threads only: skip the posting-window check for this one manual run (owner's instruction). Default 0."
         default: "0"
+      until:
+        description: "Leave empty. Set by the publisher itself: stay on until this time (IST), then post."
+        default: ""
 permissions:
   contents: write
+  actions: write
+# at most one follow-on run waiting and one behind it; all other runs are unaffected
+concurrency:
+  group: ${{ inputs.until && 'stay-on' || github.run_id }}
+  cancel-in-progress: false
 jobs:
   wait:
     # A timed run that starts a little early waits for today's next post.
@@ -27,8 +35,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - if: github.event_name == 'schedule'
+      - if: github.event_name == 'schedule' || inputs.until
         continue-on-error: true
+        env:
+          UNTIL: ${{ inputs.until }}
         run: python3 wait.py
   publish:
     needs: wait
@@ -49,7 +59,7 @@ jobs:
           IG_ID: ${{ vars.IG_ID }}
           PAGE_ID: ${{ vars.PAGE_ID }}
           # Timer runs are LIVE only when repo variable LIVE=1 is set by the owner; manual runs follow the input.
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+          DRY_RUN: ${{ inputs.until && vars.LIVE != '1' && '1' || github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 publisher.py
       - name: Publish due image and text posts
         if: ${{ !cancelled() }}
@@ -57,7 +67,7 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           IG_ID: ${{ vars.IG_ID }}
           PAGE_ID: ${{ vars.PAGE_ID }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+          DRY_RUN: ${{ inputs.until && vars.LIVE != '1' && '1' || github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 publish_images.py
       - name: Upload due YouTube Shorts
         if: ${{ !cancelled() }}
@@ -65,20 +75,20 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+          DRY_RUN: ${{ inputs.until && vars.LIVE != '1' && '1' || github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 youtube_publish.py
       - name: Post to Threads (only once a key is added)
         if: ${{ !cancelled() }}
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           OWNER_OVERRIDE_TIME_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.owner_override_time_window || '0' }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+          DRY_RUN: ${{ inputs.until && vars.LIVE != '1' && '1' || github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 threads_publish.py
       - name: Post to Telegram channel (only once the bot token is added)
         if: ${{ !cancelled() }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
+          DRY_RUN: ${{ inputs.until && vars.LIVE != '1' && '1' || github.event_name == 'workflow_dispatch' && inputs.dry_run || (vars.LIVE == '1' && '0' || '1') }}
         run: python3 telegram_publish.py
       - name: Check Instagram access (read only, manual runs)
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
@@ -122,3 +132,15 @@ jobs:
           # a post sent from the app may have been saved meanwhile: take it first, so the log is never lost
           for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
           exit 1
+      - name: Stay on for the next post
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIVE_RUN: ${{ vars.LIVE == '1' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == '0') && '1' || '0' }}
+        run: |
+          [ "$LIVE_RUN" = "1" ] || exit 0
+          NEXT=$(python3 wait.py --next)
+          [ -n "$NEXT" ] || { echo "nothing else due within 2 hours"; exit 0; }
+          echo "staying on for $NEXT"
+          gh workflow run publish.yml --ref main -f dry_run=0 -f until="$NEXT"
