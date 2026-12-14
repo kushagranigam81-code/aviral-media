@@ -4,7 +4,7 @@ Secret (env only): TELEGRAM_BOT_TOKEN. Queue: queue_telegram.json. Dry run by de
 Same safety gate as the other publishers: public number only, no banned words, fingerprint for pictures, a post stays on
 its own day (same-day deadline 11 PM IST), and nothing is posted twice. It refuses to post unless the channel is the Aviral one.
 Until the bot token is added it does nothing and does not fail the run."""
-import csv, datetime as dt, hashlib, json, os, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import csv, datetime as dt, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 API = "https://api.telegram.org/bot{tok}/{method}"
 BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved_images/")
 DRY = os.environ.get("DRY_RUN", "1") != "0"
@@ -43,8 +43,14 @@ def check_item(it):
 
 def call(tok, method, **p):
     req = urllib.request.Request(API.format(tok=tok, method=method), urllib.parse.urlencode(p).encode(), method="POST")
-    try: r = json.load(urllib.request.urlopen(req, timeout=60))
-    except urllib.error.HTTPError as e: die(f"Telegram API error {e.code}: {e.read().decode()[:300].replace(tok, '***')}")
+    reading = method.startswith("get")
+    for attempt in (1, 2, 3, 4):                       # the first try and 3 retries of a failed connection
+        try: r = json.load(urllib.request.urlopen(req, timeout=60)); break
+        except urllib.error.HTTPError as e: die(f"Telegram API error {e.code}: {e.read().decode()[:300].replace(tok, '***')}")
+        except (urllib.error.URLError, OSError) as e:
+            # a send is repeated only if the request never got through (URLError), never after a lost reply: no double post
+            if attempt == 4 or not (reading or isinstance(e, urllib.error.URLError)): die(f"Telegram connection failed ({type(e).__name__})")
+            print(f"Telegram connection failed, retry {attempt} of 3"); time.sleep(5 * attempt)
     if not r.get("ok"): die("Telegram refused: " + str(r)[:200].replace(tok, '***'))
     return r["result"]
 
