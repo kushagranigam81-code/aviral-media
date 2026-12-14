@@ -1,0 +1,17 @@
+{
+ "as_of": "2026-12-14 09:40",
+ "x": {
+  "scheduled": [
+   {"at": "2026-12-14T12:40", "title": "Road access on paper"},
+   {"at": "2026-12-14T19:50", "title": "Mutation after registry"},
+   {"at": "2026-12-15T12:40", "title": "3 papers before token"},
+   {"at": "2026-12-15T19:50", "title": "Site visit: boundary and road"},
+   {"at": "2026-12-16T12:40", "title": "Loan or case on the plot"},
+   {"at": "2026-12-16T19:50", "title": "NRI paper check"},
+   {"at": "2026-12-17T12:40", "title": "Khatauni free check online"},
+   {"at": "2026-12-17T19:50", "title": "Saturday free paper check"},
+   {"at": "2026-12-18T12:40", "title": "Registry day originals"},
+   {"at": "2026-12-18T19:50", "title": "Dues cleared in writing"}
+  ]
+ }
+}

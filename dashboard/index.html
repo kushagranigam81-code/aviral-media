@@ -60,8 +60,10 @@ WhatsApp or call +91 63927 71476.</textarea>
 </div>
 <nav><button class="on" data-v="today"><b>◉</b>Today</button><button data-v="new"><b>＋</b>New post</button><button data-v="leads"><b>☎</b>Leads</button><button data-v="acc"><b>▦</b>Accounts</button><button data-v="cal"><b>▤</b>Calendar</button><button data-v="act"><b>≋</b>Activity</button></nav>
 <script>
-const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube Shorts','--yt'],threads:['Threads','--th'],telegram:['Telegram','--tg'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],wa:['WhatsApp Channel','--wa']};
-const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 11 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 11 PM'],yt:['wait','In review','Connected. Google review sent 10 Dec; no videos queued yet'],threads:['ok','Live','First post out 12 Dec. Two text posts a day (12:40 PM and 7:50 PM), automatic'],telegram:['ok','Ready','Bot is channel admin. Test text post 13 Dec noon, then a picture each evening at 7:40 PM, automatic'],x:['off','One tap','One tap, no free API: ready-to-tap card with alert'],pin:['off','Planned','Next stage'],li:['off','Planned','Next stage'],gbp:['off','Planned','Next stage'],wa:['off','Manual','No posting API exists: manual only']};
+const PL={fb:['Facebook Page','--fb'],ig:['Instagram','--ig'],yt:['YouTube','--yt'],threads:['Threads','--th'],telegram:['Telegram','--tg'],x:['X','--x'],pin:['Pinterest','--pin'],li:['LinkedIn','--li'],gbp:['Google Business','--gbp'],q:['Quora','--bad'],wa:['WhatsApp Channel','--wa']};
+const MODE={fb:['ok','Automatic','Posts by itself every day, retries until 11 PM'],ig:['ok','Automatic','Posts by itself every day, retries until 11 PM'],yt:['ok','Automatic','Uploads queued videos by itself: Shorts at 3 PM, long videos as scheduled'],threads:['ok','Automatic','Two text posts a day (12:40 PM and 7:50 PM)'],telegram:['ok','Automatic','One text post a day'],x:['ok','Posted through Buffer','Buffer posts two a day, 12:40 PM and 7:50 PM. Its free plan holds 10 at a time, so it is refilled as posts go out'],pin:['off','Not automatic yet','Not connected to the publisher'],li:['off','Not automatic yet','Not connected to the publisher'],gbp:['off','Not automatic yet','Not connected to the publisher'],q:['off','One tap','Posted by hand. No free posting API'],wa:['wait','One tap','Sahil gets an alert about 12:45 PM with the day\'s post, and sends it']};
+// platforms our publisher does not post to: show a label, never a count of 0
+const OUTSIDE={x:1,pin:1,li:1,gbp:1,q:1,wa:1};
 const LINK={fb:'https://www.facebook.com/profile.php?id=61596782024822',ig:'https://www.instagram.com/aviral.infratech/',yt:'https://studio.youtube.com'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),T=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'');
@@ -78,7 +80,8 @@ function model(D){
   const log=(D.log||'').trim().split('\n').filter(Boolean).map(l=>{const c=l.split(',');return{date:c[0],time:c[1],p:c[2],id:c[3],post:c[4],cap:c.slice(5).join(',')}}).reverse();
  const n=nowIst(),today=isoI(n).slice(0,10);
  for(const it of items){const got=posted[it.key];it.st=got?'posted':((it.at||'')<isoI(n)?(n.getUTCHours()>=23?'missed':'due'):'scheduled')}
- return{items,log,today,n,posted};
+ const xs=(D.ext?.x?.scheduled||[]).filter(i=>i.at>isoI(n));
+  return{items,log,today,n,posted,xs};
 }
 function streak(M){let s=0,d=new Date(M.n);const days=new Set(M.log.map(l=>l.date));for(let i=0;i<60;i++){const k=d.toISOString().slice(0,10);if(days.has(k))s++;else if(i>0)break;d=new Date(d-864e5)}return s}
 function render(D){
@@ -86,7 +89,9 @@ function render(D){
  const tp=M.log.filter(l=>l.date===M.today).length,sch=M.items.filter(i=>(i.at||'').slice(0,10)===M.today&&i.st==='scheduled').length,mis=M.items.filter(i=>i.st==='missed').length;
  const next=M.items.filter(i=>i.st==='scheduled'||i.st==='due').sort((a,b)=>(a.at||'').localeCompare(b.at||''))[0];
  let h=`<div class="hero"><div class="stat"><b>${tp}</b><span>posted today</span></div><div class="stat"><b>${sch}</b><span>coming today</span></div><div class="stat"><b style="color:${mis?'var(--bad)':'var(--ok)'}">${mis}</b><span>missed</span></div><div class="stat"><b>${streak(M)}🔥</b><span>day streak</span></div></div>`;
- h+=`<h2>Next up</h2>`+(next?`<div class="card row"><span class="dot" style="background:var(${PL[next.p]?.[1]||'--off'})"></span><div class="grow"><div class="big">${esc(next.title)}</div><div class="mut">${esc(PL[next.p]?.[0]||next.p)} · ${esc((next.at||'').replace('T',' '))} IST · ${rel(next.at)}</div></div><span class="pill ${next.st==='due'?'wait':'ok'}">${next.st==='due'?'retrying':'scheduled'}</span></div>`:'<div class="card mut">Nothing queued: ask Growth HQ to add reels.</div>');
+ const xt=M.xs.filter(i=>i.at.slice(0,10)===M.today);
+  if(xt.length)h+=`<div class="card mut">Also today through Buffer: X at ${xt.map(i=>esc(i.at.slice(11))).join(' and ')} IST</div>`;
+  h+=`<h2>Next up</h2>`+(next?`<div class="card row"><span class="dot" style="background:var(${PL[next.p]?.[1]||'--off'})"></span><div class="grow"><div class="big">${esc(next.title)}</div><div class="mut">${esc(PL[next.p]?.[0]||next.p)} · ${esc((next.at||'').replace('T',' '))} IST · ${rel(next.at)}</div></div><span class="pill ${next.st==='due'?'wait':'ok'}">${next.st==='due'?'retrying':'scheduled'}</span></div>`:'<div class="card mut">Nothing queued: ask Growth HQ to add reels.</div>');
  const alerts=[];if(mis)alerts.push(mis+' post(s) missed today');const qDays=new Set(M.items.filter(i=>i.st==='scheduled').map(i=>(i.at||'').slice(0,10)));
  for(let k=1;k<=4;k++){const d=new Date(n.getTime()+k*864e5).toISOString().slice(0,10);if(!qDays.has(d))alerts.push('No post queued for '+d)}
  h+=`<h2>Needs attention</h2>`+(alerts.length?alerts.map(a=>`<div class="card row"><span class="pill bad">!</span> ${esc(a)}</div>`).join(''):'<div class="card row"><span class="pill ok">all good</span> every day is covered</div>');
@@ -97,6 +102,9 @@ function render(D){
  let a='';for(const p of Object.keys(PL)){
   const mine=M.log.filter(l=>l.p===p),its=M.items.filter(i=>i.p===p),nx=its.filter(i=>i.st==='scheduled'||i.st==='due').sort((x,y)=>(x.at||'').localeCompare(y.at||''))[0],last=mine[0];
   const mode=MODE[p];const fol=p==='fb'?fbF:p==='ig'?igF:null;
+  if(OUTSIDE[p]){const up=p==='x'?M.xs:[];
+   a+=`<div class="card"><div class="row"><span class="dot" style="background:var(${PL[p][1]})"></span><b class="grow">${PL[p][0]}</b><span class="pill ${mode[0]}">${esc(mode[1])}</span></div><div class="mut">${esc(mode[2])}</div>`+
+   (p==='x'?(up.length?`<div class="kv"><div><b>${up.length}</b><span>scheduled in Buffer</span></div><div><b>${esc(up[up.length-1].at.slice(8,10)+'/'+up[up.length-1].at.slice(5,7))}</b><span>covered till</span></div></div><div class="mut" style="margin-top:8px">Next: ${esc(up[0].at.replace('T',' ')+' · '+up[0].title)} (list as of ${esc(D.ext.as_of)})</div>`:`<div class="mut" style="margin-top:8px">Check Buffer for the current queue</div>`):'')+'</div>';continue}
   a+=`<div class="card"><div class="row"><span class="dot" style="background:var(${PL[p][1]})"></span><b class="grow">${PL[p][0]}</b><span class="pill ${mode[0]}">${esc(mode[1])}</span></div><div class="mut">${esc(mode[2])}</div>
   <div class="kv"><div><b>${fol??'–'}</b><span>followers</span></div><div><b>${mine.length}</b><span>posts sent</span></div><div><b>${its.filter(i=>i.st==='scheduled').length}</b><span>scheduled</span></div></div>
   <div class="mut" style="margin-top:8px">Last: ${last?esc(last.date+' '+last.time+' · '+last.id):'none yet'} · Next: ${nx?esc((nx.at||'').replace('T',' ')+' · '+nx.title):'none'}</div>
@@ -109,8 +117,9 @@ function render(D){
   const di=M.items.filter(i=>(i.at||'').slice(0,10)===d).sort((x,y)=>(x.at||'').localeCompare(y.at||''));
   const dl=k<=0?M.log.filter(l=>l.date===d):[];
   const label=new Date(d+'T00:00:00Z').toUTCString().slice(0,11);
+   const bx=M.xs.filter(i=>i.at.slice(0,10)===d).map(i=>`<div class="chip"><span class="dot" style="background:var(--x)"></span><span class="grow">X: ${esc(i.title)}</span><span class="mut">${esc(i.at.slice(11))}</span><span class="pill wait">Buffer</span></div>`).join('');
   const rows=di.concat(dl.filter(l=>!di.some(i=>i.key===l.id+':'+l.p||(i.p===l.p&&i.id===l.id))).map(l=>({p:l.p,title:l.id,at:l.date+'T'+l.time,st:'posted'})));
-  c+=`<div class="day ${k===0?'today':''}"><h3>${k===0?'Today · ':''}${label}</h3>`+(rows.map(i=>`<div class="chip"><span class="dot" style="background:var(${PL[i.p]?.[1]||'--off'})"></span><span class="grow">${esc(i.title)}</span><span class="mut">${esc((i.at||'').slice(11))}</span><span class="pill ${{posted:'ok',scheduled:'wait',due:'wait',missed:'bad'}[i.st]}">${i.st}</span></div>`).join('')||'<div class="mut">–</div>')+`</div>`}
+  c+=`<div class="day ${k===0?'today':''}"><h3>${k===0?'Today · ':''}${label}</h3>`+(rows.map(i=>`<div class="chip"><span class="dot" style="background:var(${PL[i.p]?.[1]||'--off'})"></span><span class="grow">${esc(i.title)}</span><span class="mut">${esc((i.at||'').slice(11))}</span><span class="pill ${{posted:'ok',scheduled:'wait',due:'wait',missed:'bad'}[i.st]}">${i.st}</span></div>`).join('')+bx||'<div class="mut">–</div>')+`</div>`}
  document.getElementById('v-cal').innerHTML='<h2>Calendar (IST)</h2>'+c;
  // activity
  const hrs=Array(24).fill(0);M.log.forEach(l=>{const h=parseInt((l.time||'').split(':')[0]);if(h>=0)hrs[h]++});const mx=Math.max(1,...hrs);
@@ -119,7 +128,7 @@ function render(D){
  document.getElementById('v-act').innerHTML=v;
  document.getElementById('stamp').textContent='Updated '+isoI(n).replace('T',' ')+' IST'+(st.updated?' · stats '+st.updated.slice(0,16).replace('T',' '):'');
 }
-async function load(){const b='../',[qr,qp,qy,pr,pp,py,log,stats,qt,pt,qg,pg]=await Promise.all([J(b+'queue.json'),J(b+'queue_posts.json'),J(b+'queue_youtube.json'),J(b+'posted.json'),J(b+'posted_posts.json'),J(b+'posted_youtube.json'),T(b+'posted_log.csv'),J(b+'stats.json'),J(b+'queue_threads.json'),J(b+'posted_threads.json'),J(b+'queue_telegram.json'),J(b+'posted_telegram.json')]);render({qr,qp,qy,pr,pp,py,log,stats,qt,pt,qg,pg})}
+async function load(){const b='../',[qr,qp,qy,pr,pp,py,log,stats,qt,pt,qg,pg]=await Promise.all([J(b+'queue.json'),J(b+'queue_posts.json'),J(b+'queue_youtube.json'),J(b+'posted.json'),J(b+'posted_posts.json'),J(b+'posted_youtube.json'),T(b+'posted_log.csv'),J(b+'stats.json'),J(b+'queue_threads.json'),J(b+'posted_threads.json'),J(b+'queue_telegram.json'),J(b+'posted_telegram.json')]),ext=await J('external.json');render({qr,qp,qy,pr,pp,py,log,stats,qt,pt,qg,pg,ext})}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','new','leads','acc','cal','act'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hide',v!==b.dataset.v));scrollTo(0,0);leadsWatch(b.dataset.v==='leads')});
 // Leads: counts only (no names, no phones), read from one sheet endpoint. Polls every 60 s only while this tab is open and visible; never cached by the service worker.
 const LEADS_URL='https://script.google.com/macros/s/AKfycbwmJKPGWC1fsyl1c-12-3KsdG0BDsAoKh8H4KZ030qOpeFhooFgSQza0e4YYpS1Ml4BHw/exec?stats=1';
