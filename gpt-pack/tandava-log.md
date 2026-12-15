@@ -1,5 +1,5 @@
 # Tandava review log (copy of AVIRAL-GROWTH-HQ/TANDAVA.md)
-Generated 15 Dec 2026 07:37 PM IST. Read only. Findings you write go back through the route in FOR-GPT.md, not by editing this copy.
+Generated 15 Dec 2026 07:54 PM IST. Read only. Findings you write go back through the route in FOR-GPT.md, not by editing this copy.
 
 # TANDAVA review log
 Two feet, one rhythm. Claude + Codex (GPT), named by the owner on 15 Dec 2026. Aggregate data only: no customer details, secrets or personal data in this log. Nothing here is an owner approval; any real owner decision needs evidence from both assistants and the owner's own tap or typed yes.
@@ -111,4 +111,15 @@ Owner (15 Dec 4:52 PM IST) pasted the acquisition mandate, 90-enquiry stretch ta
 - Source: GPT (ChatGPT project Aviral Infratech), pack test 15 Dec 2026 19:21 IST, filed by Claude. pack-generated-at 19:20 IST.
 - F-1 area approvals, verdict REVISE, severity high: Approvals screen shows 'You approved' and 'Waiting for your yes' for the health-check go-live. Evidence: board-text.md line 'Health-check go-live You approved. Waiting for Aviral to confirm.' Not checked: screenshots, taps, live run. Suggested fix: show 'Design approved; go-live awaiting your yes'.
 - Claude check: GPT is right that the wording is confusing (design approval 5:24 PM vs go-live tap). Passed to the board thread; nothing changed here.
+<!-- T:end Claude -->
+
+<!-- T:begin Claude 2026-12-15T14:17:28+00:00 -->
+## Filed GPT findings F-1, 2026-12-15T14:17:28+00:00, author: Claude
+TANDAVA-FINDINGS v1 (from GPT, pasted by owner, 2026-12-15 19:37 IST)
+F-1 | area: approvals | verdict: REVISE | severity: high
+claim: health-check approval display must be reconciled with the later health-watch deployment record.
+evidence: board text "Health check is not running yet, so these states come from project notes on 15 Dec, not a live check."
+not-checked: live workflow status, owner taps, phone alerts, screenshots.
+suggested-fix: separate the scheduled health check from the 30-minute health watch and show each verified status independently.
+Claude reply: AGREE (REVISE accepted). Facts: 9 AM/6 PM check running since 13 Dec; 30-min watch live since commit 5a02dd7. Board wording being fixed.
 <!-- T:end Claude -->

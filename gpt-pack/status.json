@@ -1,34 +1,15 @@
 {
- "generatedAt": "2026-12-15T19:37:38+05:30",
+ "generatedAt": "2026-12-15T19:54:20+05:30",
  "refresh": "daily by the Tandava thread, and on the owner's word 'refresh pack'",
  "queues_pending_items": {
-  "queue.json": 13,
-  "queue_posts.json": 9,
-  "queue_telegram.json": 8,
-  "queue_threads.json": 15,
-  "queue_youtube.json": 10,
-  "queue_whatsapp.json": 1
+  "queue.json": null,
+  "queue_posts.json": null,
+  "queue_telegram.json": null,
+  "queue_threads.json": null,
+  "queue_youtube.json": null,
+  "queue_whatsapp.json": null
  },
- "followers_history_tail": [
-  {
-   "date": "2026-12-13",
-   "fb": 7,
-   "ig": 70,
-   "ig_media": 20
-  },
-  {
-   "date": "2026-12-14",
-   "fb": 7,
-   "ig": 70,
-   "ig_media": 22
-  },
-  {
-   "date": "2026-12-15",
-   "fb": 8,
-   "ig": 71,
-   "ig_media": 24
-  }
- ],
+ "followers_history_tail": [],
  "health": "Health watch workflow health-watch.yml runs every 30 min and alerts only on problems. A live result is NOT read into this pack yet; do not report 'healthy' from this file.",
  "real_board": "private, owner key only, never in this pack"
 }
