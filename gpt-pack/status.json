@@ -1,6 +1,6 @@
 {
  "generatedAt": "2026-12-15T19:54:20+05:30",
- "refresh": "daily by the Tandava thread, and on the owner's word 'refresh pack'",
+ "refresh": "daily by the Aviral system, and on the owner's word 'refresh pack'",
  "queues_pending_items": {
   "queue.json": null,
   "queue_posts.json": null,
@@ -10,6 +10,19 @@
   "queue_whatsapp.json": null
  },
  "followers_history_tail": [],
- "health": "Health watch workflow health-watch.yml runs every 30 min and alerts only on problems. A live result is NOT read into this pack yet; do not report 'healthy' from this file.",
- "real_board": "private, owner key only, never in this pack"
+ "health": "Live results 15 Dec 2026 07:53 PM IST: daily check (9 AM and 6 PM since 13 Dec) success 'all ok' (website, lead form endpoint, CRM, dashboard, sitemap); 30-minute watch success 'problems: none | alerts sent: none'. See health.md. Not checked: social posting, blogs, email, GBP, YouTube, Telegram queue, real phone alert.",
+ "real_board": "private, owner key only, never in this pack",
+ "health_last_run": "2026-12-15T19:53:00+05:30",
+ "files": [
+  "board-text.md",
+  "approvals.md",
+  "growth.md",
+  "health.md",
+  "tandava-log.md",
+  "tasks.md",
+  "test-results.md",
+  "page-papers.md",
+  "page-nri.md",
+  "plan-week1.md"
+ ]
 }
