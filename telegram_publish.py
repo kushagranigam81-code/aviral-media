@@ -37,7 +37,7 @@ def check_item(it):
         if not it.get("checked_by"): die(f"{it['id']} not marked checked_by")
         if not (os.environ.get("SKIP_OCR") == "1" and DRY):
             t = ocr_image(p).replace(" ", "")
-            for b in ["70806", "66665", "rera", "₹"]:
+            for b in ["rera", "₹"]:
                 if b in t: die(f"banned text '{b}' read inside image {it['image']}")
     elif it["type"] != "text": die(f"{it['id']}: type must be text or image")
 

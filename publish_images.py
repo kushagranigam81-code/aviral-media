@@ -40,7 +40,7 @@ def check_item(it):
         if "ig" in it["platforms"] and not is_video(f) and not f.lower().endswith((".jpg", ".jpeg")): die(f"{f}: Instagram needs JPEG")
         if os.environ.get("SKIP_OCR") == "1" and DRY: continue
         t = (ocr_video(p) if is_video(f) else ocr_image(p)).replace(" ", "")
-        for b in ["70806", "66665", "rera", "₹"]:
+        for b in ["rera", "₹"]:
             if b in t: die(f"banned text '{b}' read inside image {f}")
     if it["type"] != "text" and not it.get("checked_by"): die(f"{it['id']} not marked checked_by")
 

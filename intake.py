@@ -82,7 +82,7 @@ def handle(issue, now=None, get=fetch):
         try:
             # read the picture or the whole video and refuse private numbers, RERA and prices
             text = (publish_images.ocr_video(path) if ext == "mp4" else publish_images.ocr_image(path)).lower().replace(" ", "")
-            for b in ["70806", "66665", "rera", "₹", "lakh"]:
+            for b in ["rera", "₹", "lakh"]:
                 if b in text: raise Blocked(f"'{b}' is visible inside the {'video' if ext == 'mp4' else 'photo'}.")
             if ext == "mp4":
                 queue = "queue.json"

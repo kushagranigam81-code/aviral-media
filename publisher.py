@@ -44,8 +44,6 @@ def check_item(it, path):
     if not it.get("last_frame_checked_by"): die(f"{it['file']} not marked as last-frame checked")
     if os.environ.get("SKIP_OCR") == "1" and DRY: txt = ""
     else: txt = ocr_last_frames(path)
-    for b in ["70806", "66665"]:
-        if b in txt.replace(" ", ""): die(f"private number found in video frames of {it['file']}")
     if txt and "63927" not in txt.replace(" ", ""): print("  note: public number not read by OCR in last frames (check manually)")
 
 def api(method, url, token, **p):

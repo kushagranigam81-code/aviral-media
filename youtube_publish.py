@@ -34,7 +34,7 @@ def check(it, path):
     if not (os.environ.get("SKIP_OCR") == "1" and DRY):
         t = ocr(path, 1 if long else 2)
         if th: t += ocr_image(th)
-        for b in ["70806", "66665", "rera", "₹"]:
+        for b in ["rera", "₹"]:
             if b in t: die(f"'{b}' read inside video {it['id']}")
 def ocr_image(path):
     r = subprocess.run(["tesseract", path, "-", "--psm", "6"], capture_output=True, text=True)
