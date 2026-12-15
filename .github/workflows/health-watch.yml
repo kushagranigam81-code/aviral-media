@@ -1,0 +1,27 @@
+name: health-watch
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # every 30 min; alerts only when a live service is down
+  workflow_dispatch:
+concurrency:
+  group: health-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/cache/restore@v4
+        with:
+          path: .watch
+          key: watch-state-none
+          restore-keys: watch-state-
+      - run: python3 health_watch.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .watch
+          key: watch-state-${{ github.run_id }}
