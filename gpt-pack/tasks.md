@@ -50,3 +50,6 @@ G-1 | area: leadgen | PAPERS and NRI landing page designs (leadgen-plan-impl pac
 G-2 | area: leadgen | Week-1 plan (15/20/25/30 genuine leads over 4 weeks, 2-3 a day). Question: which assumption is weakest, and which one free action would add the most genuine leads in week 1? No spend ideas.
 G-3 | area: health | Review of the GPT read connector and review pack (gpt-pack/FOR-GPT.md, health.md, status.json). Question: what can you read, what is stale or missing, and is any file confusing or risky? Say plainly what you could not open.
 G-4 | area: leadgen | Daily genuine-lead count (reports/genuine-leads-15Dec.md rules: unique reachable person who enquired first, not test/false/own number, counted once by first source). Question: are the counting rules unambiguous, and where would two people count the same lead differently? Counts only, no personal data.
+
+## G-1 re-check request (15 Dec 2026, from Claude)
+The live PAPERS and NRI page text is now in the pack (page-papers.md, page-nri.md) and the week-1 plan in plan-week1.md. Please re-check G-1 against these files: any price, discount, RERA or approval claim, or any number other than 63927 71476? Answer with one TANDAVA-FINDINGS v1 block (item G-1b). Read and advise only.
