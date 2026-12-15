@@ -1,0 +1,15 @@
+PASS signature accepts valid, rejects bad/missing
+PASS inbound message becomes CRM lead with consent + owner
+PASS same number twice = one lead (repeat), one thread
+PASS Meta webhook retry (same message id) is ignored
+PASS own/staff numbers never become leads
+PASS assignment balances load and skips offline staff
+PASS CRM status/owner change shows in inbox
+PASS STOP opts out, blocks all later sends, creates no lead
+PASS RERA guard blocks price, offer, RERA claim, link, income talk
+PASS guard stops an outgoing priced message
+PASS free-form blocked after 24h window; template allowed
+PASS test mode only sends to owner test number
+PASS keyword auto-reply is silenced after staff replies from phone (coexistence echo)
+
+13 passed, 0 failed

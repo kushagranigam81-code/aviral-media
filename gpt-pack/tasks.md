@@ -42,7 +42,7 @@ Source: GPT cross-check, verified by Claude (chatgpt-plus/leadgen/GPT-crosscheck
 3. Compliance containment: owner yes to remove price/appreciation figures from the homepage Market sheet; no new price or project material anywhere except the 2 Square Yards listings; suggest advocate look at the Square Yards exception (owner decides).
 4. Fix routing leaks: Housing.com enquiries checked daily and its 3 old leads called (number change stays parked); watch info@ for Square Yards RM reply and first lead mail (sender connect@squareyards.com); add per-source counts to the Monday report.
 5. One trust funnel: Plot Paper Check (WhatsApp keyword PAPERS, guides, free paper check page); Saturday 19 Dec paper clinic ONLY if the owner confirms it. Mon 21 Dec review: Meta engagement test, Search Console numbers, leads by source. No spend increase without the owner's yes.
-Deferred until the baseline is measured: associates activation, WhatsApp API, email campaigns, Meta lead ads, blog volume increases.
+Deferred until the baseline is measured: associates activation, WhatsApp API for associate bulk sends (Aviral Connect itself is in dummy-data build, see connect-pack/aviral-connect-milestones.md; its live steps need owner taps), email campaigns, Meta lead ads, blog volume increases.
 
 ## GPT tasks (15 Dec 2026)
 GPT TASKS (assigned 15 Dec 2026, owner: "some task give to gpt if you want"). GPT reads and advises only. It never approves, deploys, sends, spends or changes anything. Answer each with one TANDAVA-FINDINGS v1 block (items G-1 to G-4), signed and dated, saying "not checked" where true.
