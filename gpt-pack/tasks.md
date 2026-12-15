@@ -43,3 +43,10 @@ Source: GPT cross-check, verified by Claude (chatgpt-plus/leadgen/GPT-crosscheck
 4. Fix routing leaks: Housing.com enquiries checked daily and its 3 old leads called (number change stays parked); watch info@ for Square Yards RM reply and first lead mail (sender connect@squareyards.com); add per-source counts to the Monday report.
 5. One trust funnel: Plot Paper Check (WhatsApp keyword PAPERS, guides, free paper check page); Saturday 19 Dec paper clinic ONLY if the owner confirms it. Mon 21 Dec review: Meta engagement test, Search Console numbers, leads by source. No spend increase without the owner's yes.
 Deferred until the baseline is measured: associates activation, WhatsApp API, email campaigns, Meta lead ads, blog volume increases.
+
+## GPT tasks (15 Dec 2026)
+GPT TASKS (assigned 15 Dec 2026, owner: "some task give to gpt if you want"). GPT reads and advises only. It never approves, deploys, sends, spends or changes anything. Answer each with one TANDAVA-FINDINGS v1 block (items G-1 to G-4), signed and dated, saying "not checked" where true.
+G-1 | area: leadgen | PAPERS and NRI landing page designs (leadgen-plan-impl pack, designs only, nothing built). Question: does any line promise or imply a price, discount, RERA approval or project approval, or use a number other than 63927 71476? Is the first screen's single action clear for a Hinglish buyer on a phone?
+G-2 | area: leadgen | Week-1 plan (15/20/25/30 genuine leads over 4 weeks, 2-3 a day). Question: which assumption is weakest, and which one free action would add the most genuine leads in week 1? No spend ideas.
+G-3 | area: health | Review of the GPT read connector and review pack (gpt-pack/FOR-GPT.md, health.md, status.json). Question: what can you read, what is stale or missing, and is any file confusing or risky? Say plainly what you could not open.
+G-4 | area: leadgen | Daily genuine-lead count (reports/genuine-leads-15Dec.md rules: unique reachable person who enquired first, not test/false/own number, counted once by first source). Question: are the counting rules unambiguous, and where would two people count the same lead differently? Counts only, no personal data.
