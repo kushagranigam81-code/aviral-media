@@ -1,0 +1,20 @@
+PASS score: call request + papers + NRI beats a bare hello
+PASS today: hot first, quiet 3 days = going cold, closed/opted-out hidden
+PASS suggestion template: call intent, no price words
+PASS AI suggestion used when it passes the guard; key sent only as header
+PASS AI output with a price is rejected, template used
+PASS AI down or no key: template fallback, no crash
+PASS pipeline stage + papers checklist, bad values rejected
+PASS persistence: restart keeps chats, owner, opt-outs, dedupe ids
+PASS auth: sign-in, tamper rejected, expiry, lockout after 5 bad PINs
+PASS Meta lead ad mapped to CRM lead and deduped with WhatsApp
+PASS Meta webhook GET verify only with right token
+PASS FB/IG DM without a number: inbox thread, NO CRM lead, needs number
+PASS DM that includes a number becomes a CRM lead
+PASS DM echoes and non-text are ignored
+PASS Telegram: private chat with number = lead; group ignored; no number = thread only
+PASS own/staff number in a DM never becomes a lead
+PASS All leads: every platform in one list, source tagged, a repeat number shows once
+PASS Today: new leads from other platforms without a chat appear as first-call items
+
+18 passed, 0 failed

@@ -8,9 +8,10 @@ Answers review finding F-6. Status words: DONE, IN PROGRESS, WAITING OWNER, NOT 
 | M2 | 8 phone-size design previews | DONE, WAITING OWNER design approval | previews/1..8 |
 | M3 | Core engine on dummy data: webhook parse and signature, threads, assignment, consent, duplicate guard, RERA guard, CRM two-way adapter | DONE | aviral-connect/ , 13 of 13 tests |
 | M4 | Read-only CRM status function (apiLeadStatus patch) | WRITTEN, WAITING OWNER tap to deploy | crm-patch/ |
-| M5 | Inbox screens wired to engine, tested on a phone-size browser with dummy data | NOT STARTED, after design approval | |
-| M6 | AI suggestions (free Gemini/Groq key, template fallback) with guard | NOT STARTED | |
-| M7 | Analytics from real thread data | NOT STARTED | |
+| M5 | Inbox app (list, chat, quick replies, assignment, CRM status, templates + guard tester, insights, safety) on dummy data, phone-size browser run | DONE (dummy data, fake CRM) | aviral-connect/app, test/e2e.js, 14 of 14 |
+| M6 | AI brief + suggestions (Gemini key optional, template fallback) with guard | DONE on dummy data; real Gemini call untested | test/run2.js |
+| M7 | Today list, pipeline, All leads from every platform, analytics | DONE on dummy data | e2e 30 of 30 |
+| M7b | Channel receivers: Meta lead ads, FB/IG DM, Telegram, signed webhooks, login | DONE on dummy data; real platforms untested | test/api.js 11 of 11 |
 | M8 | Coexistence feasibility on the main Business app number | BLOCKED: needs Tech Provider app and verified Meta business; own-number onboarding undocumented | |
 | M9 | Go-live on a new SIM number: Meta token as secret, webhook subscribed, production deploy | WAITING OWNER (SIM, tap) | |
 

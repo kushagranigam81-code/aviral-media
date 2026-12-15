@@ -1,0 +1,13 @@
+PASS unsigned webhook refused
+PASS wrong signature refused
+PASS refused calls created no lead
+PASS signed WhatsApp webhook creates one CRM lead
+PASS same webhook again (Meta retry) is not duplicated
+PASS signed Instagram DM with a number becomes a lead
+PASS Meta verify handshake answers with right token
+PASS verify handshake refused with wrong token
+PASS Telegram webhook refused without secret
+PASS Telegram webhook with secret creates a lead
+PASS forged session token refused
+
+11 passed, 0 failed

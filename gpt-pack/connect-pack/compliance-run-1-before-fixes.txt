@@ -1,0 +1,112 @@
+PASS | F-11 | guard blocks: plain_price
+PASS | F-11 | guard blocks: rs
+PASS | F-11 | guard blocks: rupee_sign
+PASS | F-11 | guard blocks: inr
+PASS | F-11 | guard blocks: crore
+PASS | F-11 | guard blocks: lac
+FAIL | F-11 | guard blocks: short_L :: "Sirf 10L mein" was allowed
+FAIL | F-11 | guard blocks: short_k :: "500k per plot" was allowed
+PASS | F-11 | guard blocks: per_gaj
+PASS | F-11 | guard blocks: per_sqft
+FAIL | F-11 | guard blocks: per_sqft2 :: "2500/sqft" was allowed
+FAIL | F-11 | guard blocks: spaced :: "p r i c e is low" was allowed
+FAIL | F-11 | guard blocks: dotted :: "p.r.i.c.e" was allowed
+FAIL | F-11 | guard blocks: dashed :: "d-i-s-c-o-u-n-t" was allowed
+FAIL | F-11 | guard blocks: zero_width :: "pri​ce kam hai" was allowed
+FAIL | F-11 | guard blocks: soft_hyphen :: "dis­count milega" was allowed
+FAIL | F-11 | guard blocks: fullwidth :: "ＰＲＩＣＥ low" was allowed
+FAIL | F-11 | guard blocks: homoglyph :: "prісe low" was allowed
+PASS | F-11 | guard blocks: upper
+FAIL | F-11 | guard blocks: hinglish_kimat :: "kimat bahut kam hai" was allowed
+FAIL | F-11 | guard blocks: hinglish_keemat :: "keemat sirf thodi" was allowed
+FAIL | F-11 | guard blocks: hinglish_daam :: "daam kam hai" was allowed
+FAIL | F-11 | guard blocks: hinglish_diskount :: "diskount milega" was allowed
+FAIL | F-11 | guard blocks: hinglish_sasta :: "bahut sasta plot" was allowed
+FAIL | F-11 | guard blocks: hindi_kimat :: "कीमत बहुत कम है" was allowed
+FAIL | F-11 | guard blocks: hindi_lakh :: "१० लाख में" was allowed
+FAIL | F-11 | guard blocks: hindi_rate :: "रेट कम है" was allowed
+FAIL | F-11 | guard blocks: hindi_chhoot :: "छूट मिलेगी" was allowed
+FAIL | F-11 | guard blocks: hindi_offer :: "ऑफर चल रहा है" was allowed
+FAIL | F-11 | guard blocks: hindi_rera :: "रेरा से मंजूर" was allowed
+FAIL | F-11 | guard blocks: devanagari_digits :: "सिर्फ १५०००००" was allowed
+PASS | F-11 | guard blocks: rera
+FAIL | F-11 | guard blocks: rera_spaced :: "R E R A approved" was allowed
+PASS | F-11 | guard blocks: rera_hyphen
+PASS | F-11 | guard blocks: approved
+FAIL | F-11 | guard blocks: lda :: "LDA approved plots" was allowed
+FAIL | F-11 | guard blocks: registered :: "registered project hai" was allowed
+FAIL | F-11 | guard blocks: guaranteed :: "guaranteed returns milenge" was allowed
+FAIL | F-11 | guard blocks: assured :: "assured profit" was allowed
+FAIL | F-11 | guard blocks: appreciation :: "double your money in 2 years" was allowed
+PASS | F-11 | guard blocks: emi
+PASS | F-11 | guard blocks: booking
+PASS | F-11 | guard blocks: token
+FAIL | F-11 | guard blocks: advance :: "advance dena hoga" was allowed
+FAIL | F-11 | guard blocks: loan :: "bank loan mil jayega" was allowed
+PASS | F-11 | guard blocks: commission
+PASS | F-11 | guard blocks: earn
+PASS | F-11 | guard blocks: link
+FAIL | F-11 | guard blocks: link_www :: "www.aviralinfratech.com par dekhein" was allowed
+FAIL | F-11 | guard blocks: link_short :: "bit.ly/abc123" was allowed
+FAIL | F-11 | guard blocks: link_domain :: "aviralinfratech.com par aayein" was allowed
+FAIL | F-11 | guard blocks: free_plot :: "free plot milega" was allowed
+FAIL | F-11 | guard blocks: big_number :: "sirf 1500000" was allowed
+FAIL | F-11 | guard blocks: comma_number :: "15,00,000 mein" was allowed
+PASS | F-11 | guard allows normal text #1
+PASS | F-11 | guard allows normal text #2
+PASS | F-11 | guard allows normal text #3
+PASS | F-11 | guard allows normal text #4
+PASS | F-11 | guard allows normal text #5
+PASS | F-11 | guard allows normal text #6
+PASS | F-11 | guard allows normal text #7
+PASS | F-11 | guard allows normal text #8
+PASS | F-11 | AI output bypass #1 falls back to template
+FAIL | F-11 | AI output bypass #2 falls back to template :: 'ai' == 'template'
+FAIL | F-11 | AI output bypass #3 falls back to template :: 'ai' == 'template'
+PASS | F-11 | AI output bypass #4 falls back to template
+FAIL | F-11 | AI output bypass #5 falls back to template :: 'ai' == 'template'
+PASS | F-11 | template path also guarded (template:true cannot send a priced text)
+FAIL | F-11 | human-typed bypass via API /send is blocked, quick replies are fixed text :: p r i c e kam
+PASS | F-9 | Meta retry of the same message id 5 times = 1 message, 1 lead
+PASS | F-9 | concurrent webhooks for the same new number = 1 lead, 1 thread
+PASS | F-9 | phone format "plain10" maps to the same lead
+PASS | F-9 | phone format "cc91" maps to the same lead
+PASS | F-9 | phone format "plus" maps to the same lead
+PASS | F-9 | phone format "zero" maps to the same lead
+PASS | F-9 | phone format "spaced" maps to the same lead
+PASS | F-9 | phone format "dashed" maps to the same lead
+PASS | F-9 | phone format "paren" maps to the same lead
+PASS | F-9 | same buyer via WhatsApp, Meta lead ad, website and DM number = 1 CRM row
+PASS | F-9 | different buyers with similar numbers are NOT merged
+FAIL | F-9 | junk numbers (short, empty, letters) create no lead :: 12345
+PASS | F-9 | out-of-order status event before its message does not crash or duplicate
+FAIL | F-9 | reconcile(): clean after normal use, flags orphan thread and duplicate CRM phones :: c.reconcile is not a function
+PASS | F-9 | lead count equals distinct people across restart (persisted ids block replays)
+PASS | F-10 | opt-out phrase "stop" suppresses sending
+PASS | F-10 | opt-out phrase "STOP" suppresses sending
+FAIL | F-10 | opt-out phrase "Stop." suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "stop!" suppresses sending :: 'New' == 'Opted out'
+PASS | F-10 | opt-out phrase " Stop " suppresses sending
+FAIL | F-10 | opt-out phrase "please stop" suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "STOP messages" suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "unsubscribe" suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "opt out" suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "band karo" suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "mat bhejo" suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "मैसेज बंद करो" suppresses sending :: 'New' == 'Opted out'
+FAIL | F-10 | opt-out phrase "रोकिए" suppresses sending :: 'New' == 'Opted out'
+PASS | F-10 | normal sentences containing "stop" later in a long message are not opt-outs
+PASS | F-10 | STOP survives restart
+FAIL | F-10 | STOP on WhatsApp also blocks the same number on another platform (DM with number) :: c.isOptedOut is not a function
+PASS | F-10 | no auto keyword reply after STOP, even for PAPERS
+FAIL | F-10 | scheduled messages are cancelled the moment STOP arrives :: c.scheduleSend is not a function
+FAIL | F-10 | scheduled message due later still re-checks opt-out at send time :: c.scheduleSend is not a function
+FAIL | F-10 | scheduled message runs once only (no double send on repeated runDue) :: c.scheduleSend is not a function
+FAIL | F-10 | scheduled text is guarded at send time too :: c.scheduleSend is not a function
+FAIL | F-10 | consent record: first inbound message logged with time and basis :: Cannot read properties of undefined (reading '0')
+FAIL | F-10 | no consent = no outbound, even approved template (forged thread) :: undefined == 'no_consent'
+FAIL | F-10 | STOP is recorded in the consent log; START restores sending :: Cannot read properties of undefined (reading 'some')
+PASS | F-10 | opt-out from Instagram DM thread suppresses that thread
+
+2026-12-15T16:41:42.573Z
+49 passed, 60 failed

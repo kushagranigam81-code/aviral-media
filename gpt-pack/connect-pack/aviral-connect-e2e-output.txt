@@ -1,0 +1,32 @@
+PASS API refuses calls without login
+PASS webhook closed when no app secret is set
+PASS wrong PIN rejected
+PASS right PIN signs in to Today
+PASS Today lists new leads from other platforms
+PASS Today puts the most likely buyers first
+PASS reload keeps sign-in
+PASS inbox lists 4 dummy chats
+PASS All leads shows every platform with source tags
+PASS All leads hides full numbers
+PASS source filter narrows to Housing.com
+PASS CRM-only lead opens lead card
+PASS full phone numbers not shown
+PASS nav hidden in chat
+PASS AI brief with score shown
+PASS suggested reply appears
+PASS Use puts the suggestion in the box
+PASS suggested reply sent to test number
+PASS priced message blocked by guard
+PASS owner, CRM status, stage and checklist persist after reload
+PASS browser back returns to inbox
+PASS non-test number blocked in test mode
+PASS Instagram DM appears in inbox
+PASS DM thread has no send box (reply not supported)
+PASS pipeline shows Rakesh under Call booked
+PASS insights show staff and offline status
+PASS More: guard tester blocks RERA claim
+PASS sign out returns to login
+PASS still signed out after reload
+PASS no console/page errors 
+
+30 passed, 0 failed
