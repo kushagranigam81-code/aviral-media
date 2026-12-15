@@ -1,0 +1,21 @@
+{
+ "generated": true,
+ "files": [
+  "FOR-GPT.md",
+  "approvals.md",
+  "board-text.md",
+  "connect-pack/aviral-connect-milestones.md",
+  "connect-pack/aviral-connect-progress.md",
+  "connect-pack/aviral-connect-test-results.md",
+  "connect-pack/aviral-connect-unit-test-output.txt",
+  "growth.md",
+  "health.md",
+  "page-nri.md",
+  "page-papers.md",
+  "plan-week1.md",
+  "status.json",
+  "tandava-log.md",
+  "tasks.md",
+  "test-results.md"
+ ]
+}
