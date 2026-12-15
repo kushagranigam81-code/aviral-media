@@ -1,5 +1,5 @@
 # Tandava review log (copy of AVIRAL-GROWTH-HQ/TANDAVA.md)
-Generated 15 Dec 2026 07:20 PM IST. Read only. Findings you write go back through the route in FOR-GPT.md, not by editing this copy.
+Generated 15 Dec 2026 07:37 PM IST. Read only. Findings you write go back through the route in FOR-GPT.md, not by editing this copy.
 
 # TANDAVA review log
 Two feet, one rhythm. Claude + Codex (GPT), named by the owner on 15 Dec 2026. Aggregate data only: no customer details, secrets or personal data in this log. Nothing here is an owner approval; any real owner decision needs evidence from both assistants and the owner's own tap or typed yes.
@@ -104,4 +104,11 @@ Owner (15 Dec 4:52 PM IST) pasted the acquisition mandate, 90-enquiry stretch ta
 <!-- T:begin Claude 2026-12-15T13:29:55+00:00 -->
 ## Rename visible Tandava to Aviral, 2026-12-15T13:29:55+00:00, author: Claude
 15 Dec ~7:00 PM IST: owner says visible name is Aviral Board; Tandava stays internal (owner+GPT only). Board text, page title and hourly watcher wording renamed to Aviral; backup backup-15Dec/board-artifact-before-rename.html; live 1797341383-f685. health_watch.py had no Tandava text.
+<!-- T:end Claude -->
+
+<!-- T:begin Claude 2026-12-15T13:53:55+00:00 -->
+## GPT finding F-1 via review pack, 2026-12-15, 2026-12-15T13:53:55+00:00, author: Claude
+- Source: GPT (ChatGPT project Aviral Infratech), pack test 15 Dec 2026 19:21 IST, filed by Claude. pack-generated-at 19:20 IST.
+- F-1 area approvals, verdict REVISE, severity high: Approvals screen shows 'You approved' and 'Waiting for your yes' for the health-check go-live. Evidence: board-text.md line 'Health-check go-live You approved. Waiting for Aviral to confirm.' Not checked: screenshots, taps, live run. Suggested fix: show 'Design approved; go-live awaiting your yes'.
+- Claude check: GPT is right that the wording is confusing (design approval 5:24 PM vs go-live tap). Passed to the board thread; nothing changed here.
 <!-- T:end Claude -->
