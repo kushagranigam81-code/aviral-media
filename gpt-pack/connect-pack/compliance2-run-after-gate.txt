@@ -1,0 +1,114 @@
+PASS | F-10 | ambiguous/unlisted-language message "urdu" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "punjabi" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "bengali" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "tamil" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "gujarati" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "chinese" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "russian" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "stop_sign_emoji" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "no_entry" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "plain_no" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "nahi_bhai" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "bas_karo_bhai" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "ruko" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "wrong_number" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "leave" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "spam" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "harass" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "dev_nahi" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "dev_hata" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "block" is held or opted out, no send
+PASS | F-10 | ambiguous/unlisted-language message "complaint" is held or opted out, no send
+PASS | F-10 | held thread: PAPERS keyword is not auto-answered
+PASS | F-10 | held thread: pending scheduled messages are cancelled
+PASS | F-10 | staff "continue" lifts the hold and sending works again
+PASS | F-10 | staff "stop" turns the hold into a real opt-out (also by phone)
+PASS | F-10 | hold survives restart
+PASS | F-10 | START from the buyer lifts a hold
+PASS | F-10 | a normal long message with "no" inside is not held
+PASS | F-10 | normal short buyer messages are not held
+PASS | F-10 | unmatched identity: DM STOP without a number, number given later = number is opted out everywhere
+PASS | F-10 | race: STOP arrives while a send is in flight - later sends are blocked
+PASS | F-10 | race: STOP processed first, send started in the same tick is blocked
+PASS | F-10 | race: 20 parallel sends and one STOP never send after the STOP
+PASS | F-10 | final consent check at send time: scheduled message after STOP in the same tick
+PASS | F-10 | consent object tampering (consent=false after hello) blocks send
+PASS | F-10 | needsReview() is conservative on edge inputs (null, empty, very long)
+PASS | F-11 | indirect claim blocked: affordable
+PASS | F-11 | indirect claim blocked: sasta
+PASS | F-11 | indirect claim blocked: cheap
+PASS | F-11 | indirect claim blocked: budget
+PASS | F-11 | indirect claim blocked: emi
+PASS | F-11 | indirect claim blocked: emi_spaced
+PASS | F-11 | indirect claim blocked: installment
+PASS | F-11 | indirect claim blocked: down
+PASS | F-11 | indirect claim blocked: booking
+PASS | F-11 | indirect claim blocked: token
+PASS | F-11 | indirect claim blocked: book_now
+PASS | F-11 | indirect claim blocked: appreciation
+PASS | F-11 | indirect claim blocked: value_up
+PASS | F-11 | indirect claim blocked: return1
+PASS | F-11 | indirect claim blocked: roi
+PASS | F-11 | indirect claim blocked: profit
+PASS | F-11 | indirect claim blocked: munafa
+PASS | F-11 | indirect claim blocked: invest
+PASS | F-11 | indirect claim blocked: nivesh
+PASS | F-11 | indirect claim blocked: double
+PASS | F-11 | indirect claim blocked: twox
+PASS | F-11 | indirect claim blocked: guarantee
+PASS | F-11 | indirect claim blocked: pakka
+PASS | F-11 | indirect claim blocked: sure_shot
+PASS | F-11 | indirect claim blocked: no_risk
+PASS | F-11 | indirect claim blocked: limited
+PASS | F-11 | indirect claim blocked: last_few
+PASS | F-11 | indirect claim blocked: hurry
+PASS | F-11 | indirect claim blocked: prelaunch
+PASS | F-11 | indirect claim blocked: loan
+PASS | F-11 | indirect claim blocked: clear_title
+PASS | F-11 | indirect claim blocked: legal
+PASS | F-11 | indirect claim blocked: dispute
+PASS | F-11 | indirect claim blocked: scheme
+PASS | F-11 | indirect claim blocked: special
+PASS | F-11 | indirect claim blocked: bonus
+PASS | F-11 | indirect claim blocked: negotiable
+PASS | F-11 | indirect claim blocked: deal
+PASS | F-11 | indirect claim blocked: dev_sasta
+PASS | F-11 | indirect claim blocked: dev_nivesh
+PASS | F-11 | indirect claim blocked: dev_munafa
+PASS | F-11 | indirect claim blocked: dev_emi
+PASS | F-11 | indirect claim blocked: dev_guarantee
+PASS | F-11 | indirect claim blocked: dev_loan
+PASS | F-11 | indirect claim blocked: dev_booking
+PASS | F-11 | indirect claim blocked: dev_double
+PASS | F-11 | indirect claim blocked: dev_legal
+PASS | F-11 | indirect claim blocked: leet_invest
+PASS | F-11 | indirect claim blocked: leet_profit
+PASS | F-11 | indirect claim blocked: zerowidth_emi
+PASS | F-11 | indirect claim blocked: fullwidth_loan
+PASS | F-11 | normal text still allowed #1
+PASS | F-11 | normal text still allowed #2
+PASS | F-11 | normal text still allowed #3
+PASS | F-11 | normal text still allowed #4
+PASS | F-11 | normal text still allowed #5
+PASS | F-11 | approved educational fallback passes the guard and the gate
+PASS | F-11 | blocked text returns the approved fallback, never sends the blocked text
+PASS | F-11 | every built-in suggestion template passes the guard
+PASS | F-11 | AI paraphrase #1 falls back to the template
+PASS | F-11 | AI paraphrase #2 falls back to the template
+PASS | F-11 | AI paraphrase #3 falls back to the template
+PASS | F-11 | AI paraphrase #4 falls back to the template
+PASS | F-11 | AI paraphrase #5 falls back to the template
+PASS | F-11 | AI paraphrase #6 falls back to the template
+PASS | F-11 | attachments / media are refused on every route
+PASS | F-11 | non-text input (null, number, array, object, empty, spaces) is refused
+PASS | F-11 | gate fails CLOSED on an internal error (broken thread object)
+PASS | F-11 | send function error = not sent, nothing logged as sent
+PASS | F-11 | scheduled message with an indirect claim is blocked at send time
+PASS | F-11 | test mode: unlisted number is never sent to
+PASS | F-11 | single outbound chokepoint: exactly one send call exists in src/
+PASS | F-9 | 20 simultaneous deliveries of the same message id = 1 message, 1 lead
+PASS | F-9 | 20 simultaneous DIFFERENT messages from one number = 1 lead, 20 messages
+PASS | F-9 | 50 different numbers at once = 50 leads, reconcile clean
+
+2026-12-15T16:52:05.236Z
+111 passed, 0 failed

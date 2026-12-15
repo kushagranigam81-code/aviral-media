@@ -12,6 +12,7 @@ Answers review finding F-6. Status words: DONE, IN PROGRESS, WAITING OWNER, NOT 
 | M6 | AI brief + suggestions (Gemini key optional, template fallback) with guard | DONE on dummy data; real Gemini call untested | test/run2.js |
 | M7 | Today list, pipeline, All leads from every platform, analytics | DONE on dummy data | e2e 30 of 30 |
 | M7b | Channel receivers: Meta lead ads, FB/IG DM, Telegram, signed webhooks, login | DONE on dummy data; real platforms untested | test/api.js 11 of 11 |
+| M7c | Round 2 for GPT re-review: one fail-closed outbound gate, review hold for ambiguous opt-outs, indirect-claim guard, send-time race tests, runnable source bundle | DONE on dummy data (111 new tests); not pushed, owner yes needed | compliance2-run-after-gate.txt |
 | M8 | Coexistence feasibility on the main Business app number | BLOCKED: needs Tech Provider app and verified Meta business; own-number onboarding undocumented | |
 | M9 | Go-live on a new SIM number: Meta token as secret, webhook subscribed, production deploy | WAITING OWNER (SIM, tap) | |
 

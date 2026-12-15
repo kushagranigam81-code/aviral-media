@@ -113,5 +113,5 @@ PASS | F-10 | no consent = no outbound, even approved template (forged thread)
 PASS | F-10 | STOP is recorded in the consent log; START restores sending
 PASS | F-10 | opt-out from Instagram DM thread suppresses that thread
 
-2026-12-15T16:43:15.096Z
+2026-12-15T16:52:05.628Z
 114 passed, 0 failed
