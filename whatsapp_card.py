@@ -7,7 +7,7 @@ import datetime as dt, json, os, urllib.request
 import days, notify
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 PAGE = "https://kushagranigam81-code.github.io/aviral-media/sahil/"
-BAD = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
+BAD = ["rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
 READY_FROM, NUDGE_FROM = (12, 45), 20          # alert at about 12:45 PM; owner reminder from 8 PM
 
 def wa_items(today):
@@ -28,7 +28,7 @@ def content_ok(items):
     for name, cap in items:
         low = cap.lower()
         if any(b in low for b in BAD): return f"banned text in {name}"
-        if "63927 71476" not in cap and "6392771476" not in cap: return f"{name} lacks the public number"
+        if ("63927 71476" not in cap and "6392771476" not in cap and "70806 66665" not in cap and "7080666665" not in cap): return f"{name} lacks the public number"
     return ""
 
 def done_today(today, topic):

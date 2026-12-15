@@ -29,7 +29,7 @@ def check_text(caption):
     for b in publisher.BAD_TEXT:
         if b in low: raise Blocked(f"The caption contains '{b}', which is not allowed (private number, RERA or price words).")
     if EXTRA_BAD.search(low): raise Blocked("The caption looks like it has a price.")
-    if "63927 71476" not in caption and "6392771476" not in caption: raise Blocked("The caption must include the public number 63927 71476.")
+    if ("63927 71476" not in caption and "6392771476" not in caption and "70806 66665" not in caption and "7080666665" not in caption): raise Blocked("The caption must include the public number 63927 71476.")
     if len(caption) > 2200: raise Blocked("The caption is longer than Instagram allows (2200 letters).")
 
 def check_time(when, now):

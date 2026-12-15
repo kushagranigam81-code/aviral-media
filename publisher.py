@@ -7,7 +7,7 @@ V = "https://graph.facebook.com/v21.0"
 BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved/")
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
-BAD_TEXT = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]   # never in caption or video
+BAD_TEXT = ["rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]   # never in caption or video
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 def die(m): print("STOP:", m); sys.exit(1)
@@ -36,7 +36,7 @@ def check_item(it, path):
     for c in caps:
         for b in BAD_TEXT:
             if b in c.lower(): die(f"banned text '{b}' in caption of {it['file']}")
-        if "63927 71476" not in c and "6392771476" not in c:
+        if ("63927 71476" not in c and "6392771476" not in c and "70806 66665" not in c and "7080666665" not in c):
             die(f"a caption of {it['file']} lacks the public number 63927 71476")
     if not os.path.exists(path): die(f"missing file {path}")
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()

@@ -8,7 +8,7 @@ BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
 IG_ID_OK, PAGE_ID_OK = "17841472215305990", "1408297795709670"
-BAD_TEXT = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
+BAD_TEXT = ["rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 def die(m): print("STOP:", m); sys.exit(1)
 def now_ist(): return dt.datetime.now(IST)
@@ -32,7 +32,7 @@ def check_item(it):
     for c in caps:
         for b in BAD_TEXT:
             if b in c.lower(): die(f"banned text '{b}' in caption of {it['id']}")
-        if "63927 71476" not in c and "6392771476" not in c: die(f"a caption of {it['id']} lacks the public number 63927 71476")
+        if ("63927 71476" not in c and "6392771476" not in c and "70806 66665" not in c and "7080666665" not in c): die(f"a caption of {it['id']} lacks the public number 63927 71476")
     for f in it.get("files", []):
         p = os.path.join("approved" if is_video(f) else "approved_images", f)
         if not os.path.exists(p): die(f"missing {p}")

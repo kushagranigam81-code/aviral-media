@@ -9,7 +9,7 @@ BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
 USERNAME_OK = (os.environ.get("THREADS_USERNAME") or "aviral.infratech").strip().lstrip("@").lower()
-BAD_TEXT = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
+BAD_TEXT = ["rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 def die(m): print("STOP:", m); sys.exit(1)
 def now_ist(): return dt.datetime.now(IST)
@@ -23,7 +23,7 @@ def check_item(it):
     text = it.get("text", "")
     for b in BAD_TEXT:
         if b in text.lower(): die(f"banned text '{b}' in {it['id']}")
-    if it.get("cta", True) and "63927 71476" not in text and "6392771476" not in text:
+    if it.get("cta", True) and ("63927 71476" not in text and "6392771476" not in text and "70806 66665" not in text and "7080666665" not in text):
         die(f"{it['id']} lacks the public number 63927 71476")
     if not text.strip() and it["type"] == "text": die(f"{it['id']} has no text")
     if len(text) > 500: die(f"{it['id']} is longer than the 500 characters Threads allows")

@@ -5,7 +5,7 @@ Secrets (env only): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Queue: que
 Same safety gate as the other publishers (public number only, no banned text, sha256, daytime IST, whole-video OCR)."""
 import csv, datetime as dt, hashlib, json, os, subprocess, sys, tempfile, urllib.parse, urllib.request
 DRY = os.environ.get("DRY_RUN", "1") != "0"
-BAD = ["70806", "66665", "rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
+BAD = ["rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 def die(m): print("STOP:", m); sys.exit(1)
 def now(): return dt.datetime.now(IST)
@@ -22,7 +22,7 @@ def check(it, path):
     for t in (it["title"], it["description"]):
         for b in BAD:
             if b in t.lower(): die(f"banned '{b}' in text of {it['id']}")
-    if "63927 71476" not in it["description"]: die("description lacks 63927 71476")
+    if "63927 71476" not in it["description"] and "70806 66665" not in it["description"]: die("description lacks 63927 71476")
     long = it.get("kind") == "long"                  # a normal long video: no #Shorts, scanned once a second
     if not long and "#shorts" not in (it["title"] + it["description"]).lower(): die("needs #Shorts")
     if long and "#shorts" in (it["title"] + it["description"]).lower(): die("a long video must not be tagged #Shorts")
