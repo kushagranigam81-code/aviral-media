@@ -1,0 +1,8 @@
+PASS | sender posts to the Graph API with bearer header and digits-only number
+PASS | sender throws on an API error and the error text does not contain the token
+PASS | sender refuses to build without token or phone id
+PASS | engine + real sender: send error means not sent
+PASS | server in TEST mode with the real sender sends only to TEST_NUMBERS
+
+2026-12-15T17:03:31.824Z
+5 passed, 0 failed

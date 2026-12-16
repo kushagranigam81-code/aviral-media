@@ -13,7 +13,7 @@ Answers review finding F-6. Status words: DONE, IN PROGRESS, WAITING OWNER, NOT 
 | M7 | Today list, pipeline, All leads from every platform, analytics | DONE on dummy data | e2e 30 of 30 |
 | M7b | Channel receivers: Meta lead ads, FB/IG DM, Telegram, signed webhooks, login | DONE on dummy data; real platforms untested | test/api.js 11 of 11 |
 | M7c | Round 2 for GPT re-review: one fail-closed outbound gate, review hold for ambiguous opt-outs, indirect-claim guard, send-time race tests, runnable source bundle | DONE on dummy data (111 new tests); not pushed, owner yes needed | compliance2-run-after-gate.txt |
-| M8 | Coexistence feasibility on the main Business app number | BLOCKED: needs Tech Provider app and verified Meta business; own-number onboarding undocumented | |
+| M8 | Coexistence feasibility on the main Business app number | BLOCKED: needs a Tech Provider app (Meta business verification is DONE, verified 12 Dec 2026); own-number onboarding undocumented | |
 | M9 | Go-live on a new SIM number: Meta token as secret, webhook subscribed, production deploy | WAITING OWNER (SIM, tap) | |
 
 ## Joint test plan (Claude builds, GPT reviews from the pack)
@@ -24,3 +24,4 @@ Answers review finding F-6. Status words: DONE, IN PROGRESS, WAITING OWNER, NOT 
 
 ## tasks.md wording to use
 "Aviral Connect (own WhatsApp lead platform): in dummy-data build, 13 tests passing, previews awaiting owner approval. Live steps (new SIM, Meta token, CRM Apps Script version, production deploy, any spend) each need the owner's own tap. Coexistence on the main number is blocked on Tech Provider status."
+| M9 | Live start without 70806 66665 or a new SIM: Meta free test number, webhook, inbox | PLANNED, owner steps in Test-number-live-start.md; nothing set up | |

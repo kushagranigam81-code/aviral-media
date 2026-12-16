@@ -1,7 +1,7 @@
 # AVIRAL CONNECT SOURCE BUNDLE (dummy data only, no secrets, nothing deployed)
 # Each file starts with a marker line made of five equals signs, FILE, the path, and five equals signs
 # To run: python3 -c "import re,os,sys;t=open(sys.argv[1],encoding='utf8').read();[ (os.makedirs(os.path.dirname(p) or '.',exist_ok=True),open(p,'w',encoding='utf8').write(b)) for p,b in re.findall(r'===== FILE: (\S+) =====\n(.*?)(?=\n===== FILE: |\Z)',t,re.S)]" bundle.txt
-# then:  node test/run.js && node test/run2.js && node test/api.js && node test/compliance.js && node test/compliance2.js   (Node 18+, no npm install needed)
+# then:  node test/run.js && node test/run2.js && node test/api.js && node test/compliance.js && node test/compliance2.js && node test/wasend.js   (Node 18+, no npm install needed)
 
 ===== FILE: package.json =====
 {"name":"aviral-connect","version":"0.1.0","private":true,"scripts":{"test":"node test/run.js"}}
@@ -300,10 +300,11 @@ module.exports = { seed, seedCrm, P };
 const http = require('http'), fs = require('fs'), path = require('path');
 const { Connect } = require('./connect'), { FakeCrm } = require('./crm'), wh = require('./webhook'), ch = require('./channels'), { seed, seedCrm, P } = require('./seed'), { guardText } = require('./util');
 const { makeAuth } = require('./auth'), { MemStore } = require('./store'), { CHECK, STAGES } = require('./score');
+const { makeSender } = require('./wasend');
 const DEMO_USERS = [{ name: 'Danish', 'pin': '123456', role: 'caller' }, { name: 'Kushagra', 'pin': '654321', role: 'admin' }]; // dummy only
 function build({ now = () => Date.now(), store = new MemStore(), env = process.env, fetchImpl } = {}) {
   const crm = new FakeCrm({ blocked: ['9000000001'], users: DEMO_USERS }); const sent = [];
-  const c = new Connect({ crm, store, staff: [{ name: 'Danish', online: true }, { name: 'Sahil', online: true }, { name: 'Kuldeep', online: false }], now, mode: 'test', testNumbers: ['9100000011'], aiEnv: env, aiFetch: fetchImpl, send: async (p, t) => { sent.push([p, t]); return 'w' + sent.length; } });
+  const c = new Connect({ crm, store, staff: [{ name: 'Danish', online: true }, { name: 'Sahil', online: true }, { name: 'Kuldeep', online: false }], now, mode: 'test', testNumbers: env.TEST_NUMBERS ? String(env.TEST_NUMBERS).split(',').map(x => x.trim()).filter(Boolean) : ['9100000011'], aiEnv: env, aiFetch: fetchImpl, send: (env.WA_TOKEN && env.WA_PHONE_ID) ? makeSender({ 'token': env.WA_TOKEN, phoneId: env.WA_PHONE_ID, fetchImpl }) : async (p, t) => { sent.push([p, t]); return 'w' + sent.length; } });
   const auth = makeAuth({ 'secret': env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'), login: (n, p) => crm.login(n, p), now });
   return { c, crm, sent, auth, env, fetchLead: null };
 }
@@ -435,6 +436,23 @@ const REV_RAW = /[؀-ۿݐ-ݿ਀-੿ঀ-৿஀-௿ఀ-౿ഀ-ൿ઀-૿଀-୿一
 const REV_DEV = /बंद|मत|नहीं|नही|हटा|रोक|परेशान|तंग|बस|डिलीट|स्पैम|शिकायत|ब्लॉक|गलत/;
 function needsReview(text) { const raw = String(text || '').normalize('NFKC').trim(); if (!raw || raw.length > 60) return false; return REV_LAT.test(norm(raw)) || REV_RAW.test(raw) || REV_DEV.test(raw); }
 module.exports = { needsReview, d10, hash, guardText, crypto, isStop, isStart, norm };
+
+===== FILE: src/wasend.js =====
+'use strict';
+// Real sender for the Meta WhatsApp Cloud API (text only). Used only when WA_TOKEN and WA_PHONE_ID are set. Never logs the token.
+function makeSender({ token, phoneId, fetchImpl = globalThis.fetch, version = 'v23.0' }) {
+  if (!token || !phoneId) throw new Error('wa sender needs token and phone id');
+  return async function send(to, text) {
+    const r = await fetchImpl('https://graph.facebook.com/' + version + '/' + encodeURIComponent(phoneId) + '/messages', {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
+      body: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: String(to).replace(/\D/g, ''), type: 'text', text: { body: String(text), preview_url: false } }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !(j.messages && j.messages[0] && j.messages[0].id)) throw new Error('wa send failed: ' + r.status);
+    return j.messages[0].id;
+  };
+}
+module.exports = { makeSender };
 
 ===== FILE: src/webhook.js =====
 'use strict';
@@ -657,3 +675,16 @@ test('F-9', '50 different numbers at once = 50 leads, reconcile clean', async ()
   for (const [id, n, f] of T) { try { await f(); pass++; res.push(['PASS', id, n]); } catch (e) { fail++; res.push(['FAIL', id, n + ' :: ' + String(e.message).slice(0, 140)]); } }
   res.forEach(r => console.log(r.join(' | '))); console.log(`\n${date}\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
+
+===== FILE: test/wasend.js =====
+'use strict';
+// Sender adapter tests with a fake Graph API. Dummy data only. Usage: node test/wasend.js
+const assert = require('assert'); const { makeSender } = require('../src/wasend'); const { build } = require('../src/server'); const { Connect } = require('../src/connect'); const { FakeCrm } = require('../src/crm'); const wh = require('../src/webhook'), { P } = require('../src/seed');
+const T = []; const test = (n, f) => T.push([n, f]); const ph = n => '91' + String(9100000000 + n);
+const fakeFetch = (log, ok = true) => async (url, o) => { log.push({ url, o }); return { ok, status: ok ? 200 : 400, json: async () => (ok ? { messages: [{ id: 'wamid.X' }] } : { error: {} }) }; };
+test('sender posts to the Graph API with bearer header and digits-only number', async () => { const log = []; const s = makeSender({ 'token': 'tk-abc', phoneId: '123', fetchImpl: fakeFetch(log) }); assert.equal(await s('+91 91000 00011', 'Namaste'), 'wamid.X'); assert(log[0].url.endsWith('/123/messages')); assert.equal(log[0].o.headers.authorization, 'Bearer tk-abc'); const b = JSON.parse(log[0].o.body); assert.equal(b.to, '919100' + '000011'); assert.equal(b.type, 'text'); });
+test('sender throws on an API error and the error text does not contain the token', async () => { const s = makeSender({ 'token': 'tk-secret-value', phoneId: '1', fetchImpl: fakeFetch([], false) }); await assert.rejects(s('9100000011', 'x'), e => !/tk-secret-value/.test(e.message)); });
+test('sender refuses to build without token or phone id', () => { assert.throws(() => makeSender({ 'token': '', phoneId: '1' })); assert.throws(() => makeSender({ 'token': 'a', phoneId: '' })); });
+test('engine + real sender: send error means not sent', async () => { const c = new Connect({ crm: new FakeCrm(), staff: [], mode: 'live', send: makeSender({ 'token': 'a', phoneId: '1', fetchImpl: fakeFetch([], false) }) }); await c.handle(wh.parse(P(ph(11), 'B', 'hi', 'a', c.now()))); const r = await c.reply(Object.values(c.threads)[0], 'Namaste'); assert.equal(r.sent, false); assert.equal(r.why, 'send_error'); });
+test('server in TEST mode with the real sender sends only to TEST_NUMBERS', async () => { const log = []; const S = build({ env: { SESSION_SECRET: 's', WA_TOKEN: 'a', WA_PHONE_ID: '1', TEST_NUMBERS: ph(11).slice(2) }, fetchImpl: fakeFetch(log) }); const c = S.c || S.connect; assert(c, 'server exposes engine'); await c.handle(wh.parse(P(ph(11), 'B', 'hi', 'a', Date.now()))); await c.handle(wh.parse(P(ph(12), 'C', 'hi', 'b', Date.now()))); const ts = Object.values(c.threads); assert.equal((await c.reply(ts[0], 'Namaste')).sent, true); assert.equal((await c.reply(ts[1], 'Namaste')).why, 'test_mode'); assert.equal(log.filter(x => /messages$/.test(x.url)).length, 1); });
+(async () => { let p = 0, f = 0; for (const [n, fn] of T) { try { await fn(); p++; console.log('PASS | ' + n); } catch (e) { f++; console.log('FAIL | ' + n + ' :: ' + String(e.message).slice(0, 140)); } } console.log('\n' + new Date().toISOString() + '\n' + p + ' passed, ' + f + ' failed'); process.exit(f ? 1 : 0); })();
