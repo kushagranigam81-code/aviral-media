@@ -6,6 +6,8 @@ a post stays on its own day, and nothing is posted twice. It refuses to post unl
 import csv, datetime as dt, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 G = "https://graph.threads.net/v1.0"
 BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved_images/")
+VBASE = os.environ.get("VIDEO_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved/")
+LIMIT_MB = 1000   # Threads allows videos up to 1 GB
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
 USERNAME_OK = (os.environ.get("THREADS_USERNAME") or "aviral.infratech").strip().lstrip("@").lower()
@@ -37,7 +39,14 @@ def check_item(it):
             t = ocr_image(p).replace(" ", "")
             for b in ["rera", "₹"]:
                 if b in t: die(f"banned text '{b}' read inside image {it['image']}")
-    elif it["type"] != "text": die(f"{it['id']}: type must be text or image")
+    elif it["type"] == "video":
+        p = os.path.join("approved", it["video"])
+        if not os.path.exists(p): die(f"missing {p}")
+        if not it["video"].lower().endswith(".mp4"): die(f"{it['video']}: video must be MP4")
+        if os.path.getsize(p) > LIMIT_MB * 1024 * 1024: die(f"{it['video']}: larger than {LIMIT_MB} MB")
+        if hashlib.sha256(open(p, "rb").read()).hexdigest() != it.get("sha256"): die(f"sha256 mismatch for {it['video']}")
+        if not it.get("checked_by"): die(f"{it['id']} not marked checked_by")
+    elif it["type"] != "text": die(f"{it['id']}: type must be text, image or video")
 
 def api(method, path, tok, **p):
     p["access_token"] = tok; data = urllib.parse.urlencode(p)
@@ -53,10 +62,11 @@ def whoami(tok):
     return me["id"]
 
 def post(it, uid, tok):
-    p = {"media_type": "TEXT", "text": it.get("text", "")} if it["type"] == "text" else \
-        {"media_type": "IMAGE", "image_url": BASE + urllib.parse.quote(it["image"]), "text": it.get("text", "")}
+    if it["type"] == "text": p = {"media_type": "TEXT", "text": it.get("text", "")}
+    elif it["type"] == "video": p = {"media_type": "VIDEO", "video_url": VBASE + urllib.parse.quote(it["video"]), "text": it.get("text", "")}
+    else: p = {"media_type": "IMAGE", "image_url": BASE + urllib.parse.quote(it["image"]), "text": it.get("text", "")}
     c = api("POST", f"{uid}/threads", tok, **p)["id"]
-    for _ in range(30):
+    for _ in range(60 if it["type"] == "video" else 30):   # a video can take a few minutes to process
         s = api("GET", c, tok, fields="status").get("status", "FINISHED")
         if s == "FINISHED": break
         if s in ("ERROR", "EXPIRED"): die("Threads container " + s)

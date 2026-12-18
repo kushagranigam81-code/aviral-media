@@ -7,6 +7,8 @@ Until the bot token is added it does nothing and does not fail the run."""
 import csv, datetime as dt, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 API = "https://api.telegram.org/bot{tok}/{method}"
 BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved_images/")
+VBASE = os.environ.get("VIDEO_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved/")
+LIMIT_MB = 20   # Telegram fetches a video by URL only up to 20 MB
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
 CHANNEL = (os.environ.get("TELEGRAM_CHANNEL") or "@aviralinfratech").strip()
@@ -39,7 +41,15 @@ def check_item(it):
             t = ocr_image(p).replace(" ", "")
             for b in ["rera", "₹"]:
                 if b in t: die(f"banned text '{b}' read inside image {it['image']}")
-    elif it["type"] != "text": die(f"{it['id']}: type must be text or image")
+    elif it["type"] == "video":
+        p = os.path.join("approved", it["video"])
+        if not os.path.exists(p): die(f"missing {p}")
+        if not it["video"].lower().endswith(".mp4"): die(f"{it['video']}: video must be MP4")
+        if os.path.getsize(p) > LIMIT_MB * 1024 * 1024: die(f"{it['video']}: larger than {LIMIT_MB} MB")
+        if hashlib.sha256(open(p, "rb").read()).hexdigest() != it.get("sha256"): die(f"sha256 mismatch for {it['video']}")
+        if not it.get("checked_by"): die(f"{it['id']} not marked checked_by")
+        if len(it.get("text", "")) > 1024: die(f"{it['id']}: a video caption can be 1024 characters at most")
+    elif it["type"] != "text": die(f"{it['id']}: type must be text, image or video")
 
 def call(tok, method, **p):
     req = urllib.request.Request(API.format(tok=tok, method=method), urllib.parse.urlencode(p).encode(), method="POST")
@@ -65,6 +75,7 @@ def check_channel(tok):
 
 def post(it, tok):
     if it["type"] == "text": r = call(tok, "sendMessage", chat_id=CHANNEL, text=it["text"], disable_web_page_preview="true")
+    elif it["type"] == "video": r = call(tok, "sendVideo", chat_id=CHANNEL, video=VBASE + urllib.parse.quote(it["video"]), caption=it["text"], supports_streaming="true")
     else: r = call(tok, "sendPhoto", chat_id=CHANNEL, photo=BASE + urllib.parse.quote(it["image"]), caption=it["text"])
     return r["message_id"]
 
