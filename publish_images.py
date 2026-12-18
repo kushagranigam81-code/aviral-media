@@ -112,7 +112,7 @@ def main():
             if plat not in ("ig", "fb"): continue
             if f"{it['id']}:{plat}" in posted: continue
             if plat == "ig" and it["type"] == "text": continue     # IG has no text-only posts
-            if it["type"].startswith("story") and it.get("caption") is None: it["caption"] = "WhatsApp +91 63927 71476"   # stories take no caption; keeps the gate uniform
+            if it["type"].startswith("story") and it.get("caption") is None: it["caption"] = "WhatsApp +91 70806 66665"   # stories take no caption; keeps the gate uniform
             if done >= MAX_PER_RUN: print("per-run cap reached"); break
             print(f"{'DRY-RUN ' if DRY else ''}{it['id']} ({it['type']}) -> {plat}")
             check_item(it)

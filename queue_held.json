@@ -4,7 +4,7 @@
         "held_reason": "No-price rule: the video shows rupee and lakh figures. Not read by any publisher. To release, move 'item' back into queue.json.",
         "item": {
             "file": "stamp-reel-v3.mp4",
-            "caption": "Registry ke time stamp duty kitni lagegi? Circle rate dekh ke hi hisaab lagao. Save kar lo. WhatsApp or call +91 63927 71476. #StampDuty #CircleRate #PlotInLucknow",
+            "caption": "Registry ke time stamp duty kitni lagegi? Circle rate dekh ke hi hisaab lagao. Save kar lo. WhatsApp +91 70806 66665 or call +91 63927 71476. #StampDuty #CircleRate #PlotInLucknow",
             "platforms": ["ig", "fb"],
             "sha256": "9edc3991e5a8a1433f4b5febaab447ad2f75b4aea91c1ee47a68072d6f73f2b4",
             "last_frame_checked_by": "claude-visual",
@@ -18,7 +18,7 @@
             "id": "2026-12-19-threads-am",
             "type": "text",
             "cta": true,
-            "text": "NRI hain aur Lucknow mein plot lena hai? Paisa NRE ya NRO account se jayega aur papers ka check video call par bhi ho sakta hai. Pehle papers, phir paisa.\n\nWhatsApp \"NRI\" on 63927 71476.\n\nWhatsApp par PAPERS Bhejiye: +91 63927 71476",
+            "text": "NRI hain aur Lucknow mein plot lena hai? Paisa NRE ya NRO account se jayega aur papers ka check video call par bhi ho sakta hai. Pehle papers, phir paisa.\n\nWhatsApp \"NRI\" on 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
             "publish_after_ist": "2026-12-19T12:40",
             "keyword": "NRI",
             "checked_by": "claude"
@@ -31,7 +31,7 @@
             "id": "2026-12-19-threads-pm",
             "type": "text",
             "cta": true,
-            "text": "NRI hain aur Lucknow mein plot dekh rahe hain? Paisa bhejne se pehle papers ki jaanch karwayein: khatauni, registry, EC. Video call par bhi papers dikhaye ja sakte hain.\n\nWhatsApp \"NRI\" on 63927 71476.\n\nWhatsApp par PAPERS Bhejiye: +91 63927 71476",
+            "text": "NRI hain aur Lucknow mein plot dekh rahe hain? Paisa bhejne se pehle papers ki jaanch karwayein: khatauni, registry, EC. Video call par bhi papers dikhaye ja sakte hain.\n\nWhatsApp \"NRI\" on 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
             "publish_after_ist": "2026-12-19T19:50",
             "keyword": "NRI",
             "checked_by": "claude"
@@ -53,12 +53,12 @@
             "sha256": {
                 "2026-12-19-papers-tip.jpg": "b92169369672d7af3d71649285a6dbbf0ebf3098dda9ac9923d3c4704245b844"
             },
-            "caption": "Registry se pehle yeh 3 papers zaroor dekhein: 1) Khatauni/khasra, zameen kiske naam hai. 2) Encumbrance certificate, girvi ya dispute to nahi. 3) Approved layout plan, plot no. aur road width. Free checklist chahiye? WhatsApp PAPERS to +91 63927 71476. #Lucknow #KanpurRoad #PlotBuying #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 63927 71476",
+            "caption": "Registry se pehle yeh 3 papers zaroor dekhein: 1) Khatauni/khasra, zameen kiske naam hai. 2) Encumbrance certificate, girvi ya dispute to nahi. 3) Approved layout plan, plot no. aur road width. Free checklist chahiye? WhatsApp PAPERS to +91 70806 66665. #Lucknow #KanpurRoad #PlotBuying #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
             "publish_after_ist": "2026-12-19T19:30",
             "keyword": "PAPERS",
             "checked_by": "growth-hq-visual",
             "source": "news-thread",
-            "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 63927 71476"
+            "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 70806 66665"
         }
     },
     {
@@ -77,12 +77,12 @@
             "sha256": {
                 "2026-12-20-airport-cargo.jpg": "fa7ecc96864e3f33d3608af64d3710df7a76e472172cbb54e4784fe7fb1f2f1d"
             },
-            "caption": "Lucknow airport ab passenger ke saath air-cargo gateway bhi ban raha hai (source: Times of India, 9 Dec 2026). Airport Kanpur Road se jura hai. Site visit se pehle apna safar time khud check karein. Checklist chahiye? WhatsApp CHECKLIST to +91 63927 71476. #Lucknow #KanpurRoad #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 63927 71476",
+            "caption": "Lucknow airport ab passenger ke saath air-cargo gateway bhi ban raha hai (source: Times of India, 9 Dec 2026). Airport Kanpur Road se jura hai. Site visit se pehle apna safar time khud check karein. Checklist chahiye? WhatsApp CHECKLIST to +91 70806 66665. #Lucknow #KanpurRoad #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
             "publish_after_ist": "2026-12-20T19:30",
             "keyword": "CHECKLIST",
             "checked_by": "growth-hq-visual",
             "source": "news-thread",
-            "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 63927 71476"
+            "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 70806 66665"
         }
     },
     {
@@ -92,7 +92,7 @@
             "id": "2026-12-19-token-receipt-reel-yt",
             "file": "2026-12-19-token-receipt-reel.mp4",
             "title": "Token dene se pehle likhit mein kya lein #Shorts",
-            "description": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\n\nWhatsApp par PAPERS Bhejiye: +91 63927 71476\nhttps://wa.me/916392771476?text=PAPERS\n\n#Shorts #TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty",
+            "description": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665\nhttps://wa.me/917080666665?text=PAPERS\n\n#Shorts #TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty",
             "tags": [
                 "token amount",
                 "plot in Lucknow",
@@ -110,7 +110,7 @@
             "id": "2026-12-20-saturday-desk-reel-yt",
             "file": "2026-12-20-saturday-desk-reel.mp4",
             "title": "Har Saturday free plot paper check #Shorts",
-            "description": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\n\nWhatsApp par PAPERS Bhejiye: +91 63927 71476\nhttps://wa.me/916392771476?text=PAPERS\n\n#Shorts #PlotPaperCheck #PlotInLucknow #LucknowProperty #Khatauni",
+            "description": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665\nhttps://wa.me/917080666665?text=PAPERS\n\n#Shorts #PlotPaperCheck #PlotInLucknow #LucknowProperty #Khatauni",
             "tags": [
                 "plot paper check",
                 "plot in Lucknow",
@@ -132,11 +132,11 @@
                 "fb"
             ],
             "file": "2026-12-19-token-receipt-reel.mp4",
-            "caption": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
+            "caption": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
             "per_platform_caption": {
-                "ig": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
-                "fb": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
-                "yt": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia"
+                "ig": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
+                "fb": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
+                "yt": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia"
             },
             "yt_title": "Token dene se pehle likhit mein kya lein #Shorts",
             "yt_privacy": "public",
@@ -159,11 +159,11 @@
                 "fb"
             ],
             "file": "2026-12-20-saturday-desk-reel.mp4",
-            "caption": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
+            "caption": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
             "per_platform_caption": {
-                "ig": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
-                "fb": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
-                "yt": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 63927 71476.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips"
+                "ig": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
+                "fb": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
+                "yt": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips"
             },
             "yt_title": "Har Saturday free plot paper check #Shorts",
             "yt_privacy": "public",

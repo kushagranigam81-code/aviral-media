@@ -28,7 +28,7 @@ for name, url, need in [("website", "https://aviralinfratech.com/", "63927"), ("
     s, b = get(url)
     if name == "website": home = b
     if s != 200 or (need and need not in b): bad.append(f"{name} FAILED ({s})")
-if "70806" in home: bad.append("website shows 70806 number")
+# 70806 66665 is the WhatsApp number from 18 Dec 2026 (owner); no longer flagged
 # queue depth per platform
 days = {}
 def add(p, d):
