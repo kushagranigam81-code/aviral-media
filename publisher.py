@@ -35,6 +35,7 @@ def check_item(it, path):
     caps = [it["caption"]] + list(it.get("per_platform_caption", {}).values())
     for c in caps:
         for b in BAD_TEXT:
+            if it.get("cost_estimate_ok") and b in ("₹", "lakh"): continue   # owner-approved house-cost series (18 Dec 2026): construction estimates only, never plot prices
             if b in c.lower(): die(f"banned text '{b}' in caption of {it['file']}")
         if ("63927 71476" not in c and "6392771476" not in c and "70806 66665" not in c and "7080666665" not in c):
             die(f"a caption of {it['file']} lacks the public number 63927 71476")

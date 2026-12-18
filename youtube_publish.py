@@ -21,6 +21,7 @@ def ocr(path, fps=2):
 def check(it, path):
     for t in (it["title"], it["description"]):
         for b in BAD:
+            if it.get("cost_estimate_ok") and b in ("₹", "lakh"): continue   # owner-approved house-cost series (18 Dec 2026)
             if b in t.lower(): die(f"banned '{b}' in text of {it['id']}")
     if "63927 71476" not in it["description"] and "70806 66665" not in it["description"]: die("description lacks 63927 71476")
     long = it.get("kind") == "long"                  # a normal long video: no #Shorts, scanned once a second
@@ -34,7 +35,7 @@ def check(it, path):
     if not (os.environ.get("SKIP_OCR") == "1" and DRY):
         t = ocr(path, 1 if long else 2)
         if th: t += ocr_image(th)
-        for b in ["rera", "₹"]:
+        for b in (["rera"] if it.get("cost_estimate_ok") else ["rera", "₹"]):
             if b in t: die(f"'{b}' read inside video {it['id']}")
 def ocr_image(path):
     r = subprocess.run(["tesseract", path, "-", "--psm", "6"], capture_output=True, text=True)
