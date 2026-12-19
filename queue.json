@@ -456,5 +456,35 @@
     "cost_estimate_ok": true,
     "sha256": "0697538e11dbecd245c4f80b9a811ce355e32691f510ab3030201f777772f5fe",
     "last_frame_checked_by": "reels-thread: owner reviewed and approved 18 Dec (end card WhatsApp 70806 66665 / Call 63927 71476)"
-}
+},
+    {
+        "id": "2026-12-22-ghar-style-mud-reel",
+        "type": "reel",
+        "platforms": [
+            "ig",
+            "fb"
+        ],
+        "file": "2026-12-22-ghar-style-mud.mp4",
+        "caption": "Mitti ka ghar = sasta? Rammed earth / mud-block deewar, garmi mein thanda, sardi mein garam. Par sahi mistri aur waterproofing chahiye, isliye kharcha kam nahi hota.\nConstruction estimate: lagbhag ₹23 lakh (range ₹18–28 lakh), normal ghar se ~₹4 lakh zyada.\nSocha tha sasta hoga? Comment karo.\n\nEstimate only (Lucknow, Dec 2026, ±15%). Plot cost, approvals, interiors not included. Images are AI illustrations, not an Aviral project. Voiceover: AI.\n📍 Aviral Infratech · WhatsApp 70806 66665 · Call 63927 71476\n#MudHouse #RammedEarth #LucknowHouse #ConstructionCost #GharBanana",
+        "publish_after_ist": "2026-12-22T17:30",
+        "source": "reels-thread",
+        "cost_estimate_ok": true,
+        "sha256": "7e818186cc4e436b676ecb1278f51a53911c599f392e509118705430fe13539d",
+        "last_frame_checked_by": "reels-thread: owner reviewed and approved 19 Dec"
+    },
+    {
+        "id": "2026-12-23-ghar-style-assam-reel",
+        "type": "reel",
+        "platforms": [
+            "ig",
+            "fb"
+        ],
+        "file": "2026-12-23-ghar-style-assam.mp4",
+        "caption": "Assam wala ghar, Lucknow mein? Halki deewar, unchi plinth, slope wali tin/tile chhat. Halka, tez banta hai.\nConstruction estimate: lagbhag ₹18 lakh (range ₹16–20.5 lakh), normal ghar se ~₹1 lakh kam.\nNorth-East style pasand aaya? Comment karo.\n\nEstimate only (Lucknow, Dec 2026, ±15%). Plot cost, approvals, interiors not included. Images are AI illustrations, not an Aviral project. Voiceover: AI.\n📍 Aviral Infratech · WhatsApp 70806 66665 · Call 63927 71476\n#AssamTypeHouse #LucknowHouse #ConstructionCost #HouseDesign #GharBanana",
+        "publish_after_ist": "2026-12-23T17:30",
+        "source": "reels-thread",
+        "cost_estimate_ok": true,
+        "sha256": "146ad8ea54eb2571fee0675b5f5149a4f9e8f34fa84c0b7e0e908528db708553",
+        "last_frame_checked_by": "reels-thread: owner reviewed and approved 19 Dec"
+    }
 ]
