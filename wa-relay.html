@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>loading…
+<script>
+// Hands an approved video to the WhatsApp Web tab that opened this page (used to post to the Aviral WhatsApp Channel).
+const f = new URLSearchParams(location.search).get('f') || '';
+if (window.opener && /^approved\/[\w.-]+\.mp4$/.test(f)) {
+  fetch(f).then(r => r.blob()).then(b => {
+    window.opener.postMessage({ name: f, blob: b }, 'https://web.whatsapp.com');
+    document.body.textContent = 'sent';
+    setTimeout(() => window.close(), 1500);
+  });
+} else { document.body.textContent = 'nothing to do'; }
+</script>
