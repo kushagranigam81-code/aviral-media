@@ -8,6 +8,16 @@ const SEASONS = { summer: ['2026-06-21', 'Summer'], monsoon: ['2026-08-15', 'Mon
 let st = { tier: 'pre', lpct: 80, lrate: 8.5, lten: 20, w: 30, d: 40, face: 90, floors: 2, style: 'wood', vastu: false, mir: false, season: 'winter', hours: 15.5, view: 'photo', shot: 'out', floor: 'F', furn: true, spin: false };
 let tourT = null, panRAF = 0, walkStarted = false;
 try { const sv = JSON.parse(localStorage.getItem('p2h3') || 'null'); if (sv && sv.w) st = { ...st, ...sv, view: 'photo' }; } catch (e) {}
+// Deep links (?size=30x40&look=wood&bhk=3) and where the visitor came from (utm_source, utm_campaign, ref).
+let REF = '';
+try { const q = new URLSearchParams(location.search), sz = (q.get('size') || '').match(/^(\d{2,3})x(\d{2,3})$/i);
+ if (sz) { st.w = Math.min(Math.max(+sz[1], 15), 80); st.d = Math.min(Math.max(+sz[2], 25), 125); st.view = 'photo'; st.shot = 'out'; }
+ const lk = (q.get('look') || '').toLowerCase(); if (lk) st.style = { luxe: 'luxe', dark: 'luxe', tropical: 'tropical', green: 'tropical', wood: 'wood', white: 'wood' }[lk] || st.style;
+ const bh = +q.get('bhk'); if (bh >= 1 && bh <= 8) st.bhk = bh; else if (sz) delete st.bhk;
+ const r = ['utm_source', 'utm_campaign', 'ref'].map(k => (q.get(k) || '').replace(/[^\w.-]/g, '').slice(0, 40)).filter(Boolean).join(' / ');
+ if (r) localStorage.setItem('p2hRef', r); REF = localStorage.getItem('p2hRef') || ''; } catch (e) {}
+const ev = (n, p) => { try { if (window.gtag) gtag('event', n, Object.assign({ plot: st.w + 'x' + st.d, look: st.style }, p || {})); } catch (e) {} };
+document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[href]'); if (!l) return; if (/^tel:/.test(l.href)) ev('call_click'); else if (/wa\.me/.test(l.href)) ev('whatsapp_click', { place: l.id || '' }); }, true);
 const LOOKS = P.S.filter(s => s.look); if (!LOOKS.some(s => s.id === st.style)) st.style = 'wood';
 // ₹ per sq ft of covered area, Lucknow turnkey (material + labour), Dec 2026 web averages (gharkabudget, plotrai, infralens, easycivil, balajibuilds)
 const TIER = { std: { n: 'Standard', r: [1800, 2300], d: 'Branded cement and steel, vitrified tiles, UPVC windows, standard bathroom fittings, emulsion paint.' },
@@ -336,7 +346,7 @@ function doBudget() { const face = { 0: 'North', 90: 'East', 180: 'South', 270: 
  const msg = `Hello Aviral Infratech, I used the Plot-to-Home Simulator budget planner for a ${st.w}x${st.d} ft ${face} facing plot, ${st.floors > 1 ? 'G+1' : 'ground floor'}. ${bTxt} Please send me the stage-wise budget and talk to me about plots.`;
  window.open(`https://wa.me/${WA_INTL}?text=${encodeURIComponent(msg)}`, '_blank'); }
 const leadDone = () => { try { return !!localStorage.getItem('p2hLead'); } catch (e) { return false; } };
-const doAct = a => a === 'share' ? doShare() : a === 'budget' ? doBudget() : a === 'video' ? doVideo() : brochure();
+const doAct = a => (ev({ share: 'share', budget: 'budget_whatsapp', video: 'video_made', brochure: 'brochure' }[a] || a), a === 'share' ? doShare() : a === 'budget' ? doBudget() : a === 'video' ? doVideo() : brochure());
 const LEADTXT = { video: ['Get your 15-second home video', 'Make my video', 'Made reveal video'], budget: ['Get this budget on WhatsApp', 'Continue to WhatsApp', 'Asked for budget on WhatsApp'], share: ['Share your dream home', 'Continue to share on WhatsApp', 'Shared design on WhatsApp'], brochure: ['Get your design brochure', 'Download my brochure', 'Downloaded design brochure'] };
 function gate(act) { leadNext = act; if (leadDone()) return doAct(act); const t = LEADTXT[act]; $('leadh').textContent = t[0]; $('lgo').textContent = t[1]; $('lerr').hidden = true; $('leadbox').hidden = false; setTimeout(() => $('lname').focus(), 50); }
 on('share', 'click', () => gate('share'));
@@ -354,7 +364,8 @@ on('leadform', 'submit', e => { e.preventDefault(); const name = $('lname').valu
  const err = name.length < 2 ? 'Please enter your name.' : !/^[6-9]\d{9}$/.test(ph) ? 'Please enter a valid 10-digit mobile number.' : '';
  if (err) { $('lerr').textContent = err; $('lerr').hidden = false; return; }
  const W = st.w, D = st.d, beds = (shareTxt.match(/(\d+) BHK/) || [])[1] || '';
- const body = JSON.stringify({ src: 'aviral-connect', source: 'Plot-to-Home Simulator', name, phone: '91' + ph, keyword: `Simulator ${W}x${D}`, text: `${W}x${D} ft (${W * D} sq ft), ${beds} BHK, ${st.floors > 1 ? 'G+1' : 'G'}, ${(sty && sty.name) || st.style} look. Lives: ${$('lcity').value}. Build: ${$('lwhen').value}. ${LEADTXT[leadNext][2]}.` });
+ const body = JSON.stringify({ src: 'aviral-connect', source: 'Plot-to-Home Simulator' + (REF ? ' | ' + REF : ''), name, phone: '91' + ph, keyword: `Simulator ${W}x${D}`, text: `${W}x${D} ft (${W * D} sq ft), ${beds} BHK, ${st.floors > 1 ? 'G+1' : 'G'}, ${(sty && sty.name) || st.style} look. Lives: ${$('lcity').value}. Build: ${$('lwhen').value}. ${LEADTXT[leadNext][2]}.` });
+ ev('lead_form_submit', { action: leadNext });
  try { fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: true }).catch(() => {}); } catch (er) {}
  try { localStorage.setItem('p2hLead', '1'); } catch (er) {}
  $('leadbox').hidden = true; doAct(leadNext); });
