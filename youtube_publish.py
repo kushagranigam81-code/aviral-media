@@ -45,8 +45,10 @@ def token():
     d = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
     return json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", d), timeout=60))["access_token"]
 def upload(it, path, tok):
-    meta = {"snippet": {"title": it["title"], "description": it["description"], "tags": it.get("tags", []), "categoryId": "27" if it.get("kind") == "long" else "22"},
-            "status": {"privacyStatus": "private" if it.get("publish_at") else it.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
+    meta = {"snippet": {"title": it["title"], "description": it["description"], "tags": it.get("tags", []), "categoryId": "27" if it.get("kind") == "long" else "22",
+                        "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+            "status": {"privacyStatus": "private" if it.get("publish_at") else it.get("privacy", "public"), "selfDeclaredMadeForKids": False,
+                       "containsSyntheticMedia": True}}   # YouTube "altered or synthetic content" disclosure (AI voiceover / AI images)
     if it.get("publish_at"): meta["status"]["publishAt"] = it["publish_at"]
     size = os.path.getsize(path)
     r = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(meta).encode(), method="POST",
