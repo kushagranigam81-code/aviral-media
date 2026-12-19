@@ -54,8 +54,16 @@ def api(method, url, token, **p):
     try: return json.load(urllib.request.urlopen(req, timeout=120))
     except urllib.error.HTTPError as e: die(f"Meta API error {e.code}: {e.read().decode()[:300].replace(token, '***')}")
 
+def ai_label(method, url, token, **p):
+    """Meta's own "AI info" label (Instagram/Facebook hide unlabelled AI Reels from recommendations).
+    Try with is_ai_generated=true; if Meta rejects the parameter, post without it so nothing is missed."""
+    try: return api(method, url, token, is_ai_generated="true", **p)
+    except SystemExit:
+        print("WARN: is_ai_generated refused, posting without the AI label; add it by hand on the app")
+        return api(method, url, token, **p)
+
 def ig(url, cap, tok, ig_id):
-    c = api("POST", f"{V}/{ig_id}/media", tok, media_type="REELS", video_url=url, caption=cap, share_to_feed="true")["id"]
+    c = ai_label("POST", f"{V}/{ig_id}/media", tok, media_type="REELS", video_url=url, caption=cap, share_to_feed="true")["id"]
     for _ in range(60):
         s = api("GET", f"{V}/{c}", tok, fields="status_code")["status_code"]
         if s == "FINISHED": break
@@ -75,7 +83,7 @@ def fb(url, cap, tok, page_id):
     s = api("POST", f"{V}/{page_id}/video_reels", tok, upload_phase="start")
     req = urllib.request.Request(s["upload_url"], method="POST", headers={"Authorization": "OAuth " + tok, "file_url": url})
     urllib.request.urlopen(req, timeout=300).read()
-    r = api("POST", f"{V}/{page_id}/video_reels", tok, upload_phase="finish", video_id=s["video_id"], video_state="PUBLISHED", description=cap)
+    r = ai_label("POST", f"{V}/{page_id}/video_reels", tok, upload_phase="finish", video_id=s["video_id"], video_state="PUBLISHED", description=cap)
     return s["video_id"]
 
 def main():
