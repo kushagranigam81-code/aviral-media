@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plot-to-Home Simulator | Aviral Infratech Pvt Ltd, Lucknow</title>
+<meta name="description" content="See a modern home on your plot size: HD photos, 3D walk, Vastu, sun and a rough building budget. By Aviral Infratech Pvt Ltd, Lucknow. Illustrative concepts only.">
+<meta property="og:title" content="Plot-to-Home Simulator | Aviral Infratech">
+<meta property="og:description" content="Enter your plot size and see a modern home idea in HD and 3D. Illustrative concepts only.">
+<meta property="og:image" content="img/wood-30x40-g1.jpg">
+<meta name="theme-color" content="#111214">
+<link rel="icon" type="image/png" href="img/aviral-icon.png">
+<link rel="apple-touch-icon" href="img/aviral-icon.png">
+<meta name="claude:search" content="A plot-to-home simulator for Indian residential plots from 600 to 5000 sq ft with photoreal HD images of modern luxury homes. Pick a plot size, road facing, floors and one of three modern looks (White & Wood, Tropical Green, Dark Luxe), see the HD photo, then orbit a lit 3D house, look inside floor by floor, take a walkthrough tour, move the sun through the day and season, and read HD floor plans, room sizes, a Vastu check and a spoken Hinglish explanation. Like a home configurator or 3D floor plan viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--em:#0a2c23;--em2:#123b30;--gold:#c9a24a;--gold2:#e3c57d;--ivory:#faf6ee;
+--bg:light-dark(#faf6ee,#0b1713);--ink:light-dark(#17211d,#ece7dc);--mute:light-dark(#5d6762,#a9b4ad);
+--card:light-dark(#ffffff,#112019);--line:light-dark(#e6dfd0,#22352d);--chip:light-dark(#f3eee3,#16281f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 70% -10%,#1b4c3d 0,transparent 60%),var(--em);color:#efe9dc;padding-top:22px;padding-bottom:26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.topr{display:flex;gap:12px;align-items:center}
+.guideb{display:inline-flex;gap:6px;align-items:center;background:transparent;border:1px solid var(--gold2);color:var(--gold2);border-radius:999px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
+.guideb:hover{background:rgba(194,160,99,.12)}
+.tourhl{outline:3px solid #C2A063!important;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,10,12,.18);transition:outline-color .3s;animation:tourp 1.6s ease-in-out infinite}
+@keyframes tourp{50%{outline-color:rgba(194,160,99,.35)}}
+#guidepill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;background:#111214;color:#FAF7F1;border:1px solid #C2A063;border-radius:14px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:calc(100vw - 24px);animation:gpin .5s cubic-bezier(.22,1,.36,1)}
+#guidepill b{display:block;font-size:15px}#guidepill small{opacity:.75;font-size:12.5px}
+#guidepill #guidego{background:#C2A063;color:#111214;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+#guidepill #guidex{background:none;border:0;color:#FAF7F1;opacity:.6;font-size:16px;cursor:pointer}
+.gp-dot{width:10px;height:10px;border-radius:50%;background:#C2A063;box-shadow:0 0 0 0 rgba(194,160,99,.7);animation:gpd 1.6s infinite;flex:none}
+@keyframes gpd{70%{box-shadow:0 0 0 10px rgba(194,160,99,0)}100%{box-shadow:0 0 0 0 rgba(194,160,99,0)}}
+@keyframes gpin{from{opacity:0;transform:translate(-50%,12px)}}
+#vtour{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:61;display:flex;gap:12px;align-items:center;background:rgba(17,18,20,.94);color:#FAF7F1;border:1px solid rgba(194,160,99,.6);border-radius:14px;padding:10px 14px;width:min(640px,calc(100vw - 24px));backdrop-filter:blur(6px)}
+#vtour p{margin:0;flex:1;font-size:14.5px;line-height:1.4}#vtourn{color:#C2A063;font-weight:700;font-size:12px;white-space:nowrap}
+#vtour button{background:none;border:1px solid rgba(250,247,241,.35);color:#FAF7F1;border-radius:8px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+@media (max-width:760px){#vtour,#guidepill{bottom:78px}}
+.glang{display:inline-flex;border:1px solid rgba(194,160,99,.6);border-radius:8px;overflow:hidden;flex:none}
+#vtour .glang button,#guidepill .glang button{border:0;border-radius:0;background:none;color:#FAF7F1;padding:7px 10px;font-size:12.5px;cursor:pointer;opacity:.7}
+.glang button[aria-pressed=true]{background:#C2A063!important;color:#111214!important;opacity:1!important;font-weight:700}
+@media (max-width:520px){#vtour{flex-wrap:wrap}#vtour p{flex-basis:100%;order:3}#guidepill{flex-wrap:wrap;justify-content:center}}
+.top a.brand{display:inline-flex;align-items:center;gap:12px;border:0;padding:0;border-radius:0;color:#fff;text-decoration:none}.brand img{display:block;height:26px;width:auto}.brand span{display:flex;flex-direction:column;line-height:1.1}.brand b{font:600 21px/1 "Cormorant Garamond",serif;letter-spacing:.3em}.brand i{font:600 8.5px/1 Manrope,sans-serif;letter-spacing:.24em;color:var(--gold2);margin-top:5px;font-style:normal}
+@media (max-width:520px){.brand img{height:20px}.brand b{font-size:17px}.brand i{font-size:7px}}
+.fbrand{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff22;margin-top:22px;padding-top:18px;color:#cfd8d2;font-size:13px}.fbrand img{height:30px;width:auto}.fbrand b{font:600 20px/1 "Cormorant Garamond",serif;letter-spacing:.28em;color:#fff}
+#loading{background-image:url(img/aviral-mark.png),radial-gradient(circle at 50% 50%,#173a2e,#0d1f19 70%)!important;background-repeat:no-repeat!important;background-position:50% calc(50% - 86px),0 0!important;background-size:92px auto,auto!important}
+.top a{color:#efe9dc;text-decoration:none;border:1px solid #ffffff33;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);color:#fff}
+.hero p.lead{margin:.5em 0 0;max-width:64ch;color:#cfdcd4}
+.tag{display:inline-block;margin-top:12px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:18px;margin-top:20px}
+@media(max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}}
+
+/* 3D stage */
+#stage{position:relative;border-radius:18px;overflow:hidden;background:#0d1f19;height:min(74vh,720px);min-height:420px;box-shadow:0 30px 60px -30px #000a,0 0 0 1px #ffffff14}
+@media(max-width:600px){#stage{height:68vh;min-height:380px;border-radius:14px}}
+#stage:fullscreen{height:100%;border-radius:0}
+#gl{display:block;width:100%;height:100%;touch-action:none}
+.ov{position:absolute;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.glass{background:#0b1f19b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff1f;border-radius:14px;padding:5px;color:#f3efe6}
+.ov button{min-height:40px;min-width:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#f3efe6;font-weight:600;font-size:14px}
+.ov button[aria-pressed=true]{background:var(--gold);color:#1d1606}
+.tl{top:12px;left:12px}.tr{top:12px;right:12px}
+#floorsel{top:64px;left:12px}
+.bt{left:12px;right:12px;bottom:12px;padding:8px 10px;gap:10px}
+.bt input[type=range]{flex:1 1 160px;accent-color:var(--gold);min-height:36px}
+#sunread{font-size:13px;color:#e6dcc4;flex:1 1 200px}
+#tourbar{left:50%;transform:translateX(-50%);bottom:84px}
+#stopname{padding:0 8px;font-weight:700;color:var(--gold2)}
+#ttlbox{position:absolute;left:14px;bottom:78px;color:#fff;text-shadow:0 2px 10px #000a;pointer-events:none}
+#ttl{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,36px);font-weight:700}
+#facts{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:4px}
+#facts b{display:block;font-size:20px;line-height:1.1}
+#facts span{color:#e9e1cf}
+@media(max-width:600px){.ov button{min-height:36px;padding:0 9px;font-size:13px}.tr{top:58px;left:12px;right:auto}#floorsel{top:104px}#ttlbox{bottom:128px}#facts b{font-size:17px}.bt{flex-wrap:wrap}#tourbar{bottom:132px}}
+#labels{position:absolute;inset:0;pointer-events:none}
+#labels span{position:absolute;transform:translate(-50%,-50%);background:#ffffffe6;color:#17211d;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px #0003}
+#tip{position:absolute;transform:translate(12px,-110%);background:#fff;color:#17211d;border-radius:10px;padding:6px 10px;font-size:13px;pointer-events:none;box-shadow:0 6px 20px #0004}
+#tip b{display:block}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#e6dcc4;font-weight:600}
+.nogl #gl{display:none}.nogl::after{content:"3D needs WebGL, which this browser has turned off. The plans below still work.";position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#e6dcc4}
+#shotbox{position:fixed;inset:0;background:#000d;display:grid;place-items:center;padding:16px;z-index:130}#shotbox[hidden]{display:none}#shotbox img{max-height:72vh!important}#shotbox>div{max-height:100%;overflow:auto;text-align:center}#shotx{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;font-weight:800;cursor:pointer;z-index:131;box-shadow:0 4px 14px #0008}
+#shotbox img{max-width:100%;max-height:80%;border-radius:10px}
+#shotbox p{color:#eee;font-size:14px;text-align:center;margin:8px 0}
+
+/* config panel */
+.panel{background:var(--ivory);color:#17211d;border-radius:18px;padding:16px;display:grid;gap:14px;align-content:start}
+:root[data-theme=dark] .panel{background:#f4efe4}
+.panel h2{font-size:24px}
+.lbl{font-size:13px;font-weight:700;color:#5d6762;margin-bottom:6px;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.grid3 button{border:1.5px solid #e2dac8;background:#fff;border-radius:12px;padding:8px 4px;min-height:56px}
+.grid3 b{display:block;font-size:18px}.grid3 span{font-size:12px;color:#6b726d}
+.grid3 button[aria-pressed=true]{border-color:var(--em);background:var(--em);color:#fff}.grid3 button[aria-pressed=true] span{color:#cfe3da}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input[type=number],select{font:inherit;font-size:16px;width:100%;min-height:44px;border:1.5px solid #e2dac8;border-radius:12px;padding:8px 10px;background:#fff;color:#17211d}
+.panel .seg{display:flex;gap:6px}.panel .seg button{flex:1;min-height:44px;border:1.5px solid #e2dac8;background:#fff;border-radius:12px;font-weight:700}
+.panel .seg button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+#styles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#styles button{display:flex;gap:8px;align-items:center;text-align:left;border:1.5px solid #e2dac8;background:#fff;border-radius:12px;padding:7px 8px;min-height:50px;font-size:14px;font-weight:600}
+#styles i{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #0002}
+#styles small{display:block;font-weight:500;color:#6b726d;font-size:12px}
+#styles button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);background:#fffaf0}
+.togs{display:flex;gap:16px;flex-wrap:wrap}
+.tog{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:600;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--em)}
+.cta{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-weight:700;text-decoration:none;border:0;padding:0 14px}
+.wa{background:#1f7a4c;color:#fff}.call{background:transparent;border:1.5px solid var(--em);color:var(--em)}
+.small{font-size:12.5px;color:#6b726d}
+
+/* content */
+.sec{padding-block:clamp(26px,4vw,54px)}
+.sec h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.plan{margin:0;background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:12px;color:#17211d}
+.plan figcaption{font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:2px 6px 6px}
+.plan figcaption small{font-weight:500;color:#6b726d;font-size:13px}
+.plan svg{width:100%;height:auto;display:block}
+.rm{cursor:pointer}.rm:hover rect:first-child,.rm:focus rect:first-child{filter:brightness(.94)}
+.warn{grid-column:1/-1;font-size:14px;background:#fff4d6;color:#5b3d00;border-radius:10px;padding:8px 12px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card h3 small{font-weight:500;color:var(--mute);font-size:14px}
+.card p{margin:.5em 0 0}
+ul.el{margin:0;padding-left:18px}ul.el li{margin:3px 0}
+.sw{display:flex;gap:6px;margin:12px 0 4px}.sw i{width:40px;height:24px;border-radius:6px;border:1px solid #0002}
+.score{font-size:30px;font-family:"Cormorant Garamond",serif;color:var(--gold)}.score small{font-size:16px;color:var(--mute)}
+.vs{padding:0;margin:0}.vs li{list-style:none;display:flex;gap:8px;align-items:flex-start;margin:7px 0}
+.pill{flex:none;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;margin-top:2px}
+.ok{background:#cdebd9;color:#0d4a3a}.part{background:#ffe7b3;color:#6a4500}.off{background:#f8d2c9;color:#7a1e0b}
+.note{font-size:13px;color:var(--mute)}
+.voice{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.voice select{width:auto;flex:1 1 200px}
+.gold{background:var(--gold);color:#1d1606}.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+#cap{font-size:15px;line-height:1.7}
+#cap span.on{background:#c9a24a55;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700}
+.scroll{overflow-x:auto}
+footer{background:var(--em);color:#d9e5de}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px}
+footer h2{color:#fff;font-size:34px}
+.num{font-size:28px;font-weight:700;color:#fff;margin:4px 0}
+footer a{color:var(--gold2);font-weight:700}
+.disc{font-size:14px;color:#c4d6cc}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+#photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;display:none}
+.ph #photo{display:block}.ph #photo.in{opacity:1}
+#aitag{display:none;position:absolute;right:12px;top:12px;font-size:12px;font-weight:600;color:#fff;background:#0009;border-radius:999px;padding:4px 10px}
+.ph #aitag{display:block}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.vg-c{border-radius:10px;padding:8px;font-size:12px;line-height:1.35;background:#f4efe3;border:1px solid #e3dccb}
+.vg-c b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#7a5a20;margin-bottom:3px}.vg-c span{display:block}
+.vg-NE{background:#fff6d6}.vg-SE{background:#fde3d6}.vg-SW{background:#dfe8f3}.vg-C{background:#f1f1ec}
+.vg-road{text-align:center;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#777;border-top:3px solid #999;margin-top:6px;padding-top:3px}
+.vg-h{margin:14px 0 2px;font-size:15px}.vg-s{font-size:12.5px;color:#555;margin:4px 0}
+@media(max-width:600px){.vg-c{font-size:11px;padding:6px}}
+#phtabs,#phcap{display:none}
+.ph #phtabs{display:flex;position:absolute;right:14px;bottom:18px;gap:4px;z-index:3}
+.ph #phtabs button[aria-pressed=true]{background:var(--gold);color:#111}
+.ph #phcap{display:block;position:absolute;right:12px;top:44px;font-size:12px;font-weight:600;color:#fff;background:#0009;border-radius:999px;padding:4px 10px}
+@media(max-width:600px){.ph #phtabs{bottom:8px;left:auto;right:8px;transform:none;flex-wrap:wrap;justify-content:flex-end;max-width:62%}.ph #phtabs button{padding:5px 8px;font-size:12px}.ph #phcap{top:80px;right:8px;font-size:11px}}
+
+.ph #gl,.ph #labels,.ph .tr,.ph .bt,.ph #tourbar,.ph #floorsel{visibility:hidden}
+.ph #ttlbox{bottom:18px;left:18px}
+#stage.ph{height:auto;min-height:0;aspect-ratio:3/2}
+.ph #ttlbox::before{content:"";position:absolute;inset:-60px -40px -18px -18px;background:radial-gradient(closest-side,#000a,transparent);z-index:-1}
+#styles{grid-template-columns:1fr!important}
+#styles button{padding:6px!important;gap:10px!important}
+#styles img{flex:none;width:84px;height:56px;object-fit:cover;border-radius:8px}
+.galf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.galf button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}.galf button i{font-style:normal;font-size:12px;opacity:.6;margin-left:4px}.galf button[aria-pressed=true]{background:#111214;color:#FAF7F1;border-color:#111214}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.gal button{border:0;padding:0;background:none;text-align:left;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .4s}
+.gal button:hover img{transform:scale(1.04)}
+.gal span{display:block;padding:8px 12px 10px;font-weight:700;font-size:14px}.gal small{display:block;font-weight:500;color:var(--mute)}
+.gal button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+@media(max-width:600px){.ph #ttlbox{bottom:8px;left:10px}.ph #ttl{font-size:20px}.ph #facts{display:none}#aitag{top:54px;right:8px;font-size:11px;padding:3px 8px}.ph .tl{top:8px;left:8px}}
+#walkui{position:absolute;inset:0;pointer-events:none}
+#vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#0006 100%)}
+#vign::after{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#realph{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;pointer-events:auto;border:0;border-radius:999px;background:#e9c46a;color:#111;font-weight:700;font-size:13px;padding:9px 16px;box-shadow:0 8px 24px #0006;cursor:pointer}
+.walk #gl{filter:contrast(1.06) saturate(1.08)}
+#fade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .28s;pointer-events:none}#fade.on{opacity:1}
+#wstart{position:absolute;inset:0;margin:auto;width:min(86%,430px);height:max-content;pointer-events:auto;border:1px solid #ffffff40;border-radius:18px;background:#0d1f17e6;color:#fff;padding:22px 20px;text-align:center;cursor:pointer;box-shadow:0 20px 60px #0008}
+#wstart b{display:block;font-size:22px;color:#e9c46a;margin-bottom:8px}#wstart span{display:block;font-size:14px;line-height:1.6;opacity:.9}#wstart:hover b{text-decoration:underline}
+#autotour[aria-pressed=true]{background:var(--gold);color:#111}
+
+#mini{position:absolute;right:12px;top:64px;width:150px;height:150px;border-radius:14px;border:1px solid #ffffff2a;box-shadow:0 8px 24px #0006}
+#toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-8px);background:#0b1f19d9;color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;opacity:0;transition:.35s;white-space:nowrap;border:1px solid var(--gold)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(92%,520px);text-align:center;background:#000b;color:#fff;font-size:14px;line-height:1.5;padding:12px 16px;border-radius:14px}
+#cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff9;box-shadow:0 0 0 1px #0006}
+#joy{display:none;position:absolute;left:18px;bottom:96px;width:120px;height:120px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#c9a24ae6;box-shadow:0 4px 12px #0007}
+@media(pointer:coarse){#joy{display:block}}
+#goto{width:auto;min-height:36px;font-size:14px;padding:4px 8px;border-radius:10px;max-width:190px}
+#tourbar{bottom:84px}
+@media(max-width:600px){#mini{width:110px;height:110px;top:100px;right:8px}#toast{top:100px;font-size:13px}#joy{bottom:150px;left:14px;width:110px;height:110px}#goto{max-width:130px}}
+
+/* phone: smooth, app-like walk (full-screen, joystick + jump, no clutter) */
+html{-webkit-tap-highlight-color:transparent}
+button,select,a,input{touch-action:manipulation}
+body.noscroll{overflow:hidden;overscroll-behavior:none}
+#stage.imm{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:0;border-radius:0;z-index:80;margin:0;box-shadow:none}
+#stage.imm .bt,#stage.imm #ttlbox,#stage.imm .tr,#stage.imm #hint{display:none!important}
+#stage.imm #views{top:calc(8px + env(safe-area-inset-top));left:8px;right:58px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#stage.imm #views::-webkit-scrollbar{display:none}
+#stage.imm #views button{flex:0 0 auto}
+#stage.imm #mini{top:calc(64px + env(safe-area-inset-top));right:8px;width:92px;height:92px;opacity:.94}
+#stage.imm #toast{top:calc(64px + env(safe-area-inset-top));font-size:13px;max-width:calc(100% - 120px);overflow:hidden;text-overflow:ellipsis}
+#stage.imm #tourbar{bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100% - 16px);flex-wrap:nowrap}
+#stage.imm #goto{max-width:150px}
+#stage.imm #tourbar button{white-space:nowrap}
+#stage.imm #joy{display:block;left:22px;bottom:calc(80px + env(safe-area-inset-bottom));width:128px;height:128px;background:#ffffff1f;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#stage.imm #realph{bottom:calc(220px + env(safe-area-inset-bottom));max-width:calc(100% - 24px)}
+#jumpbtn,#immx{display:none}
+#stage.imm #jumpbtn{display:grid;place-items:center;position:absolute;right:24px;bottom:calc(100px + env(safe-area-inset-bottom));width:80px;height:80px;border-radius:50%;border:2px solid #ffffff66;background:#c9a24acc;color:#1b1405;font-weight:800;font-size:14px;pointer-events:auto;touch-action:none;box-shadow:0 6px 18px #0007;user-select:none;-webkit-user-select:none}
+#stage.imm #jumpbtn:active{transform:scale(.92)}
+#stage.imm #immx{display:grid;place-items:center;position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:#0b1f19cc;color:#fff;font-size:20px;pointer-events:auto;z-index:3}
+#stage.imm #wstart{width:min(90%,400px)}
+#joy,#knob{will-change:transform}
+.panel .bhkseg{flex-wrap:wrap}.panel .bhkseg button{flex:1 0 calc(33% - 6px);position:relative;transition:background .25s,transform .15s}
+.panel .bhkseg button:active{transform:scale(.96)}
+.panel .bhkseg button small{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:-2px}
+.bhknote{font-size:12.5px;color:#5d6b64;margin:6px 2px 0;line-height:1.5}
+
+/* effects: slow cinematic zoom on photos, soft cut between views, chip pop, sticky phone CTA */
+@keyframes kb{from{transform:scale(1.001) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1%)}}
+.ph #photo.in{animation:kb 16s ease-in-out infinite alternate;will-change:transform}
+#stage::after{content:'';position:absolute;inset:0;background:#0d1f19;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:4}
+#stage.vx::after{opacity:.6;transition:opacity .08s}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.panel button[aria-pressed=true]{animation:pop .28s ease-out}
+#styles button{transition:transform .2s,box-shadow .2s}#styles button:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px #0005}
+#facts b{transition:color .3s}#facts b.up{color:var(--gold2)}
+#mcta{display:none}
+@media(max-width:760px){#mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1f19f2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #ffffff22;transform:translateY(0);transition:transform .3s}
+ #mcta a{flex:1;text-align:center;padding:12px 8px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none}
+ #mcta .w{background:#25d366;color:#08130c}#mcta .c{background:#fff;color:#17211d}
+ body.noscroll #mcta{transform:translateY(110%)} body{padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){.ph #photo.in,.panel button[aria-pressed=true]{animation:none}}
+
+.ph #loading{display:none}
+#loading{background:radial-gradient(circle at 50% 50%,#173a2e,#0d1f19 70%)}#loading::before{content:'';width:34px;height:34px;border-radius:50%;border:3px solid #ffffff22;border-top-color:var(--gold);animation:spin .9s linear infinite;margin-bottom:-60px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#stage.ph{background:linear-gradient(110deg,#0d1f19 30%,#18352b 50%,#0d1f19 70%);background-size:300% 100%;animation:shim 1.8s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-200% 0}}
+@media(max-width:600px){#stage.ph{aspect-ratio:1/1}.ph #phcap{font-size:10.5px;max-width:calc(100% - 16px)}.ph #ttlbox{bottom:58px;left:10px;right:10px}.ph #phtabs{left:8px;right:8px;max-width:none;justify-content:center}}
+.btn.share{background:#fff;border:2px solid #25d366;color:#0f5132;cursor:pointer;font:inherit;font-weight:700;width:100%}
+.btn.share:active{transform:scale(.98)}
+
+#leadbox{position:fixed;inset:0;z-index:120;background:#061410cc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fadeIn .25s ease}
+#leadbox[hidden]{display:none}
+#leadform{width:min(100%,420px);background:#fbf8f1;color:#17211d;border-radius:20px;padding:22px 20px 14px;box-shadow:0 30px 80px #000a;animation:rise .3s ease-out;max-height:92vh;overflow:auto}
+#leadform h3{font-family:"Cormorant Garamond",serif;font-size:26px;margin:0 0 4px}
+#leadform .ls{font-size:13px;color:#5d6b64;margin:0 0 12px}#leadform .ls.small{font-size:11.5px;margin:10px 0 0}
+#leadform label{display:block;font-size:13px;font-weight:700;margin:0 0 10px}
+#leadform input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;min-height:46px;border:1.5px solid #e2dac8;border-radius:12px;padding:8px 12px;background:#fff}
+#leadform input:focus,#leadform select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+#leadform select{margin-top:4px}
+#leadform .l2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#leadform .lerr{color:#b3261e;font-size:13px;font-weight:600;margin:0 0 8px}
+#leadform .btn{width:100%;cursor:pointer;font:inherit;font-weight:800;font-size:15px}
+#leadform .lx{display:block;margin:8px auto 0;background:none;border:0;color:#5d6b64;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
+@keyframes fadeIn{from{opacity:0}}@keyframes rise{from{transform:translateY(24px);opacity:0}}
+
+/* Real view: in rooms with an HD photo, the walk shows the photo; turning or dragging looks around inside it */
+#rv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .7s ease;pointer-events:none;background:#000}
+#stage:not(.walk) #rv{display:none}#rv.on{opacity:1}
+#rvimg{position:absolute;left:50%;top:50%;width:132%;height:132%;object-fit:cover;transform:translate(-50%,-50%);will-change:transform}
+#rvcap{position:absolute;left:12px;bottom:12px;background:#0b1f19c9;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid #ffffff2a}
+#stage.imm #rvcap{bottom:auto;top:calc(110px + env(safe-area-inset-top));left:8px}
+#walkui.rvon #cross{opacity:0}
+#rvtog[aria-pressed=true]{background:var(--gold);color:#111}
+#labels span.hot{pointer-events:auto;cursor:pointer;transition:transform .15s,background .15s}#labels span.hot:hover{background:#e9c46a;transform:translate(-50%,-50%) scale(1.08)}#labels span i{font-style:normal;font-size:11px;opacity:.8}
+
+/* classy pass 19 Dec */
+@media(min-width:981px){#stage{position:sticky;top:18px;align-self:start}}
+.grid3 button{padding:10px 4px;transition:border-color .2s,background .2s}.grid3 button:hover{border-color:#c9a24a}
+.grid3 b{font-size:19px;letter-spacing:.2px}.grid3 span{display:block;font-size:11.5px;line-height:1.35;margin-top:2px}.grid3 span i{display:block;font-style:normal;color:#9a7a2c;font-weight:600}
+.grid3 button[aria-pressed=true] span i{color:#e9cf8a}
+.cta .btn{min-height:50px;border-radius:14px;font-size:15px;letter-spacing:.1px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn.wa{background:linear-gradient(180deg,#228654,#1a6e45);box-shadow:0 8px 18px -10px #1a6e45}
+.btn.share{border:1.5px solid #d9cfb8;color:#17211d;background:#fff}.btn.share:hover,.btn.call:hover{border-color:#c9a24a}
+.btn.call{border:1.5px solid #17211d;color:#17211d}
+.cta .btn svg{flex:0 0 auto;opacity:.9}
+.panel label,.panel h3,.panel .lab{letter-spacing:.15px}
+@media(max-width:600px){.gal{grid-template-columns:1fr 1fr;gap:10px}.gal span{font-size:12.5px}}
+
+#revealbtn{background:linear-gradient(180deg,#e7c165,#c9a24a)!important;color:#1b1406!important;font-weight:800}
+#rvl{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:6;text-align:center;color:#fff;pointer-events:none;width:min(92%,640px)}
+#rvl[hidden]{display:none}
+#rvl p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.4vw,34px);font-weight:600;text-shadow:0 2px 18px #000c;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+#rvl p.on{opacity:1;transform:none}
+#rvl small{display:block;margin-top:4px;font-size:14px;letter-spacing:.3px;color:#f2dca0;text-shadow:0 1px 10px #000c}
+#rvskip{pointer-events:auto;position:fixed;position:absolute;right:-4px;top:-46px;background:#0008;color:#fff;border:1px solid #fff5;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+#stage.revealing .ov,#stage.revealing #labels,#stage.revealing #ttlbox{opacity:0;pointer-events:none;transition:opacity .4s}
+#weather button[aria-pressed=true]{background:#c9a24a;color:#1b1406}
+#cine[aria-pressed=true]{background:#c9a24a;color:#1b1406}
+
+.quizcta{display:block;width:100%;text-align:left;border:1.5px dashed #c9a24a;background:linear-gradient(135deg,#fffaf0,#f7ecd3);border-radius:14px;padding:11px 14px;cursor:pointer;font:inherit;color:#17211d}
+.quizcta b{display:block;font-size:15px}.quizcta span{font-size:12.5px;color:#6b5a2c}.quizcta:hover{border-style:solid}
+#quizbox{position:fixed;inset:0;z-index:120;background:#061410cc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fadeIn .25s ease}
+#quizbox[hidden]{display:none}
+#quizform{width:min(100%,440px);background:#fbf8f1;color:#17211d;border-radius:20px;padding:20px 18px 12px;box-shadow:0 30px 80px #000a;animation:rise .3s ease-out;max-height:92vh;overflow:auto}
+#quizform h3{font-family:"Cormorant Garamond",serif;font-size:26px;margin:0 0 4px}#quizform .ls{font-size:13px;color:#5d6b64;margin:0 0 10px}
+#quizform fieldset{border:0;margin:0 0 10px;padding:0}#quizform legend{font-size:13.5px;font-weight:700;margin-bottom:5px}
+.qopt{display:flex;gap:6px;flex-wrap:wrap}.qopt button{flex:1 0 auto;min-height:42px;border:1.5px solid #e2dac8;background:#fff;border-radius:11px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:0 10px}
+.qopt button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+#quizform .btn{width:100%;cursor:pointer;font:inherit;font-weight:800;font-size:15px;margin-top:4px}
+#quizform .lx{display:block;margin:8px auto 0;background:none;border:0;color:#5d6b64;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
+#quizres{background:#fffaf0;border:1px solid #e9d9ae;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+#quizres[hidden]{display:none}#quizres b{color:#0d2a20}
+.pill.hot{background:#f6d5c9;color:#8a2c12}.pill.warm{background:#f8e7c2;color:#7a5410}.pill.cool{background:#d8eedf;color:#1c5a36}.pill.inner{background:#e3e6ea;color:#3d4650}
+@media(max-width:600px){#suncard thead{display:none}#suncard table,#suncard tbody,#suncard tr{display:block}#suncard tr{padding:10px 0;border-bottom:1px solid var(--line)}#suncard td{display:inline;padding:0;border:0;font-size:14px}#suncard td:nth-child(1)::after{content:" · "}#suncard td:nth-child(2){font-weight:700}#suncard td:nth-child(2)::after{content:"";display:block}#suncard td:nth-child(3),#suncard td:nth-child(4){display:inline-block;margin:4px 14px 4px 0;color:var(--mute);font-size:13px}#suncard td:nth-child(3)::before,#suncard td:nth-child(4)::before{content:attr(data-l);font-weight:600}#suncard td:nth-child(5){display:block}}
+#suncard td small{color:var(--mute);font-size:12.5px}#suncard h4{font-size:16px;margin:14px 0 6px}
+#budget h4{font-size:16px;margin:14px 0 8px}
+.bseg{display:flex;gap:8px;flex-wrap:wrap}.bseg button{flex:1 1 120px;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer}
+.bseg button b{display:block;font-size:15px}.bseg button span{font-size:12px;color:var(--mute)}
+.bseg button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);background:light-dark(#fffaf0,#1d2a24)}
+.bseg.sm{flex-wrap:nowrap;gap:5px}.bseg.sm button{flex:1 1 0;min-width:0;padding:8px 4px;text-align:center;font-weight:700}
+.btot{margin:12px 0;padding:14px 16px;border-radius:14px;background:var(--em);color:#fff}.btot b{display:block;font-size:26px;font-family:"Cormorant Garamond",serif;color:var(--gold2)}.btot span{font-size:13px;color:#d8e3dc}
+.btot.emi b{font-size:22px}
+.bcols{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:800px){.bcols{grid-template-columns:1fr;gap:4px}}
+.stg{margin:0 0 10px}.stg .sh{display:flex;justify-content:space-between;gap:8px;font-size:14px}.stg .sh span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.stg .bar{height:7px;border-radius:9px;background:var(--line);margin:4px 0 2px;overflow:hidden}.stg .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:9px}
+.stg small{color:var(--mute);font-size:12px}
+#budget input[type=range]{width:100%;accent-color:var(--gold);min-height:36px}#lpctv{font-weight:800;color:var(--gold)}
+.bx{margin:0;padding-left:18px;font-size:14px;columns:2;column-gap:20px}@media(max-width:600px){.bx{columns:1}}
+#budgetwa{margin-top:10px;width:100%}
+#qsum,#jump{display:none}
+@media(max-width:760px){#qsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}#qsum div{background:#12352a;border:1px solid #c9a24a55;border-radius:12px;padding:8px 6px;text-align:center}#qsum b{display:block;color:var(--gold2);font:700 17px/1.15 "Cormorant Garamond",serif}#qsum span{display:block;color:#cfdcd4;font-size:10.5px;line-height:1.25;margin-top:2px}
+#jump{display:flex;gap:6px;margin:10px 0 0;overflow-x:auto}#jump a{flex:1 0 auto;text-align:center;color:#e9e1cf;border:1px solid #ffffff33;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;text-decoration:none}}
+html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:12px}
+.cta3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cta3 .btn{flex-direction:column;gap:4px;min-height:66px;padding:8px 6px;font-size:12.5px;line-height:1.2;text-align:center}
+
+/* restrained scroll-in motion */
+.sec .wrap>*{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js-rise .sec:not(.in) .wrap>*{opacity:0;transform:translateY(18px)}
+.sec.in .wrap>*:nth-child(2){transition-delay:.06s}.sec.in .wrap>*:nth-child(3){transition-delay:.12s}.sec.in .wrap>*:nth-child(n+4){transition-delay:.18s}
+@media (prefers-reduced-motion:reduce){.js-rise .sec:not(.in) .wrap>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<section class="hero band"><div class="wrap">
+ <div class="top"><a class="brand" href="https://aviralinfratech.com" aria-label="Aviral Infratech, home"><img src="img/aviral-mark.png" alt="" width="62" height="26"><span><b>AVIRAL</b><i>INFRATECH · EST. 2014</i></span></a><span class="topr"><button type="button" class="guideb" id="guidebtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Voice guide</button><a href="#contact">Talk to us</a></span></div>
+ <h1>Plot-to-Home Simulator</h1>
+ <p class="lead">Pick your plot size and a modern luxury look. See your home in a photoreal HD picture, then walk around it in 3D, look inside floor by floor, and read HD plans with room sizes.</p>
+ <span class="tag">Illustrative concepts only. Photos are AI-made. Budgets are rough estimates, not quotes. Not an Aviral Infratech project layout or an approved map.</span>
+
+ <div class="studio">
+  <div id="stage" class="ph">
+   <img id="photo" alt="" decoding="async"><span id="aitag">AI-made illustrative photo</span>
+   <div class="ov glass" id="phtabs" role="group" aria-label="Photo"><button type="button" data-sh="out">Outside</button><button type="button" data-sh="living">Living</button><button type="button" data-sh="kitchen">Kitchen</button><button type="button" data-sh="bed">Bedroom</button><button type="button" id="phsave" title="Open the HD photo to save it">Save HD</button></div><div id="phcap"></div>
+   <canvas id="gl" aria-label="3D model of the house. Drag to rotate, pinch or scroll to zoom."></canvas><div id="rv" aria-hidden="true"><img id="rvimg" alt="" decoding="async"><span id="rvcap"></span></div>
+   <div id="labels"></div><div id="rvl" hidden><p id="rvltxt"></p><small id="rvlsub"></small><button type="button" id="rvskip">Skip ›</button></div>
+   <div id="tip" hidden></div>
+   <div id="ttlbox"><div id="ttl"></div><div id="facts"></div></div>
+   <div class="ov glass tl" id="views" role="group" aria-label="View">
+    <button type="button" data-v="photo">HD photo</button><button type="button" data-v="ext">3D</button><button type="button" data-v="inside">Inside</button><button type="button" data-v="top">Top</button><button type="button" data-v="walk">Walk inside</button>
+   </div>
+   <div class="ov glass" id="floorsel" role="group" aria-label="Floor" hidden><button type="button" data-f="G">Ground</button><button type="button" data-f="F">First</button></div>
+   <div class="ov glass tr">
+    <button type="button" id="revealbtn" class="gold" title="Watch your home rise on your plot">✨ Stand on my plot</button><button type="button" id="cine" aria-pressed="true" title="Picture quality: Fast, HD or Ultra">✦ Quality: <b>HD</b></button><button type="button" id="spin" title="Auto-rotate">Rotate</button><button type="button" id="furn" title="Show furniture">Furniture</button><button type="button" id="snap" title="HD snapshot of the 3D model">Snapshot</button><button type="button" id="full" title="Full screen">Full screen</button>
+   </div>
+   <div class="ov glass" id="tourbar" hidden><button type="button" id="prev" aria-label="Previous room">◀ Room</button><select id="goto" aria-label="Go to room"></select><button type="button" id="next" aria-label="Next room">Room ▶</button><button type="button" id="autotour" aria-pressed="false">▶ Auto tour</button><button type="button" id="rvtog" aria-pressed="true">✨ Real view</button></div>
+   <div id="walkui" hidden><div id="vign"></div><div id="fade"></div><button type="button" id="realph" hidden></button><button type="button" id="wstart"><b>▶ Start home tour</b><span>Arrow keys or W A S D to walk · Space to jump · Shift to run<br>Drag or click to look around · walk into the stairs to go up</span></button><button type="button" id="jumpbtn" aria-label="Jump">JUMP</button><button type="button" id="immx" aria-label="Leave the walk">✕</button><canvas id="mini" width="170" height="170" aria-label="Mini map showing where you are"></canvas><div id="toast" aria-live="polite"></div><div id="hint" hidden></div><div id="joy" aria-label="Walk joystick"><div id="knob"></div></div><div id="cross"></div></div>
+   <div class="ov glass bt">
+    <div class="seg" id="seasons" role="group" aria-label="Season" style="gap:4px"><button type="button" data-s="summer">Summer</button><button type="button" data-s="monsoon">Monsoon</button><button type="button" data-s="winter">Winter</button></div>
+    <div class="seg" id="weather" role="group" aria-label="Lucknow weather" style="gap:4px"><button type="button" data-w="clear" title="Clear sky">Clear</button><button type="button" data-w="heat" title="Summer afternoon heat">Heat</button><button type="button" data-w="rain" title="Monsoon rain">Rain</button><button type="button" data-w="fog" title="Winter morning fog">Fog</button></div>
+    <input type="range" id="time" min="6" max="19.5" step="0.25" aria-label="Time of day in Lucknow">
+    <span id="sunread"></span>
+    <button type="button" id="playday">Play the day</button>
+   </div>
+   <div id="loading">Building your home in 3D…</div>
+  </div>
+   <div id="qsum" aria-label="Quick summary"></div><nav id="jump" aria-label="Jump to"><a href="#plansec">Plans</a><a href="#suncard">Sun &amp; heat</a><a href="#budget">Budget</a><a href="#vcard">Vastu</a></nav>
+
+  <aside class="panel" aria-label="Design your home">
+   <h2>Design your home</h2>
+   <div id="quizres" hidden></div>
+   <button type="button" class="quizcta" id="quizbtn"><b>Not sure? Find my home in 20 seconds</b><span>Answer 5 quick questions about your family</span></button>
+   <div><span class="lbl">Plot size (sq ft)</span><div class="grid3" id="sizes"></div></div>
+   <div class="row2">
+    <div><label class="lbl" for="pw">Width, road side (ft)</label><input id="pw" type="number" min="15" max="80" inputmode="numeric"></div>
+    <div><label class="lbl" for="pd">Depth (ft)</label><input id="pd" type="number" min="25" max="125" inputmode="numeric"></div>
+   </div>
+   <div class="row2">
+    <div><label class="lbl" for="face">Road is on the</label><select id="face"><option value="0">North</option><option value="90">East</option><option value="180">South</option><option value="270">West</option></select></div>
+    <div><span class="lbl">Floors</span><div class="seg" id="floors"><button type="button" data-f="1">G</button><button type="button" data-f="2">G + 1</button></div></div>
+   </div>
+   <div><span class="lbl">Home type: how many bedrooms (BHK)?</span><div class="seg bhkseg" id="bhk" role="group" aria-label="Bedrooms"></div><p class="bhknote" id="bhknote"></p></div>
+   <div><span class="lbl">Design look</span><div id="styles"></div></div>
+   <div class="togs"><label class="tog"><input type="checkbox" id="vastu"> Best-Vastu plan</label><label class="tog"><input type="checkbox" id="mir"> Mirror plan</label></div>
+   <div class="cta">
+    <a class="btn wa" id="wa" href="https://wa.me/917080666665"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Ask on WhatsApp about this design</a>
+    <div class="cta3"><button type="button" class="btn share" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share this design</button>
+    <button type="button" class="btn share" id="vidbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Make a 15-second video</button>
+    <button type="button" class="btn share" id="brochurebtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download design brochure</button></div>
+    <a class="btn call" href="tel:+916392771476"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 63927 71476</a>
+    <span class="small">WhatsApp 70806 66665 · Call 63927 71476. Your design details go into the message so you don't have to type them.</span>
+   </div>
+  </aside>
+ </div>
+</div></section>
+
+<section class="sec band"><div class="wrap">
+ <h2>All HD photos</h2>
+ <p class="sub">Outside and inside photos for every plot size and look. Tap any picture to open it above. AI-made, illustrative.</p>
+ <div class="galf" id="galf" role="group" aria-label="Show photos"><button type="button" data-f="out" aria-pressed="true">Outside <i></i></button><button type="button" data-f="living">Living room <i></i></button><button type="button" data-f="kitchen">Kitchen <i></i></button><button type="button" data-f="bed">Bedroom <i></i></button><button type="button" data-f="all">All <i></i></button></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="sec band" id="plansec" style="padding-top:0"><div class="wrap">
+ <h2>Floor plans in HD</h2>
+ <p class="sub">Each plan is drawn to scale with furniture. Tap any room to fly to it in the 3D model.</p>
+ <div class="plans" id="plans"></div>
+ <div class="cols">
+  <div class="card"><h3>Hear this plan explained</h3>
+   <div class="voice"><button class="btn gold" id="play" type="button">Listen to this plan</button><button class="btn ghost" id="stop" type="button">Stop</button><select id="voice" aria-label="Voice"></select></div>
+   <div id="cap" aria-live="polite"></div></div>
+  <div class="card" id="stylecard"></div>
+  <div class="card" id="vcard"></div>
+ </div>
+<div class="card" id="suncard" style="margin-top:18px"></div>
+<div class="card" id="budget" style="margin-top:18px"><h3>Budget planner <small>rough Lucknow estimate · Dec 2026 · not a quote</small></h3>
+  <span class="lbl">Finish level</span>
+  <div class="bseg" id="tier" role="group" aria-label="Finish level"><button type="button" data-t="std"><b>Standard</b><span>₹1,800 – 2,300 / sq ft</span></button><button type="button" data-t="pre"><b>Premium</b><span>₹2,600 – 3,400 / sq ft</span></button><button type="button" data-t="lux"><b>Luxury</b><span>₹3,600 – 4,600 / sq ft</span></button></div>
+  <p class="note" id="tierd"></p>
+  <p class="note" style="margin-top:2px">The 3D floors change with the level: Standard vitrified tiles, Premium stone and wood, Luxury Italian-style marble and polished walnut.</p>
+  <div class="btot" id="btot"></div>
+  <div class="bcols"><div><h4>Where the money goes</h4><div id="stages"></div></div>
+  <div><h4>Home-loan EMI for building</h4>
+   <label class="lbl" for="lpct">Loan share of building cost <output id="lpctv"></output></label><input type="range" id="lpct" min="0" max="90" step="5">
+   <div class="row2"><div><label class="lbl" for="lrate">Interest rate (% a year)</label><input type="number" id="lrate" min="5" max="15" step="0.05" inputmode="decimal"></div>
+   <div><span class="lbl">Years</span><div class="bseg sm" id="lten" role="group" aria-label="Loan years"><button type="button" data-y="10">10</button><button type="button" data-y="15">15</button><button type="button" data-y="20">20</button><button type="button" data-y="25">25</button></div></div></div>
+   <div class="btot emi" id="emiout"></div>
+   <p class="note">Banks usually lend up to about 75 to 80% of the building cost on a plot you own, released stage by stage. In December 2026 home-loan rates start around 7.5 to 8.6% a year; your bank decides your rate and amount.</p>
+   <h4>Not included</h4><ul class="bx"><li>Plot price, registry and stamp duty</li><li>Map approval fees and GST</li><li>Boundary wall, gate, borewell, solar</li><li>Modular kitchen, wardrobes, furniture, ACs</li></ul>
+   <p class="note" id="btime"></p>
+   <button type="button" class="btn gold" id="budgetwa">Get this budget on WhatsApp</button></div></div>
+ </div>
+ <div class="card" style="margin-top:18px"><h3>Room schedule</h3>
+  <div class="scroll"><table><thead><tr><th>Floor</th><th>Room</th><th>Size</th><th class="n">Sq ft</th></tr></thead><tbody id="rooms"></tbody></table></div>
+  <p class="note">Sizes are inner approximations before wall thickness. Covered area counts rooms and parking on that floor, not balconies or open terraces. The plans assume about 1 m open margin at the front and none at the sides or back, as the UP Building Bye-laws 2025 allow for plotted homes under 150 sq m; your authority's rules for your plot decide the real margins. Sun positions are calculated for Lucknow.</p></div>
+</div></section>
+
+<footer class="band sec" id="contact"><div class="wrap">
+ <div><h2>Talk about your plot</h2>
+  <p>Want to discuss a plot or a home idea like these? Reach Aviral Infratech.</p>
+  <div class="num">Call 63927 71476</div><div class="num">WhatsApp 70806 66665</div>
+  <p><a href="tel:+916392771476">Call now</a> &nbsp; <a id="wa2" href="https://wa.me/917080666665">Open WhatsApp</a></p></div>
+ <div class="disc"><h3 style="color:#fff;font-size:18px;margin-bottom:8px">Please read</h3>
+  These are computer-made illustrative concepts to help you imagine a home. They are not Aviral Infratech project layouts, not sanctioned building plans and not an offer. Room sizes, margins, floor counts and looks change with your plot, your road width and your development authority's bye-laws. A licensed architect must prepare and get approval for any real drawing. Vastu notes are general traditional guidance, not a guarantee. The house photos are AI-made pictures for inspiration only; a real home on your plot will look different. *Approx budgets are rough December 2026 Lucknow market rates for turnkey building (material and labour): Standard about ₹1,800 to ₹2,300, Premium (like the photos, the default) about ₹2,600 to ₹3,400 and Luxury about ₹3,600 to ₹4,600 per sq ft of covered area; the stage split is a typical share, not a contractor bill; EMI is simple maths for comparison, not a loan offer; interiors about ₹1,200 to ₹1,800 per sq ft for living rooms, ₹1,300 to ₹1,900 for bedrooms and ₹2,200 to ₹3,200 for modular kitchens. They are not a quote and leave out land, approvals, GST, furniture, appliances and ACs. Get a written quote from a contractor before you budget.</div>
+</div>
+ <div class="fbrand"><img src="img/aviral-mark.png" alt="" width="72" height="30"><b>AVIRAL</b><span>Aviral Infratech Pvt Ltd · Est. 2014 · Lucknow · <a href="https://aviralinfratech.com">aviralinfratech.com</a></span></div>
+</div></footer>
+
+<nav id="mcta" aria-label="Contact"><a class="w" id="wa3" href="https://wa.me/917080666665">WhatsApp this design</a><a class="c" href="tel:+916392771476">Call 63927 71476</a></nav>
+<div id="quizbox" hidden role="dialog" aria-modal="true" aria-labelledby="quizh"><form id="quizform">
+ <h3 id="quizh">Find my home</h3><p class="ls">5 quick taps. We suggest a plot size, BHK and plan. Nothing is sent anywhere.</p>
+ <fieldset><legend>How many people will live here?</legend><div class="qopt" data-q="ppl"><button type="button" data-v="2">1–2</button><button type="button" data-v="4" aria-pressed="true">3–4</button><button type="button" data-v="6">5–6</button><button type="button" data-v="8">7+</button></div></fieldset>
+ <fieldset><legend>Will parents or elders live with you?</legend><div class="qopt" data-q="eld"><button type="button" data-v="1">Yes</button><button type="button" data-v="0" aria-pressed="true">No</button></div></fieldset>
+ <fieldset><legend>Do you need a work-from-home room?</legend><div class="qopt" data-q="wfh"><button type="button" data-v="1">Yes</button><button type="button" data-v="0" aria-pressed="true">No</button></div></fieldset>
+ <fieldset><legend>How many cars?</legend><div class="qopt" data-q="car"><button type="button" data-v="0">None</button><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2">2</button></div></fieldset>
+ <fieldset><legend>Do you follow Vastu?</legend><div class="qopt" data-q="vas"><button type="button" data-v="1" aria-pressed="true">Yes</button><button type="button" data-v="0">Not needed</button></div></fieldset>
+ <fieldset><legend>Your plot</legend><div class="qopt" data-q="plot"><button type="button" data-v="mine">Use my plot size</button><button type="button" data-v="pick" aria-pressed="true">Suggest a size</button></div></fieldset>
+ <button type="submit" class="btn wa">Show my home</button><button type="button" class="lx" id="quizx">Close</button>
+</form></div>
+<div id="leadbox" hidden role="dialog" aria-modal="true" aria-labelledby="leadh"><form id="leadform" novalidate>
+ <h3 id="leadh">Share your dream home</h3><p class="ls">Tell us who you are and we'll also keep this design ready for you. No spam.</p>
+ <label>Your name<input id="lname" autocomplete="name" required maxlength="60" placeholder="e.g. Rahul Verma"></label>
+ <label>Mobile number<input id="lphone" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="14" placeholder="10-digit mobile"></label>
+ <div class="l2"><label>You live in<select id="lcity"><option>Lucknow</option><option>Other city in UP</option><option>Other state</option><option>Abroad (NRI)</option></select></label>
+ <label>Planning to build<select id="lwhen"><option>In 0–6 months</option><option>In 6–12 months</option><option>Later / just exploring</option></select></label></div>
+ <p class="lerr" id="lerr" hidden></p>
+ <button type="submit" class="btn wa" id="lgo">Continue to share on WhatsApp</button>
+ <button type="button" class="lx" id="lcancel">Not now</button>
+ <p class="ls small">By continuing you agree that Aviral Infratech may call or WhatsApp you about this design. Call 63927 71476 · WhatsApp 70806 66665.</p>
+</form></div>
+<div id="shotbox" hidden><button type="button" id="shotx" aria-label="Close picture">✕</button><div><img id="shot" alt="HD snapshot of the 3D house"><p>Long-press or right-click the picture to save it.</p><p><button type="button" class="btn gold" id="shotclose" style="margin:auto">Close</button></p></div></div>
+<div id="guidepill" hidden><span class="gp-dot"></span><div><b>New here?</b><small>A 2-minute voice guide shows you everything</small></div><span class="glang" role="group" aria-label="Guide language"><button type="button" data-glang="hi" aria-pressed="true">हिंदी</button><button type="button" data-glang="en" aria-pressed="false">English</button></span><button type="button" id="guidego">Start</button><button type="button" id="guidex" aria-label="Close">✕</button></div>
+<div id="vtour" hidden><span id="vtourn"></span><p id="vtourtxt"></p><span class="glang" role="group" aria-label="Guide language"><button type="button" data-glang="hi" aria-pressed="true">हिंदी</button><button type="button" data-glang="en" aria-pressed="false">English</button></span><button type="button" id="vtourx">Stop guide</button></div>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="BufferGeometryUtils.js"></script>
+<script src="post.js"></script>
+<script src="data.js"></script>
+<script src="scene.js"></script>
+<script src="img/avail.js"></script>
+<script src="walk.js"></script>
+<script src="app.js"></script>
+
+
+<script>(function(){if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rise');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.sec').forEach(function(s){io.observe(s);});setTimeout(function(){document.querySelectorAll('.sec').forEach(function(s){s.classList.add('in')})},20000);})();</script>
+</body>
+</html>
