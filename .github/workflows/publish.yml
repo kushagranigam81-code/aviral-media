@@ -114,8 +114,8 @@ jobs:
           EVENT: ${{ github.event_name }}
           TEST_ALERT: ${{ github.event_name == 'workflow_dispatch' && inputs.test_alert || '0' }}
         run: python3 notify.py
-      - name: WhatsApp Channel card for Sahil
-        if: always()
+      - name: WhatsApp Channel card for Sahil (SWITCHED OFF by owner 19 Dec 2026; set the condition back to always() to turn it on)
+        if: false
         continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
