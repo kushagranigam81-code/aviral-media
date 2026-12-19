@@ -58,12 +58,20 @@
    "date": "2026-12-19",
    "fb": 8,
    "ig": 73,
-   "ig_media": 30
+   "ig_media": 31
   }
  ],
  "fb_insights": {},
  "ig_insights": {},
  "ig_posts": [
+  {
+   "id": "18200447644400734",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhHvv5mBTHf/",
+   "timestamp": "2026-12-19T07:04:05+0000"
+  },
   {
    "id": "18195627766409145",
    "comments_count": 0,
@@ -151,14 +159,6 @@
    "media_product_type": "FEED",
    "permalink": "https://www.instagram.com/p/Dg5C2W_jnQF/",
    "timestamp": "2026-12-13T14:00:59+0000"
-  },
-  {
-   "id": "18177784996499997",
-   "comments_count": 0,
-   "like_count": 6,
-   "media_product_type": "REELS",
-   "permalink": "https://www.instagram.com/reel/Dg4S2g9gWDJ/",
-   "timestamp": "2026-12-13T07:02:00+0000"
   }
  ],
  "fb": {
@@ -170,8 +170,8 @@
  "ig": {
   "id": "17841472215305990",
   "followers_count": 73,
-  "media_count": 30,
+  "media_count": 31,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-19T09:55+05:30"
+ "updated": "2026-12-19T12:35+05:30"
 }
