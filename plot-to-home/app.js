@@ -69,7 +69,7 @@ $('bplay').addEventListener('click', () => { const v = $('bvid'), s = $('bplay')
  const p = v.play(); if (p) p.catch(() => {}); });
 // your own floor plan in 3D (own.js loads only when asked)
 let ownP = null; const ownLoad = () => ownP || (ownP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'own.js'; s.onload = res; s.onerror = () => { ownP = null; rej(new Error('Could not load. Check your internet and try again.')); }; document.head.appendChild(s); }));
-function ownSync(on) { const b = $('ownbtn'); if (!b || b.dataset.on === String(on)) return; b.dataset.on = on; b.querySelector('b').textContent = on ? 'Your own plan is loaded' : 'Have a floor plan? Walk inside it in 3D'; b.querySelector('span').textContent = on ? 'Tap to remove it, or upload another from here' : 'Upload a photo or a rough sketch. AI reads it; the picture is not stored.'; }
+function ownSync(on) { const b = $('ownbtn'); if (!b || b.dataset.on === String(on)) return; b.dataset.on = on; b.querySelector('b').textContent = on ? 'Your map is loaded' : 'Upload your map'; b.querySelector('span').textContent = on ? 'Tap to remove it or upload another.' : 'Photo or rough sketch. Walk inside it in 3D.'; }
 function ownBusy(url) { const o = $('ownst'); if (!url) { o.hidden = true; o.style.backgroundImage = ''; return; } o.style.backgroundImage = `url(${url})`; o.hidden = false; }
 window.P2A = { get st() { return st; }, render: r => render(r), save: () => save() };
 $('ownbtn').addEventListener('click', () => { if ($('ownbtn').dataset.on === 'true' && !confirmOwn()) return; $('ownfile').click(); });
