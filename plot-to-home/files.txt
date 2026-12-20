@@ -441,6 +441,7 @@
 ./img/wood-40x40-pooja.jpg
 ./img/wood-40x40-study.jpg
 ./index.html
+./own.js
 ./pannellum-LICENSE.txt
 ./pannellum.css
 ./pannellum.js

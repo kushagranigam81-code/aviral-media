@@ -96,7 +96,7 @@ function slice(n, x, y, w, d, out) {
   if (n.d === 'h') slice(c, x, y + o * d, w, f * d, out); else slice(c, x + o * w, y, f * w, d, out); o += f; }
  return out;
 }
-function nearest(w, d) { // closest template by width and building depth, so odd sizes like 28 x 47 stretch as little as possible
+function nearest(w, d) { if (T.own && T.own.w === w && T.own.d === d) return 'own'; // the visitor's own uploaded plan // closest template by width and building depth, so odd sizes like 28 x 47 stretch as little as possible
  const sc = k => Math.abs(Math.log(w / T[k].w)) + Math.abs(Math.log((d - FM) / (T[k].d - FM)));
  return ALL.reduce((b, k) => sc(k) < sc(b) ? k : b, ALL[0]); }
 function photoKey(w, d) { const a = w * d, sc = k => Math.abs(Math.log(w / T[k].w)) + Math.abs(Math.log(d / T[k].d)) + Math.abs(Math.log(a / (T[k].w * T[k].d))); return PHOTO.reduce((b, k) => sc(k) < sc(b) ? k : b, PHOTO[0]); }
@@ -104,7 +104,7 @@ function photoKey(w, d) { const a = w * d, sc = k => Math.abs(Math.log(w / T[k].
 function rooms(key, W, D, mir) {
  const t = T[key], bd = D - FM, out = {};
  for (const f of ['G', 'F']) {
-  let r = slice(t[f], 0, 0, W, bd, []);
+  let r = t.rects ? t.rects[f].map(o => ({ t: o.t, x: o.x * W, y: o.y * bd, w: o.w * W, d: o.d * bd })) : slice(t[f], 0, 0, W, bd, []);
   if (mir) r = r.map(o => ({ ...o, x: W - o.x - o.w }));
   r.forEach((o, i) => { o.id = f + i; o.f = f; });
   out[f] = r;
@@ -197,8 +197,8 @@ function narration(st, R, sty, W, D, area, vs) {
  s.push(`Namaste. Yeh hai ${W} by ${D} ka plot, yaani ${area} square feet, lagbhag ${Math.round(area / 9)} gaj. Road ${face} side par hai.`);
  const pk = get(g, 'park'), lv = get(g, 'living'), kt = get(g, 'kitchen'), mb = get(g, 'mbed'), dn = get(g, 'dining');
  s.push(`Ground floor par sabse aage ${pk.w < 9 ? 'bike parking' : 'car parking'} hai${get(g, 'porch') ? `, aur saath mein ${sty.porch}` : ''}. Phir aata hai ${dim(lv)} feet ka living room.`);
- s.push(`${dn ? `Uske peeche dining${courtCell(g) ? ` aur ${sty.court}, jo ghar mein roshni aur hawa laata hai` : ''}, ` : ''}kitchen ${dim(kt)} feet ka, aur peeche ${dim(mb)} feet ka master bedroom.`);
- if (st.floors > 1) { const fb = F.filter(o => o.t === 'bed'); s.push(`First floor par ${fb.length} bedroom${fb.length > 1 ? 's' : ''}, family lounge, aur aage balcony hai.${F.some(o => o.t === 'terr') ? ' Peeche open terrace bhi hai.' : ''}`); }
+ s.push(`${dn ? `Uske peeche dining${courtCell(g) ? ` aur ${sty.court}, jo ghar mein roshni aur hawa laata hai` : ''}, ` : ''}${[kt ? `kitchen ${dim(kt)} feet ka` : '', mb ? `${dim(mb)} feet ka master bedroom` : ''].filter(Boolean).join(', aur ') || 'baaki kamre'}.`);
+ if (st.floors > 1) { const fb = F.filter(o => o.t === 'bed'); s.push(`First floor par ${fb.length} bedroom${fb.length > 1 ? 's' : ''}${F.some(o => o.t === 'lounge') ? ', family lounge' : ''}${F.some(o => o.t === 'balc') ? ', aur aage balcony' : ''} hai.${F.some(o => o.t === 'terr') ? ' Peeche open terrace bhi hai.' : ''}`); }
  s.push(`Kul milaakar yeh ${beds} BHK ka idea hai.`);
  s.push(sty.say);
  s.push('3D view mein aap ghar ko ghuma sakte hain, andar jhaank sakte hain, aur din ke har waqt ki dhoop aur chhaaya dekh sakte hain.');

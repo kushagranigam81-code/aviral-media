@@ -7,6 +7,7 @@ const SEASONS = { summer: ['2026-06-21', 'Summer'], monsoon: ['2026-08-15', 'Mon
 
 let st = { tier: 'pre', lpct: 80, lrate: 8.5, lten: 20, w: 30, d: 40, face: 90, floors: 2, style: 'wood', vastu: false, mir: false, season: 'winter', hours: 15.5, view: 'photo', shot: 'out', floor: 'F', furn: true, spin: false };
 let tourT = null, panRAF = 0, walkStarted = false;
+try { const op = JSON.parse(localStorage.getItem('p2hOwn') || 'null'); if (op && op.rects && op.rects.G && op.rects.F) P.T.own = op; } catch (e) {}
 try { const sv = JSON.parse(localStorage.getItem('p2h3') || 'null'); if (sv && sv.w) st = { ...st, ...sv, view: 'photo' }; } catch (e) {}
 // Deep links (?size=30x40&look=wood&bhk=3) and where the visitor came from (utm_source, utm_campaign, ref).
 let REF = '';
@@ -66,6 +67,16 @@ $('bplay').addEventListener('click', () => { const v = $('bvid'), s = $('bplay')
  const u = `img/${bKey}${LITE ? '-m' : ''}.mp4`; if (v.dataset.u !== u) { v.dataset.u = u; v.src = u; } v.hidden = false; v.currentTime = 0; s.textContent = 'Loading…';
  v.onplaying = () => { v.classList.add('on'); s.textContent = 'Skip'; }; v.onended = () => { v.classList.remove('on'); s.textContent = 'Watch again'; setTimeout(() => { if (v.ended) v.hidden = true; }, 520); }; v.onerror = () => { buildStop(); $('bplay').hidden = true; };
  const p = v.play(); if (p) p.catch(() => {}); });
+// your own floor plan in 3D (own.js loads only when asked)
+let ownP = null; const ownLoad = () => ownP || (ownP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'own.js'; s.onload = res; s.onerror = () => { ownP = null; rej(new Error('Could not load. Check your internet and try again.')); }; document.head.appendChild(s); }));
+function ownSync(on) { const b = $('ownbtn'); if (!b || b.dataset.on === String(on)) return; b.dataset.on = on; b.querySelector('b').textContent = on ? 'Your own plan is loaded' : 'Have a floor plan? Walk inside it in 3D'; b.querySelector('span').textContent = on ? 'Tap to remove it, or upload another from here' : 'Upload a photo or a rough sketch. AI reads it; the picture is not stored.'; }
+function ownBusy(url) { const o = $('ownst'); if (!url) { o.hidden = true; o.style.backgroundImage = ''; return; } o.style.backgroundImage = `url(${url})`; o.hidden = false; }
+window.P2A = { get st() { return st; }, render: r => render(r), save: () => save() };
+$('ownbtn').addEventListener('click', () => { if ($('ownbtn').dataset.on === 'true' && !confirmOwn()) return; $('ownfile').click(); });
+function confirmOwn() { const b = $('ownbtn'); if (b.dataset.ask) { delete b.dataset.ask; return true; } delete P.T.own; try { localStorage.removeItem('p2hOwn'); } catch (e) {} render(true); toast('Your plan is removed. Tap again to upload another.'); b.dataset.ask = 1; setTimeout(() => { delete b.dataset.ask; }, 8000); return false; }
+$('ownfile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f); ownBusy(u); $('stage').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); if (window.gtag) gtag('event', 'own_plan_upload');
+ try { await ownLoad(); const t = await window.P2Own.read(f); if (window.gtag) gtag('event', 'own_plan_ok'); toast(t.added ? 'Your plan is ready. We added a parking space in front.' : 'Your plan is ready. Use Walk to go room to room.'); const b = document.querySelector('#views [data-v="ext"]'); if (b && st.view === 'photo') b.click(); $('stage').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+ catch (x) { toast(x.message || 'The plan could not be read.'); } ownBusy(''); URL.revokeObjectURL(u); });
 // numbers roll to their new value when a choice changes them (not on first load)
 const rollPrev = {}, numRe = /\d[\d,]*(?:\.\d+)?/g;
 function roll(b, key) { const txt = b.textContent, prev = rollPrev[key]; rollPrev[key] = txt; if (!hiOn || !prev || prev === txt || calm()) return; const A = prev.match(numRe), B = txt.match(numRe); if (!A || !B || A.length !== B.length || prev.split(numRe).join('#') !== txt.split(numRe).join('#')) return;
@@ -147,7 +158,7 @@ function render(rebuild3d) {
  const beds = R.G.filter(o => /bed/.test(o.t)).length + (st.floors > 1 ? R.F.filter(o => o.t === 'bed').length : 0);
  const cov = f => Math.round(R[f].filter(o => !P.OPEN[o.t] || o.t === 'park').reduce((s, o) => s + o.w * o.d, 0));
  const covered = fl.reduce((s, f) => s + cov(f), 0);
- $('ttl').textContent = `${W} × ${D} ft · ${sty.name}`;
+ $('ttl').textContent = key === 'own' ? `Your plan · ${W} × ${D} ft` : `${W} × ${D} ft · ${sty.name}`; ownSync(key === 'own');
  const pk = P.photoKey(W, D), pT = P.T[pk];
  if (st.shot !== 'out' && !has(st.style, pk, st.shot)) st.shot = 'out';
  const ph = $('photo'), src = img(st.style, pk, 0, st.shot);
