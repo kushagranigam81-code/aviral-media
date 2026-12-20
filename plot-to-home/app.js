@@ -33,14 +33,45 @@ const SHOTS = { out: 'Outside', living: 'Living room', kitchen: 'Kitchen', bed: 
 const AV = new Set(window.P2H_IMG || []);
 /* phones get a light 900px WebP of each photo first (img/m-*.webp); Save HD and the photo box still use the full JPG */
 const LITE = screen.width <= 700;
-// build video (sample, 20 Dec): empty plot turns into the house of the photo. Loads only on tap.
-let bKey = '';
-function buildStop() { const v = $('bvid'); if (!v || v.hidden) return; v.pause(); v.classList.remove('on'); v.hidden = true; const s = $('bplay').querySelector('span'); if (s.textContent === 'Skip') s.textContent = 'Watch it get built'; }
-function buildSync(src) { const b = $('bplay'); if (!b) return; const k = src.replace('img/', '').replace('.jpg', '').replace(/-g1?$/, '-build'); const ok = st.view === 'photo' && st.shot === 'out' && /-g1\.jpg$/.test(src) && AV.has(k); if (k !== bKey || !ok) { buildStop(); b.querySelector('span').textContent = 'Watch it get built'; } bKey = k; b.hidden = !ok; }
-$('bplay').addEventListener('click', () => { const v = $('bvid'), s = $('bplay').querySelector('span'); if (!v.hidden) { buildStop(); s.textContent = 'Watch again'; return; }
+// build clip: a video where we have one (loads only on tap), else a blueprint build drawn in the browser from the photo itself (no file).
+let bKey = '', bSrc = '', bVid = false, bRaf = 0, hiOn = false; setTimeout(() => { hiOn = true; }, 2600);
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bpStop() { cancelAnimationFrame(bRaf); bRaf = 0; const c = $('bcan'); if (c && !c.hidden) { c.hidden = true; c.classList.remove('on'); $('stage').classList.remove('bld'); } }
+function buildStop() { bpStop(); const v = $('bvid'); if (!v || v.hidden) return; v.pause(); v.classList.remove('on'); v.hidden = true; const s = $('bplay').querySelector('span'); if (s.textContent === 'Skip') s.textContent = 'Watch it get built'; }
+function buildSync(src) { const b = $('bplay'); if (!b) return; const k = src.replace('img/', '').replace('.jpg', '').replace(/-g1?$/, '-build'); const ok = st.view === 'photo' && st.shot === 'out' && /-g1?\.jpg$/.test(src); if (src !== bSrc || !ok) { buildStop(); b.querySelector('span').textContent = 'Watch it get built'; } bKey = k; bSrc = src; bVid = /-g1\.jpg$/.test(src) && AV.has(k); b.hidden = !ok; }
+function bpPlay(done) { const im = $('photo'), sg = $('stage'), c = $('bcan'); if (!im.naturalWidth) return done();
+ const dpr = Math.min(1.5, window.devicePixelRatio || 1), W = c.width = Math.round(sg.clientWidth * dpr), H = c.height = Math.round(sg.clientHeight * dpr), g = c.getContext('2d');
+ const sc = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc, dx = (W - dw) / 2, dy = (H - dh) / 2, mk = (w, h) => { const x = document.createElement('canvas'); x.width = w; x.height = h; return x; };
+ const pc = mk(W, H); pc.getContext('2d').drawImage(im, dx, dy, dw, dh);
+ const ew = 520, eh = Math.max(2, Math.round(ew * H / W)), e = mk(ew, eh), eg = e.getContext('2d'); eg.drawImage(pc, 0, 0, ew, eh);
+ let d; try { d = eg.getImageData(0, 0, ew, eh); } catch (x) { return done(); }
+ const px = d.data, L = new Float32Array(ew * eh); for (let i = 0; i < ew * eh; i++) L[i] = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11;
+ for (let y = 0; y < eh; y++) for (let x = 0; x < ew; x++) { const i = y * ew + x, o = i * 4; let m = 0; if (x > 0 && y > 0 && x < ew - 1 && y < eh - 1) { const gx = L[i - ew + 1] + 2 * L[i + 1] + L[i + ew + 1] - L[i - ew - 1] - 2 * L[i - 1] - L[i + ew - 1], gy = L[i + ew - 1] + 2 * L[i + ew] + L[i + ew + 1] - L[i - ew - 1] - 2 * L[i - ew] - L[i - ew + 1]; m = Math.sqrt(gx * gx + gy * gy); } px[o] = 150; px[o + 1] = 226; px[o + 2] = 255; px[o + 3] = Math.max(0, Math.min(255, (m - 58) * 3)); }
+ eg.putImageData(d, 0, 0);
+ const bg = mk(W, H), bgc = bg.getContext('2d'), gr = bgc.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#071c2b'); gr.addColorStop(1, '#0b2a3d'); bgc.fillStyle = gr; bgc.fillRect(0, 0, W, H); bgc.strokeStyle = '#7fd4ff'; bgc.lineWidth = 1; const step = Math.round(W / (W > H ? 24 : 12));
+ for (let x = step, n = 1; x < W; x += step, n++) { bgc.globalAlpha = n % 4 ? .07 : .16; bgc.beginPath(); bgc.moveTo(x + .5, 0); bgc.lineTo(x + .5, H); bgc.stroke(); } for (let y = H - step, n = 1; y > 0; y -= step, n++) { bgc.globalAlpha = n % 4 ? .07 : .16; bgc.beginPath(); bgc.moveTo(0, y + .5); bgc.lineTo(W, y + .5); bgc.stroke(); }
+ const ez = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t), T = 6400, t0 = performance.now(), steps = ['01 · Marking the plot', '02 · Drawing the structure', '03 · Building floor by floor', '04 · Finishing'], fs = Math.round(11.5 * dpr);
+ const line = (y, col, a) => { const q = g.createLinearGradient(0, y - 26 * dpr, 0, y + 3 * dpr); q.addColorStop(0, col + '00'); q.addColorStop(.85, col + '44'); q.addColorStop(1, col); g.globalAlpha = a; g.fillStyle = q; g.fillRect(0, y - 26 * dpr, W, 29 * dpr); g.globalAlpha = 1; };
+ c.hidden = false; sg.classList.add('bld'); requestAnimationFrame(() => c.classList.add('on'));
+ const frame = now => { const p = (now - t0) / T; if (p >= 1) { c.classList.remove('on'); bRaf = 0; setTimeout(() => { if (!bRaf) { c.hidden = true; sg.classList.remove('bld'); } }, 560); return done(); }
+  const l = ez((p - .06) / .4), r = ez((p - .5) / .42), yl = H * (1 - l), yr = H * (1 - r);
+  g.clearRect(0, 0, W, H); g.drawImage(bg, 0, 0);
+  if (l > 0) { g.save(); g.beginPath(); g.rect(0, yl, W, H - yl); g.clip(); g.drawImage(e, 0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .55; g.drawImage(e, 0, 0, W, H); g.restore(); if (l < 1) line(yl, '#9fe6ff', .9); }
+  if (r > 0) { g.drawImage(pc, 0, yr, W, H - yr, 0, yr, W, H - yr); if (r < 1) line(yr, '#f0cf7a', 1); }
+  const si = p < .08 ? 0 : p < .5 ? 1 : p < .9 ? 2 : 3, pct = Math.round(Math.min(1, p / .92) * 100); g.font = `600 ${fs}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`; g.textAlign = 'left'; g.fillStyle = '#031019b3'; const tx = `${steps[si]}   ${pct}%`, tw = g.measureText(tx).width; g.fillRect(12 * dpr, H - 40 * dpr, tw + 16 * dpr, 24 * dpr); g.fillStyle = '#bfefff'; g.fillText(tx, 20 * dpr, H - 24 * dpr);
+  bRaf = requestAnimationFrame(frame); }; bRaf = requestAnimationFrame(frame); }
+$('bplay').addEventListener('click', () => { const v = $('bvid'), s = $('bplay').querySelector('span'); if (!v.hidden || bRaf) { buildStop(); s.textContent = 'Watch again'; return; }
+ if (window.gtag) gtag('event', 'build_video', { design: bKey, kind: bVid ? 'video' : 'blueprint' });
+ if (!bVid) { s.textContent = 'Skip'; bpPlay(() => { s.textContent = 'Watch again'; }); return; }
  const u = `img/${bKey}${LITE ? '-m' : ''}.mp4`; if (v.dataset.u !== u) { v.dataset.u = u; v.src = u; } v.hidden = false; v.currentTime = 0; s.textContent = 'Loading…';
  v.onplaying = () => { v.classList.add('on'); s.textContent = 'Skip'; }; v.onended = () => { v.classList.remove('on'); s.textContent = 'Watch again'; setTimeout(() => { if (v.ended) v.hidden = true; }, 520); }; v.onerror = () => { buildStop(); $('bplay').hidden = true; };
- const p = v.play(); if (p) p.catch(() => {}); if (window.gtag) gtag('event', 'build_video', { design: bKey }); });
+ const p = v.play(); if (p) p.catch(() => {}); });
+// numbers roll to their new value when a choice changes them (not on first load)
+const rollPrev = {}, numRe = /\d[\d,]*(?:\.\d+)?/g;
+function roll(b, key) { const txt = b.textContent, prev = rollPrev[key]; rollPrev[key] = txt; if (!hiOn || !prev || prev === txt || calm()) return; const A = prev.match(numRe), B = txt.match(numRe); if (!A || !B || A.length !== B.length || prev.split(numRe).join('#') !== txt.split(numRe).join('#')) return;
+ const parts = txt.split(numRe), n = s => +s.replace(/,/g, ''), from = A.map(n), to = B.map(n), fmt = (v, i) => { const dc = (B[i].split('.')[1] || '').length; return dc ? v.toFixed(dc) : B[i].includes(',') ? Math.round(v).toLocaleString('en-IN') : String(Math.round(v)); }, t0 = performance.now();
+ const f = now => { if (!b.isConnected || rollPrev[key] !== txt) return; const p = Math.min(1, (now - t0) / 480), e = 1 - Math.pow(1 - p, 3); b.textContent = p < 1 ? parts.map((s, i) => i < to.length ? s + fmt(from[i] + (to[i] - from[i]) * e, i) : s).join('') : txt; if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const rollIn = id => { const el = $(id); if (el) el.querySelectorAll('b').forEach((b, i) => roll(b, id + i)); };
 
 const imgName = (id, key, shot, fl) => `${id}-${P.T[key].w}x${P.T[key].d}-${!shot || shot === 'out' ? ((fl || st.floors) > 1 ? 'g1' : 'g') : shot}`;
 const has = (id, key, shot, fl) => !AV.size || AV.has(imgName(id, key, shot, fl));
@@ -129,10 +160,10 @@ function render(rebuild3d) {
  if (st.shot === 'out' && !has(st.style, pk, 'out')) $('phcap').textContent += ' · photo shows the G + 1 version';
  buildSync(src);
  const lsrc = LITE ? src.replace('img/', 'img/m-').replace('.jpg', '.webp') : src;
- if (ph.dataset.s !== src) { ph.dataset.s = src; ph.classList.remove('in'); const n = new Image(); n.onerror = () => { if (n.src.endsWith('.webp')) n.src = src; }; n.onload = () => { if (ph.dataset.s !== src) return; ph.src = n.src; ph.alt = `AI-made illustrative photo: ${sty.name} ${st.shot === 'out' ? 'modern house' : SHOTS[st.shot].toLowerCase()} for a ${pT.w} by ${pT.d} ft plot`; requestAnimationFrame(() => ph.classList.add('in')); }; n.src = lsrc; }
+ if (ph.dataset.s !== src) { ph.dataset.s = src; ph.classList.remove('in'); const n = new Image(); n.onerror = () => { if (n.src.endsWith('.webp')) n.src = src; }; n.onload = () => { if (ph.dataset.s !== src) return; ph.src = n.src; ph.alt = `AI-made illustrative photo: ${sty.name} ${st.shot === 'out' ? 'modern house' : SHOTS[st.shot].toLowerCase()} for a ${pT.w} by ${pT.d} ft plot`; requestAnimationFrame(() => ph.classList.add('in')); if (hiOn && !calm() && st.view === 'photo') { const sg = $('stage'); sg.classList.remove('scan'); void sg.offsetWidth; sg.classList.add('scan'); } }; n.src = lsrc; }
  document.querySelectorAll('#styles button').forEach(b => { b.querySelector('img').src = img(b.dataset.id, pk, 1, 'out'); });
  document.querySelectorAll('#gal button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === st.style && +b.dataset.s === key && W === P.T[key].w && D === P.T[key].d));
- $('facts').innerHTML = [[area, 'sq ft plot'], [Math.round(area / 9), 'gaj'], [`${beds} BHK`, st.floors > 1 ? 'G + 1' : 'ground only'], [`~${covered}`, 'sq ft covered'], [rng(covered, RATE.build).replace('₹', '₹ '), 'approx build*']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
+ $('facts').innerHTML = [[area, 'sq ft plot'], [Math.round(area / 9), 'gaj'], [`${beds} BHK`, st.floors > 1 ? 'G + 1' : 'ground only'], [`~${covered}`, 'sq ft covered'], [rng(covered, RATE.build).replace('₹', '₹ '), 'approx build*']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join(''); rollIn('facts');
  $('qsum').innerHTML = [[`${beds} BHK`, st.floors > 1 ? 'G + 1' : 'Ground'], [`~${covered.toLocaleString('en-IN')}`, 'sq ft covered'], [rng(covered, RATE.build).replace(/ L – /, '–').replace(/ – /, '–'), 'approx build*'], [`${vs.sc}/${vs.max}`, 'Vastu checks']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
  // 3D
  if (view) { view.face = st.face; view.sty = sty; if (rebuild3d !== false) { view.build(st, R, sty); } stops = walkStops(); stopIx = 0; fillGoto(); drawLabels(); }
@@ -353,12 +384,12 @@ function save() { try { localStorage.setItem('p2h3', JSON.stringify(st)); } catc
 function budget(covered) { if (covered) bCov = covered; if (!bCov || !$('budget')) return; const t = TIER[st.tier] || TIER.pre, [a, b] = t.r, lo = bCov * a, hi = bCov * b;
  document.querySelectorAll('#tier button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === st.tier));
  $('tierd').textContent = t.d;
- $('btot').innerHTML = `<b>₹${lakh(lo)} – ${lakh(hi)}</b><span>${t.n} finish · ~${bCov.toLocaleString('en-IN')} sq ft covered × ${inr(a)} – ${inr(b).slice(1)} per sq ft</span>`;
+ $('btot').innerHTML = `<b>₹${lakh(lo)} – ${lakh(hi)}</b><span>${t.n} finish · ~${bCov.toLocaleString('en-IN')} sq ft covered × ${inr(a)} – ${inr(b).slice(1)} per sq ft</span>`; rollIn('btot');
  $('stages').innerHTML = STAGES.map(([n, pc, d]) => `<div class="stg"><div class="sh"><b>${n}</b><span>₹${lakh(lo * pc / 100)} – ${lakh(hi * pc / 100)}</span></div><div class="bar"><i style="width:${pc / .24}%"></i></div><small>${pc}% · ${d}</small></div>`).join('');
  $('lpct').value = st.lpct; $('lpctv').textContent = st.lpct + '%'; $('lrate').value = st.lrate;
  document.querySelectorAll('#lten button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.y === st.lten));
  const Lo = lo * st.lpct / 100, Hi = hi * st.lpct / 100, e1 = emiOf(Lo, st.lrate, st.lten), e2 = emiOf(Hi, st.lrate, st.lten);
- $('emiout').innerHTML = st.lpct ? `<b>${inr(e1)} – ${inr(e2).slice(1)} a month</b><span>Loan ₹${lakh(Lo)} – ${lakh(Hi)} for ${st.lten} years at ${st.lrate}% · your own money ₹${lakh(lo - Lo)} – ${lakh(hi - Hi)}</span>` : `<b>No loan</b><span>You pay ₹${lakh(lo)} – ${lakh(hi)} yourself, stage by stage.</span>`;
+ $('emiout').innerHTML = st.lpct ? `<b>${inr(e1)} – ${inr(e2).slice(1)} a month</b><span>Loan ₹${lakh(Lo)} – ${lakh(Hi)} for ${st.lten} years at ${st.lrate}% · your own money ₹${lakh(lo - Lo)} – ${lakh(hi - Hi)}</span>` : `<b>No loan</b><span>You pay ₹${lakh(lo)} – ${lakh(hi)} yourself, stage by stage.</span>`; rollIn('emiout');
  $('btime').textContent = st.floors > 1 ? 'A G + 1 home usually takes about 9 to 12 months to build in Lucknow, plus a few weeks of pause in the monsoon. Pay your contractor stage by stage, not in advance.' : 'A ground-floor home usually takes about 6 to 8 months to build in Lucknow, plus a few weeks of pause in the monsoon. Pay your contractor stage by stage, not in advance.';
  bTxt = `${t.n} finish, ~${bCov} sq ft covered: approx ₹${lakh(lo)} – ${lakh(hi)} to build. EMI approx ${inr(e1)} – ${inr(e2).slice(1)} a month (${st.lpct}% loan, ${st.lten} yrs, ${st.lrate}%).`; }
 function doBudget() { const face = { 0: 'North', 90: 'East', 180: 'South', 270: 'West' }[st.face];
