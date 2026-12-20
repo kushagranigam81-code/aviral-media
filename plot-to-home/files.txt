@@ -464,6 +464,8 @@
 ./pins/pin-wood-35x40.jpg
 ./pins/pin-wood-40x40.jpg
 ./post.js
+./samples/sample-map-30x40-2bhk.jpg
+./samples/sample-map-hand-sketch-25x50.jpg
 ./scene.js
 ./tex/oakfloor_d.jpg
 ./tex/oakfloor_n.jpg
