@@ -156,7 +156,7 @@ function syncControls() {
  document.querySelectorAll('#seasons button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === st.season)); document.querySelectorAll('#weather button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === (st.weather || 'clear')));
  $('stage').classList.toggle('ph', st.view === 'photo'); $('stage').classList.toggle('walk', st.view === 'walk'); immMode();
  $('floorsel').hidden = !(st.view === 'inside' || st.view === 'top') || st.floors < 2;
- $('stage').dataset.v = st.view; $('tourbar').hidden = st.view !== 'walk'; $('walkui').hidden = st.view !== 'walk';
+ $('stage').dataset.v = st.view; if (pano) { try { st.view === 'walk' ? pano.startAutoRotate(-2.5) : pano.stopAutoRotate(); } catch (e) {} } $('tourbar').hidden = st.view !== 'walk'; $('walkui').hidden = st.view !== 'walk';
  $('pw').value = st.w; $('pd').value = st.d; $('face').value = st.face; $('vastu').checked = st.vastu; $('mir').checked = st.mir;
  $('furn').setAttribute('aria-pressed', st.furn); $('spin').setAttribute('aria-pressed', st.spin);
  $('time').value = st.hours;
@@ -418,10 +418,20 @@ function realView(o) { rvRoom = o || null; const rv = $('rv'); if (!rv || !view)
  const src = rvOn && st.view === 'walk' && sh && has(st.style, pk, sh) ? img(st.style, pk, 0, sh) : null;
  if (src) { const im = $('rvimg'); if (!im.src.endsWith(src)) { rv.classList.remove('on'); const n = new Image(); n.onload = () => { im.src = src; $('rvbg').src = src.replace('img/', 'img/t-'); if (rvRoom === o) rv.classList.add('on'); }; n.src = src; } else rv.classList.add('on');
   rvYaw0 = view.pl ? view.pl.yaw : 0; rvPit0 = view.pl ? view.pl.pitch : 0; rvX = rvY = 0;
-  $('rvcap').innerHTML = `<b>${esc(o.name || P.label(o, sty, st.floors))}</b><span>${o.w ? `${Math.round(o.w)} × ${Math.round(o.d)} ft · ` : ''}${esc(sty.name)} · AI-made photo</span>`; $('realph').hidden = true; }
+  $('rvcap').innerHTML = `<b>${esc(o.name || P.label(o, sty, st.floors))}</b><span>${o.w ? `${Math.round(o.w)} × ${Math.round(o.d)} ft · ` : ''}${esc(sty.name)} · ${AV.has(`${imgName(st.style, pk, sh)}-360`) && window.WebGLRenderingContext ? '360° AI photo · drag to look around' : 'AI-made photo'}</span>`; $('realph').hidden = true; }
  else rv.classList.remove('on');
+ rvPano(src ? `${imgName(st.style, pk, sh)}-360` : null, o);
  $('walkui').classList.toggle('rvon', !!src); $('stage').classList.toggle('rvshow', !!src); }
-function rvPan() { const rv = $('rv'); if (!rv || !rv.classList.contains('on') || !view || !view.pl) return; const S = $('stage'), w = S.clientWidth, h = S.clientHeight;
+/* 360 room photo: when img/<name>-360.jpg exists the room photo becomes a panorama you can drag (Pannellum, MIT, loaded only when needed) */
+let pano = null, panoName = null, panoLib = null;
+function panoOff() { if (pano) { try { pano.destroy(); } catch (e) {} pano = null; } panoName = null; $('rv').classList.remove('pano'); $('stage').classList.remove('pano360'); }
+function rvPano(name, o) { const rv = $('rv'); if (!name || !AV.has(name) || !window.WebGLRenderingContext) return panoOff(); if (panoName === name) return; panoOff(); panoName = name; rv.classList.add('pano');
+ panoLib = panoLib || new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'pannellum.css'; document.head.appendChild(l); const s = document.createElement('script'); s.src = 'pannellum.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+ panoLib.then(() => { if (panoName !== name || !window.pannellum) return; const S = $('stage'), tall = S.clientHeight > S.clientWidth;
+  pano = pannellum.viewer('rvpano', { type: 'equirectangular', panorama: `img/${name}.jpg`, autoLoad: true, showControls: false, compass: false, mouseZoom: false, keyboardZoom: false, disableKeyboardCtrl: true, hfov: tall ? 72 : 100, minHfov: 50, maxHfov: tall ? 80 : 105, minPitch: -62, maxPitch: 62, autoRotate: -2.5, autoRotateInactivityDelay: 6000, friction: .12, strings: { loadingLabel: '' } });
+  pano.on('load', () => { if (panoName !== name) return; rv.classList.add('on'); $('stage').classList.add('pano360'); pano.resize(); });
+  pano.on('error', panoOff); }).catch(() => { panoLib = null; panoOff(); }); }
+function rvPan() { const rv = $('rv'); if (!rv || !rv.classList.contains('on') || rv.classList.contains('pano') || !view || !view.pl) return; const S = $('stage'), w = S.clientWidth, h = S.clientHeight;
  let dy = view.pl.yaw - rvYaw0; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); const dp = view.pl.pitch - rvPit0, cl = (v, m) => Math.max(-m, Math.min(m, v));
  const pm = w < h ? 0 : .045, tx = cl(dy * w * .3, w * pm), ty = cl(dp * h * .3, h * pm); rvX += (tx - rvX) * .35; rvY += (ty - rvY) * .35;
  $('rvimg').style.transform = `translate(calc(-50% + ${rvX.toFixed(1)}px), calc(-50% + ${rvY.toFixed(1)}px))`; if (Math.abs(tx - rvX) > .5 || Math.abs(ty - rvY) > .5) view.dirty = true; }

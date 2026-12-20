@@ -426,6 +426,10 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
 #stage.imm #rvcap{top:auto;left:16px;right:16px;bottom:calc(122px + env(safe-area-inset-bottom))}
 @media(max-aspect-ratio:1/1){#stage.imm #rvimg{width:100%;height:auto;aspect-ratio:3/2;top:40%}#stage.imm #rv::after{display:none}
  #stage.imm #rvcap{bottom:auto;top:calc(40% + 33.4vw + 18px);text-align:center}#stage.imm #rvcap b{font-size:30px}}
+/* 360 room photo (Pannellum, MIT), 20 Dec */
+#rvpano{position:absolute;inset:0;display:none}#stage.pano360 #wstart{display:none}#rv.pano{pointer-events:auto}#rv.pano #rvpano{display:block}#rv.pano #rvimg,#rv.pano #rvbg{display:none}
+#rv.pano #rvcap,#rv.pano::after{pointer-events:none}#rv.pano::after{height:30%}#rvpano .pnlm-about-msg,#rvpano .pnlm-load-box{display:none!important}#rvpano .pnlm-container{background:#111}
+@media(max-aspect-ratio:1/1){#stage.imm #rv.pano::after{display:block}#stage.imm #rv.pano #rvcap{top:auto;bottom:calc(122px + env(safe-area-inset-bottom));text-align:left}}
 </style>
 </head>
 <body>
@@ -439,7 +443,7 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
   <div class="stagecol">
   <div id="stage" class="ph">
    <img id="photo" alt="" decoding="async"><span id="aitag">AI-made illustrative photo</span>
-   <canvas id="gl" aria-label="3D model of the house. Drag to rotate, pinch or scroll to zoom."></canvas><div id="rv"><img id="rvbg" alt="" aria-hidden="true"><img id="rvimg" alt="" decoding="async"><p id="rvcap"></p></div>
+   <canvas id="gl" aria-label="3D model of the house. Drag to rotate, pinch or scroll to zoom."></canvas><div id="rv"><img id="rvbg" alt="" aria-hidden="true"><img id="rvimg" alt="" decoding="async"><div id="rvpano"></div><p id="rvcap"></p></div>
    <div id="labels"></div><div id="rvl" hidden><p id="rvltxt"></p><small id="rvlsub"></small><button type="button" id="rvskip">Skip ›</button></div>
    <div id="tip" hidden></div>
    <div id="ttlbox"><div id="ttl"></div><div id="facts"></div></div>

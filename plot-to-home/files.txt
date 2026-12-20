@@ -272,6 +272,7 @@
 ./img/wood-30x40-g.jpg
 ./img/wood-30x40-g1.jpg
 ./img/wood-30x40-kitchen.jpg
+./img/wood-30x40-living-360.jpg
 ./img/wood-30x40-living.jpg
 ./img/wood-30x40-pooja.jpg
 ./img/wood-30x40-study.jpg
@@ -294,6 +295,9 @@
 ./img/wood-40x40-pooja.jpg
 ./img/wood-40x40-study.jpg
 ./index.html
+./pannellum-LICENSE.txt
+./pannellum.css
+./pannellum.js
 ./pins/pin-luxe-20x30.jpg
 ./pins/pin-luxe-20x40.jpg
 ./pins/pin-luxe-25x40.jpg
