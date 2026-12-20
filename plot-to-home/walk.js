@@ -38,7 +38,7 @@ HV.walkEnter = function () {
 HV.walkExit = function () { if (document.pointerLockElement === this.canvas) document.exitPointerLock(); if (this.fill) this.fill.intensity = 0; this.anim = null; };
 HV.dimsKey = function () { const d = this.dims; return [d.W, d.D, d.floors, this.st && this.st.mir, this.st && this.st.style].join('|'); };
 HV.spawnIn = function () { const L = this.floorsList('G'), o = L.find(r => r.t === 'living') || L.find(r => !P.OPEN[r.t] && r.t !== 'porch' && r.t !== 'stairs'); this.pl = this.pl || { lvl: 'G' }; this.pl.dimsKey = this.dimsKey(); if (o) { const r = this.freeIn(o, 'G'); if (r) { Object.assign(this.pl, { x: r[0], z: r[1], y: PL, yaw: 0, pitch: -.03, lvl: 'G' }); this.anim = null; this.room = null; this.roomCheck(true); return; } } this.spawnGate(); };
-HV.spawnGate = function () { const d = this.doorWorld || new THREE.Vector3(); this.pl = { x: Math.max(-this.dims.W / 2 + 1.5, Math.min(this.dims.W / 2 - 1.5, d.x)), z: this.dims.D / 2 - 1.6, y: 0, yaw: 0, pitch: .04, lvl: 'G', dimsKey: this.dimsKey() }; this.room = null; this.roomCheck(true); };
+HV.spawnGate = function () { const d = this.doorWorld || new THREE.Vector3(); this.pl = { x: this.gateX0 != null ? this.gateX0 : Math.max(-this.dims.W / 2 + 1.5, Math.min(this.dims.W / 2 - 1.5, d.x)), z: this.dims.D / 2 + 9, y: this.groundY(0, this.dims.D / 2 + 9, 'G'), yaw: 0, pitch: .03, lvl: 'G', dimsKey: this.dimsKey() }; this.room = null; this.roomCheck(true); };
 HV.floorsList = function (lvl) { return lvl === 'R' ? [] : (this.R[lvl] || []); };
 HV.blocked = function (x, z, lvl) {
  const { W, D } = this.dims, bd = D - P.FM;
@@ -71,8 +71,12 @@ HV.arrival = function (lvl) { // a free spot just outside the stair room on that
  for (const o of list) { const r = this.freeIn(o, lvl); if (r) return r; }
  return [0, 0, 0];
 };
-HV.freeIn = function (o, lvl) { for (const [fx, fy] of [[.5, .5], [.3, .5], [.7, .5], [.5, .3], [.5, .7], [.25, .25], [.75, .75], [.25, .75], [.75, .25], [.15, .5], [.85, .5]]) { const [x, z] = this.xz(o.x + o.w * fx, o.y + o.d * fy); if (!this.blocked(x, z, lvl) && !(lvl === 'G' && this.inStairsG(x, z))) return [x, z, o.d >= o.w ? 0 : (fx < .5 ? -Math.PI / 2 : Math.PI / 2)]; } return null; };
-HV.teleport = function (o) { this.vf = this.vr = 0; this.lq = null; const lvl = this.dims.floors > 1 ? o.f : 'G', r = this.freeIn(o, lvl) || this.arrival(lvl); this.anim = null; this.wasInS = false; Object.assign(this.pl, { x: r[0], z: r[1], y: this.lvlY(lvl), lvl, yaw: r[2] || 0, pitch: -.05 }); this.roomCheck(true); this.dirty = true; this.applyCam(); };
+HV.freeIn = function (o, lvl) { // stand where the room looks best: the free spot farthest from the centre (a corner or the end of the long side), facing the centre
+ const [cx, cz] = this.xz(o.x + o.w * .5, o.y + o.d * .5), ok = (x, z) => !this.blocked(x, z, lvl) && !(lvl === 'G' && this.inStairsG(x, z)); let best = null;
+ for (const [fx, fy] of [[.16, .16], [.84, .16], [.16, .84], [.84, .84], [.5, .12], [.5, .88], [.12, .5], [.88, .5], [.25, .25], [.75, .75], [.25, .75], [.75, .25], [.3, .5], [.7, .5], [.5, .3], [.5, .7]]) { const [x, z] = this.xz(o.x + o.w * fx, o.y + o.d * fy); if (!ok(x, z)) continue; const d = (x - cx) ** 2 + (z - cz) ** 2; if (!best || d > best[3] + .5) best = [x, z, Math.atan2(cx - x, z - cz) + Math.PI, d]; }
+ if (best) { best[2] = Math.atan2(-(cx - best[0]), -(cz - best[1])); return best; }
+ return ok(cx, cz) ? [cx, cz, o.d >= o.w ? 0 : Math.PI / 2] : null; };
+HV.teleport = function (o) { this.vf = this.vr = 0; this.lq = null; const lvl = this.dims.floors > 1 ? o.f : 'G', r = this.freeIn(o, lvl) || this.arrival(lvl); this.anim = null; this.wasInS = false; Object.assign(this.pl, { x: r[0], z: r[1], y: this.lvlY(lvl), lvl, yaw: r[2] || 0, pitch: this.cam && this.cam.aspect < 1 ? -.24 : -.07 }); this.roomCheck(true); this.dirty = true; this.applyCam(); };
 HV.climb = function (dir) { // dir 1 = up, -1 = down
  const s = this.stairR, p = this.pl, top = this.dims.floors > 1 ? 'F' : 'R', dest = dir > 0 ? top : 'G';
  const [cx] = this.xz(s.x + s.w / 2, 0), zf = this.xz(0, s.y + .9)[1], zb = this.xz(0, s.y + s.d - .9)[1];
