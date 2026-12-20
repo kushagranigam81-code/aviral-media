@@ -412,6 +412,8 @@
 ./img/wood-25x40-pooja.jpg
 ./img/wood-30x40-bath.jpg
 ./img/wood-30x40-bed.jpg
+./img/wood-30x40-build-m.mp4
+./img/wood-30x40-build.mp4
 ./img/wood-30x40-dining.jpg
 ./img/wood-30x40-g.jpg
 ./img/wood-30x40-g1.jpg

@@ -33,6 +33,15 @@ const SHOTS = { out: 'Outside', living: 'Living room', kitchen: 'Kitchen', bed: 
 const AV = new Set(window.P2H_IMG || []);
 /* phones get a light 900px WebP of each photo first (img/m-*.webp); Save HD and the photo box still use the full JPG */
 const LITE = screen.width <= 700;
+// build video (sample, 20 Dec): empty plot turns into the house of the photo. Loads only on tap.
+let bKey = '';
+function buildStop() { const v = $('bvid'); if (!v || v.hidden) return; v.pause(); v.classList.remove('on'); v.hidden = true; const s = $('bplay').querySelector('span'); if (s.textContent === 'Skip') s.textContent = 'Watch it get built'; }
+function buildSync(src) { const b = $('bplay'); if (!b) return; const k = src.replace('img/', '').replace('.jpg', '').replace(/-g1?$/, '-build'); const ok = st.view === 'photo' && st.shot === 'out' && /-g1\.jpg$/.test(src) && AV.has(k); if (k !== bKey || !ok) { buildStop(); b.querySelector('span').textContent = 'Watch it get built'; } bKey = k; b.hidden = !ok; }
+$('bplay').addEventListener('click', () => { const v = $('bvid'), s = $('bplay').querySelector('span'); if (!v.hidden) { buildStop(); s.textContent = 'Watch again'; return; }
+ const u = `img/${bKey}${LITE ? '-m' : ''}.mp4`; if (v.dataset.u !== u) { v.dataset.u = u; v.src = u; } v.hidden = false; v.currentTime = 0; s.textContent = 'Loading…';
+ v.onplaying = () => { v.classList.add('on'); s.textContent = 'Skip'; }; v.onended = () => { v.classList.remove('on'); s.textContent = 'Watch again'; setTimeout(() => { if (v.ended) v.hidden = true; }, 520); }; v.onerror = () => { buildStop(); $('bplay').hidden = true; };
+ const p = v.play(); if (p) p.catch(() => {}); if (window.gtag) gtag('event', 'build_video', { design: bKey }); });
+
 const imgName = (id, key, shot, fl) => `${id}-${P.T[key].w}x${P.T[key].d}-${!shot || shot === 'out' ? ((fl || st.floors) > 1 ? 'g1' : 'g') : shot}`;
 const has = (id, key, shot, fl) => !AV.size || AV.has(imgName(id, key, shot, fl));
 const img = (id, key, t, shot, fl) => { let n = imgName(id, key, shot, fl); if (AV.size && !AV.has(n) && (!shot || shot === 'out')) n = imgName(id, key, 'out', 2); return `img/${t ? 't-' : ''}${n}.jpg`; };
@@ -118,6 +127,7 @@ function render(rebuild3d) {
  document.querySelectorAll('#phtabs button[data-sh]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.sh === st.shot); b.hidden = b.dataset.sh !== 'out' && !has(st.style, pk, b.dataset.sh); });
  if (pT.w !== W || pT.d !== D) $('phcap').textContent += ` · photo shows the nearest ${pT.w} × ${pT.d} ft design`;
  if (st.shot === 'out' && !has(st.style, pk, 'out')) $('phcap').textContent += ' · photo shows the G + 1 version';
+ buildSync(src);
  const lsrc = LITE ? src.replace('img/', 'img/m-').replace('.jpg', '.webp') : src;
  if (ph.dataset.s !== src) { ph.dataset.s = src; ph.classList.remove('in'); const n = new Image(); n.onerror = () => { if (n.src.endsWith('.webp')) n.src = src; }; n.onload = () => { if (ph.dataset.s !== src) return; ph.src = n.src; ph.alt = `AI-made illustrative photo: ${sty.name} ${st.shot === 'out' ? 'modern house' : SHOTS[st.shot].toLowerCase()} for a ${pT.w} by ${pT.d} ft plot`; requestAnimationFrame(() => ph.classList.add('in')); }; n.src = lsrc; }
  document.querySelectorAll('#styles button').forEach(b => { b.querySelector('img').src = img(b.dataset.id, pk, 1, 'out'); });
