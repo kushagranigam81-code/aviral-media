@@ -468,10 +468,10 @@ const shotOff = () => { $('shotbox').hidden = true; }; on('shotclose', 'click', 
 on('full', 'click', () => { const el = $('stage'); try { if (document.fullscreenElement) document.exitFullscreen(); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch(() => {}); } catch (e) {} });
 on('plans', 'click', e => { const g = e.target.closest('.rm'); if (!g || !view) return; const o = [...R.G, ...R.F].find(r => r.id === g.dataset.id); if (!o) return; st.view = 'inside'; st.floor = o.f; view.focusRoom(o); syncControls(); drawLabels(); $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 on('plans', 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.closest('.rm')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
-on('play', 'click', speak); on('stop', 'click', voStop); on('guidebtn', 'click', () => guideRun(0)); on('guidego', 'click', () => guideRun(0));
+on('play', 'click', speak); on('stop', 'click', voStop); on('guidebtn', 'click', () => { $('guidebtn').classList.remove('new'); if ($('vtour').hidden) $('guidepill').hidden = !$('guidepill').hidden; }); on('guidego', 'click', () => guideRun(0));
 document.querySelectorAll('[data-glang]').forEach(b => b.addEventListener('click', () => { const was = !$('vtour').hidden; setLang(b.dataset.glang); if (was) guideRun(gStep); }));
 setLang(gLang); on('guidex', 'click', () => { $('guidepill').hidden = true; try { localStorage.setItem('p2hGuide', '1'); } catch (e) {} }); on('vtourx', 'click', tourEnd);
-try { if (!localStorage.getItem('p2hGuide')) setTimeout(() => { $('guidepill').hidden = false; }, 2500); } catch (e) {}
+try { if (!localStorage.getItem('p2hGuide')) $('guidebtn').classList.add('new'); } catch (e) {}
 // hover / tap info on the 3D model
 const tip = $('tip');
 function showTip(ev) { if (!view) return; const o = view.roomAt(ev.clientX, ev.clientY); if (!o || st.view === 'ext' || st.view === 'walk') { tip.hidden = true; view.highlight(null); return; }
@@ -534,4 +534,18 @@ on('quizform', 'submit', e => { e.preventDefault(); const q = k => { const b = d
 if (view && st.view === 'ext' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const p1 = view.cam.position.clone(), q1 = view.ctl.target.clone(), d = p1.clone().sub(q1); view.cam.position.copy(q1.clone().add(d.multiplyScalar(2.1)).add(new THREE.Vector3(0, 40, 0))); view.dirty = true; setTimeout(() => view.fly(p1, q1, 2200), 250); }
 /* little touches: soft tap feedback on phones */
 document.addEventListener('click', e => { if (e.target.closest('.panel button, #views button, #phtabs button') && navigator.vibrate && matchMedia('(pointer:coarse)').matches) try { navigator.vibrate(8); } catch (er) {} });
+// Clean layout (20 Dec): one tab at a time below the picture, extra tools and share actions behind one button each.
+function showTab(t) { document.querySelectorAll('#explore .pane').forEach(p => { p.hidden = p.dataset.p !== t; }); document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); }
+function tabOf(el) { const p = el && el.closest && el.closest('.pane'); if (p && p.hidden) showTab(p.dataset.p); const d = el && el.closest && el.closest('details'); if (d) d.open = true; }
+on('tabs', 'click', e => { const b = e.target.closest('button'); if (b) { showTab(b.dataset.t); ev('tab', { tab: b.dataset.t }); } });
+// The voice guide and "tap a room" jump to parts of the page: open the right tab first.
+{ const siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () { tabOf(this); return siv.apply(this, arguments); }; }
+document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[href^="#"]'); if (l && l.hash.length > 1) tabOf(document.querySelector(l.hash)); });
+on('morebtn', 'click', () => { const o = $('tools').classList.toggle('open'); $('stage').classList.toggle('toolsopen', o); $('morebtn').setAttribute('aria-expanded', o); $('morebtn').textContent = o ? 'Less' : 'More'; });
+on('morecta', 'click', () => { const c = $('cta3'); c.hidden = !c.hidden; $('morecta').setAttribute('aria-expanded', !c.hidden); });
+function moreSum() { const f = $('face'); $('moresum').textContent = `${st.w} × ${st.d} ft · ${f.options[f.selectedIndex].text} road${$('vastu').checked ? ' · Vastu' : ''}`; }
+['pw', 'pd', 'face', 'vastu', 'mir'].forEach(id => on(id, 'change', () => setTimeout(moreSum, 0))); on('sizes', 'click', () => setTimeout(moreSum, 0)); setTimeout(moreSum, 0);
+on('copylink', 'click', async () => { const base = /(^|\.)aviralinfratech\.com$/.test(location.hostname) ? location.origin + location.pathname : 'https://aviralinfratech.com/plot-to-home/';
+ const u = `${base}?size=${st.w}x${st.d}&look=${st.style}${st.bhk ? '&bhk=' + st.bhk : ''}&utm_source=share_link`; ev('copy_link');
+ try { await navigator.clipboard.writeText(u); toast('Link copied. Paste it in WhatsApp for your family.'); } catch (e) { const t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); toast(ok ? 'Link copied. Paste it in WhatsApp for your family.' : u); } });
 }
