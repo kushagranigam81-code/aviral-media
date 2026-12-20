@@ -31,6 +31,8 @@ const lakh = n => n >= 1e7 ? (n / 1e7).toFixed(2) + ' Cr' : (n / 1e5).toFixed(n 
 const rng = (sq, r) => `₹${lakh(sq * r[0])} – ${lakh(sq * r[1])}`;
 const SHOTS = { out: 'Outside', living: 'Living room', kitchen: 'Kitchen', bed: 'Master bedroom', dining: 'Dining', bath: 'Bathroom', pooja: 'Pooja room', study: 'Study' };
 const AV = new Set(window.P2H_IMG || []);
+/* phones get a light 900px WebP of each photo first (img/m-*.webp); Save HD and the photo box still use the full JPG */
+const LITE = screen.width <= 700;
 const imgName = (id, key, shot, fl) => `${id}-${P.T[key].w}x${P.T[key].d}-${!shot || shot === 'out' ? ((fl || st.floors) > 1 ? 'g1' : 'g') : shot}`;
 const has = (id, key, shot, fl) => !AV.size || AV.has(imgName(id, key, shot, fl));
 const img = (id, key, t, shot, fl) => { let n = imgName(id, key, shot, fl); if (AV.size && !AV.has(n) && (!shot || shot === 'out')) n = imgName(id, key, 'out', 2); return `img/${t ? 't-' : ''}${n}.jpg`; };
@@ -90,7 +92,9 @@ let prevFacts = {}, shareTxt = '', shareImg = '', cur = {}, leadNext = 'share';
 
 function countUp() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.querySelectorAll('#facts b').forEach((b, i) => { const m = b.textContent.match(/^(\D*)([\d,]+)(.*)$/); if (!m) return; const to = +m[2].replace(/,/g, ''), from = prevFacts[i]; prevFacts[i] = to; if (from === undefined || from === to) return;
  b.classList.add('up'); const t0 = performance.now(), dur = 600; const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3, v = Math.round(from + (to - from) * e); b.textContent = m[1] + (to >= 1000 && m[2].includes(',') ? v.toLocaleString('en-IN') : v) + m[3]; if (k < 1) requestAnimationFrame(step); else { b.textContent = m[1] + m[2] + m[3]; setTimeout(() => b.classList.remove('up'), 300); } }; requestAnimationFrame(step); }); }
+let renderId = 0;
 function render(rebuild3d) {
+ const rid = ++renderId;
  const W = st.w, D = st.d, key = P.nearest(W, D), area = W * D;
  sty = P.S.find(s => s.id === st.style);
  let mir = st.mir; R = P.rooms(key, W, D, mir); let vs = P.vastu(R, W, D, st.face, st.floors), auto = '';
@@ -114,14 +118,16 @@ function render(rebuild3d) {
  document.querySelectorAll('#phtabs button[data-sh]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.sh === st.shot); b.hidden = b.dataset.sh !== 'out' && !has(st.style, pk, b.dataset.sh); });
  if (pT.w !== W || pT.d !== D) $('phcap').textContent += ` · photo shows the nearest ${pT.w} × ${pT.d} ft design`;
  if (st.shot === 'out' && !has(st.style, pk, 'out')) $('phcap').textContent += ' · photo shows the G + 1 version';
- if (!ph.src.endsWith(src)) { ph.classList.remove('in'); const n = new Image(); n.onload = () => { ph.src = src; ph.alt = `AI-made illustrative photo: ${sty.name} ${st.shot === 'out' ? 'modern house' : SHOTS[st.shot].toLowerCase()} for a ${pT.w} by ${pT.d} ft plot`; requestAnimationFrame(() => ph.classList.add('in')); }; n.src = src; }
+ const lsrc = LITE ? src.replace('img/', 'img/m-').replace('.jpg', '.webp') : src;
+ if (ph.dataset.s !== src) { ph.dataset.s = src; ph.classList.remove('in'); const n = new Image(); n.onerror = () => { if (n.src.endsWith('.webp')) n.src = src; }; n.onload = () => { if (ph.dataset.s !== src) return; ph.src = n.src; ph.alt = `AI-made illustrative photo: ${sty.name} ${st.shot === 'out' ? 'modern house' : SHOTS[st.shot].toLowerCase()} for a ${pT.w} by ${pT.d} ft plot`; requestAnimationFrame(() => ph.classList.add('in')); }; n.src = lsrc; }
  document.querySelectorAll('#styles button').forEach(b => { b.querySelector('img').src = img(b.dataset.id, pk, 1, 'out'); });
  document.querySelectorAll('#gal button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === st.style && +b.dataset.s === key && W === P.T[key].w && D === P.T[key].d));
  $('facts').innerHTML = [[area, 'sq ft plot'], [Math.round(area / 9), 'gaj'], [`${beds} BHK`, st.floors > 1 ? 'G + 1' : 'ground only'], [`~${covered}`, 'sq ft covered'], [rng(covered, RATE.build).replace('₹', '₹ '), 'approx build*']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
- budget(covered); try { sunCard(W, D, fl); } catch (e) {}
  $('qsum').innerHTML = [[`${beds} BHK`, st.floors > 1 ? 'G + 1' : 'Ground'], [`~${covered.toLocaleString('en-IN')}`, 'sq ft covered'], [rng(covered, RATE.build).replace(/ L – /, '–').replace(/ – /, '–'), 'approx build*'], [`${vs.sc}/${vs.max}`, 'Vastu checks']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
  // 3D
  if (view) { view.face = st.face; view.sty = sty; if (rebuild3d !== false) { view.build(st, R, sty); } stops = walkStops(); stopIx = 0; fillGoto(); drawLabels(); }
+ /* below the first screen: plans, look card, Vastu, room table, budget, sun card. On the very first load this waits for an idle moment so the photo and the panel are ready sooner. */
+ const below = () => { if (rid !== renderId) return;
  // plans
  $('plans').innerHTML = fl.map(f => `<figure class="plan"><figcaption>${f === 'G' ? 'Ground floor' : 'First floor'}<small>Tap a room to see it in 3D</small></figcaption>${plan(f)}</figure>`).join('') +
   (Math.abs(key - area) > 40 ? `<p class="warn">Your plot is ${area} sq ft, so this stretches the ${key} sq ft concept to fit. Very long or very wide plots may need a different arrangement.</p>` : '') + (area > 1615 ? `<p class="warn">Plots above 150 sq m need side and rear setbacks and a ground-coverage limit under the UP Building Bye-laws. This concept fills the plot, so a real design will have less covered area and a lower budget.</p>` : '');
@@ -134,6 +140,9 @@ function render(rebuild3d) {
  // rooms table
  const rows = []; fl.forEach(f => R[f].forEach(o => rows.push([f === 'G' ? 'Ground' : 'First', (cc => cc && f === 'G' && o.id === cc.id ? `Dining + ${sty.court}` : P.label(o, sty, st.floors))(P.courtCell(R.G)), `${P.ftin(o.w)} × ${P.ftin(o.d)}`, Math.round(o.w * o.d)])));
  $('rooms').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('') + fl.map(f => `<tr class="tot"><td>${f === 'G' ? 'Ground' : 'First'}</td><td>Covered area</td><td></td><td class="n">${cov(f)}</td></tr>`).join('');
+ budget(covered); try { sunCard(W, D, fl); } catch (e) {}
+ };
+ if (renderId === 1 && window.requestIdleCallback) requestIdleCallback(below, { timeout: 1500 }); else if (renderId === 1) setTimeout(below, 60); else below();
  // narration
  lines = P.narration(st, R, sty, W, D, area, vs);
  $('cap').innerHTML = lines.map(t => `<span>${esc(t)}</span>`).join(' ');
@@ -269,7 +278,7 @@ let vrec = null;
 function vidMime() { if (!window.MediaRecorder) return ''; for (const m of ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']) try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} return ''; }
 async function doVideo() { const mime = vidMime(), probe = document.createElement('canvas');
  if (!mime || !probe.captureStream) { toast('This browser cannot make videos. Try Chrome on Android or a computer.'); return; }
- if (vrec) return; if (!view || st.view === 'photo') { const b = document.querySelector('#views [data-v=ext]'); if (b) b.click(); await new Promise(r => setTimeout(r, 1500)); } if (!view) return;
+ if (vrec) return; if (!view) await ensure3D(); if (!view || st.view === 'photo') { const b = document.querySelector('#views [data-v=ext]'); if (b) b.click(); await new Promise(r => setTimeout(r, 1500)); } if (!view) return;
  $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
  const C = document.createElement('canvas'), Wc = 720, Hc = 1280, PH = 900; C.width = Wc; C.height = Hc; const g = C.getContext('2d'), serif = '"Cormorant Garamond", Georgia, serif', sans = 'Manrope, Arial, sans-serif', src = view.renderer.domElement, snap = document.createElement('canvas'); snap.width = Wc; snap.height = PH; const sg = snap.getContext('2d');
  const grab = () => { try { const sc = Math.max(Wc / src.width, PH / src.height), sw = Wc / sc, sh = PH / sc; sg.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, Wc, PH); } catch (e) {} }; // copy right after each 3D render, so the frame never goes blank
@@ -376,7 +385,7 @@ for (const id of ['pw', 'pd']) on(id, 'change', () => { const w = +$('pw').value
 on('face', 'change', () => { st.face = +$('face').value; render(); setSun(); });
 on('vastu', 'change', () => { st.vastu = $('vastu').checked; render(); });
 on('mir', 'change', () => { st.mir = $('mir').checked; render(); });
-on('views', 'click', e => { const b = e.target.closest('button'); if (!b) return; if (!view && b.dataset.v !== 'photo') { const l = $('loading'); l.textContent = '3D view is not supported on this device or browser. Photos, floor plans and the budget still work.'; l.hidden = false; clearTimeout(l._t); l._t = setTimeout(() => { l.hidden = true; }, 4000); return; } if (view && view._rv) { view.revealEnd(true); revealOff(); } if (b.dataset.v !== st.view) { const S = $('stage'); S.classList.add('vx'); setTimeout(() => S.classList.remove('vx'), 140); } st.view = b.dataset.v;
+on('views', 'click', e => { const b = e.target.closest('button'); if (!b) return; if (!view && gl3d && b.dataset.v !== 'photo') { if (!b.dataset.w) { b.dataset.w = 1; toast('Loading the 3D home…'); ensure3D().then(ok => { delete b.dataset.w; if (ok) b.click(); else { gl3d = false; $('stage').classList.add('nogl'); b.click(); } }); } return; } if (!view && b.dataset.v !== 'photo') { const l = $('loading'); l.textContent = '3D view is not supported on this device or browser. Photos, floor plans and the budget still work.'; l.hidden = false; clearTimeout(l._t); l._t = setTimeout(() => { l.hidden = true; }, 4000); return; } if (view && view._rv) { view.revealEnd(true); revealOff(); } if (b.dataset.v !== st.view) { const S = $('stage'); S.classList.add('vx'); setTimeout(() => S.classList.remove('vx'), 140); } st.view = b.dataset.v;
  if (st.view !== 'walk') stopTour(); if (st.view === 'photo') { view && view.view === 'walk' && view.setView('ext'); } else if (!view) { /* no WebGL: the stage shows a note */ } else if (st.view === 'walk') { view.gateForce = null; view.setView('walk'); setTimeout(() => realView(rvRoom), 60); if (!walkStarted) { $('wstart').hidden = false; walkStarted = true; } else { view.canvas.focus({ preventScroll: true }); showHint(); } } else view.setView(st.view);
  if (st.view === 'ext' && !(() => { try { return localStorage.getItem('p2hRev'); } catch (e) { return 1; } })() && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => revealRun(true), 350);
  syncControls(); drawLabels(); });
@@ -478,7 +487,7 @@ on('phsave', 'click', () => { $('shot').src = $('photo').src; $('shotbox').hidde
 on('snap', 'click', () => { if (!view) return; if (document.pointerLockElement) document.exitPointerLock(); const url = view.snapshot(Math.min(3, (devicePixelRatio || 1) * 2)); $('shot').src = url; $('shotbox').hidden = false; });
 const shotOff = () => { $('shotbox').hidden = true; }; on('shotclose', 'click', shotOff); on('shotx', 'click', shotOff); $('shotbox').addEventListener('click', e => { if (e.target.id === 'shotbox') shotOff(); }); addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shotbox').hidden) shotOff(); });
 on('full', 'click', () => { const el = $('stage'); try { if (document.fullscreenElement) document.exitFullscreen(); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch(() => {}); } catch (e) {} });
-on('plans', 'click', e => { const g = e.target.closest('.rm'); if (!g || !view) return; const o = [...R.G, ...R.F].find(r => r.id === g.dataset.id); if (!o) return; st.view = 'inside'; st.floor = o.f; view.focusRoom(o); syncControls(); drawLabels(); $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+on('plans', 'click', e => { const g = e.target.closest('.rm'); if (g && !view && gl3d) { toast('Loading the 3D home…'); const id = g.dataset.id; ensure3D().then(ok => { const n = ok && [...document.querySelectorAll('#plans .rm')].find(x => x.dataset.id === id); if (n) n.dispatchEvent(new MouseEvent('click', { bubbles: true })); }); return; } if (!g || !view) return; const o = [...R.G, ...R.F].find(r => r.id === g.dataset.id); if (!o) return; st.view = 'inside'; st.floor = o.f; view.focusRoom(o); syncControls(); drawLabels(); $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 on('plans', 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.closest('.rm')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 on('play', 'click', speak); on('stop', 'click', voStop); on('guidebtn', 'click', () => { $('guidebtn').classList.remove('new'); if ($('vtour').hidden) $('guidepill').hidden = !$('guidepill').hidden; }); on('guidego', 'click', () => guideRun(0));
 document.querySelectorAll('[data-glang]').forEach(b => b.addEventListener('click', () => { const was = !$('vtour').hidden; setLang(b.dataset.glang); if (was) guideRun(gStep); }));
@@ -494,10 +503,17 @@ on('gl', 'click', showTip);
 
 /* ---------- boot ---------- */
 try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
-try {
- const c = $('gl'), t = c.getContext('webgl2') || c.getContext('webgl'); if (!t) throw new Error('no webgl');
+/* The 3D engine (three.js, scene, walk: about 220 KB zipped and seconds of phone CPU) loads only when a 3D view is first opened, so the photo page is fast. */
+let gl3d = false, p3d = null; try { const t = document.createElement('canvas'); gl3d = !!(t.getContext('webgl2') || t.getContext('webgl')); } catch (e) {}
+if (!gl3d) $('stage').classList.add('nogl');
+function ensure3D() { if (view) return Promise.resolve(true); if (!gl3d) return Promise.resolve(false); if (p3d) return p3d;
+ const ld = u => new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+ return p3d = ['three.min.js', 'OrbitControls.js', 'BufferGeometryUtils.js', 'post.js', 'scene.js', 'walk.js'].reduce((p, u) => p.then(() => ld(u)), Promise.resolve()).then(() => { const c = $('gl');
  view = new HouseView(c); view.onRender = () => { drawLabels(); drawMini(); rvPan(); }; view.walkInit(); view.onGate = open => { if (st.view === 'walk' && open) toast('Gate open · welcome home'); }; view.onRoom = (o, lvl) => { realBtn(o); realView(o); if (!o) return; const nm = o.name || P.label(o, sty, st.floors); toast(o.w ? `${nm} · ${P.ftin(o.w)} × ${P.ftin(o.d)}` : nm); }; view.onToast = toast; view.onRevealCancel = () => revealOff(); view.onLock = l => { $('hint').hidden = l; }; view.spin = st.spin; view.furn = st.furn; view.floorSel = st.floor;
-} catch (e) { console.warn(e); $('stage').classList.add('nogl'); }
+  render(); setSun(); let q = null; try { q = localStorage.getItem('p2hQ'); } catch (e) {} qSet(q || (matchMedia('(pointer:coarse)').matches ? 'fast' : 'hd')); return true;
+ }).catch(e => { console.warn(e); view = null; p3d = null; return false; }); }
+/* warm up as soon as a finger or the mouse goes near the view tabs */
+['pointerenter', 'touchstart', 'focusin'].forEach(n => $('views').addEventListener(n, () => { ensure3D(); }, { passive: true, once: true }));
 render(); setSun();
 $('loading').hidden = true;
 
@@ -521,7 +537,7 @@ on('revealbtn', 'click', () => revealRun(false));
 const QN = { fast: 'Fast', hd: 'HD', ultra: 'Ultra' }, QT = { fast: 'Fast mode · smoothest on older phones', hd: 'HD · soft shadows and glowing lights', ultra: 'Ultra · sharpest picture, big soft shadows' };
 const qSet = (q, say) => { if (!view) return; q = QN[q] ? q : 'hd'; view.setQuality(q); $('cine').innerHTML = `✦ Quality: <b>${QN[q]}</b>`; $('cine').setAttribute('aria-pressed', q !== 'fast'); $('cine').dataset.q = q; try { localStorage.setItem('p2hQ', q); } catch (e) {} if (say) toast(QT[q]); };
 on('cine', 'click', () => { const o = ['fast', 'hd', 'ultra'], q = o[(o.indexOf($('cine').dataset.q || 'hd') + 1) % 3]; qSet(q, true); });
-{ let q = null; try { q = localStorage.getItem('p2hQ'); } catch (e) {} if (view) qSet(q || (matchMedia('(pointer:coarse)').matches ? 'fast' : 'hd')); }
+
 
 /* "Find my home in 20 seconds": family needs -> plot size, BHK, floors, Vastu */
 on('quizbtn', 'click', () => { $('quizbox').hidden = false; });
