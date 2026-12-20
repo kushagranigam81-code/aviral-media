@@ -19,7 +19,7 @@
 <meta name="claude:search" content="A plot-to-home simulator for Indian residential plots from 600 to 5000 sq ft with photoreal HD images of modern luxury homes. Pick a plot size, road facing, floors and one of three modern looks (White & Wood, Tropical Green, Dark Luxe), see the HD photo, then orbit a lit 3D house, look inside floor by floor, take a walkthrough tour, move the sun through the day and season, and read HD floor plans, room sizes, a Vastu check and a spoken Hinglish explanation. Like a home configurator or 3D floor plan viewer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --em:#0a2c23;--em2:#123b30;--gold:#c9a24a;--gold2:#e3c57d;--ivory:#faf6ee;
@@ -398,9 +398,38 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
 @media(max-width:760px){.hero{padding-top:12px}.top{flex-wrap:nowrap;margin-bottom:8px}.topr{gap:8px}.guideb span{display:none}.top a,.guideb{padding:8px 11px!important;font-size:13px}
  .hero p.lead{display:none}.studio{margin-top:10px;gap:12px}#stage.ph{aspect-ratio:4/3}.ph #ttlbox{right:10px!important;bottom:10px!important;left:10px!important}.ph #ttl{font-size:19px}#aitag{bottom:auto;top:54px!important;right:8px}
  #phtabs button{min-height:38px;padding:0 13px;font-size:13px}#phtabs #phsave{margin-left:0}.tabs button{padding:11px 12px;font-size:14px}.sec h2{font-size:26px}}
+/* review fixes, 20 Dec */
+.ph #facts{display:none!important}
+@media(min-width:981px){#stage.ph{aspect-ratio:auto;height:min(calc((100vw - 440px)*.6667),calc(100vh - 215px),720px);min-height:340px}
+ #qsum{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 2px 0}#stage:not(.ph)~#qsum{display:none}#qsum div{display:flex;gap:6px;align-items:baseline}#qsum b{color:var(--gold2);font:700 15px/1.2 inherit}#qsum span{color:#b9cbc1;font-size:12.5px}
+ .panel .cta{position:sticky;bottom:0;background:var(--ivory);margin:0 -18px -18px;padding:12px 18px 16px;border-radius:0 0 18px 18px;box-shadow:0 -10px 14px -12px #0004;z-index:2}:root[data-theme=dark] .panel .cta{background:#f4efe4}}
+#styles{grid-template-columns:repeat(3,minmax(0,1fr))!important}#styles button{flex-direction:column;align-items:stretch;text-align:center;gap:5px!important;padding:5px 5px 7px!important;min-height:0;font-size:12.5px;line-height:1.2}
+#styles img{width:100%;height:auto;aspect-ratio:3/2}#styles small{display:none}
+.rowline{display:flex;align-items:center;gap:12px}.rowline .lbl{margin:0;flex:none}.rowline select{flex:1;min-width:0}
+.panel{gap:13px}.grid3 span i{color:#7a5f1c}.tabs button{opacity:.78}
+.discmore{margin-top:10px}.discmore summary{cursor:pointer;font-weight:700;color:#e9e1cf;margin-bottom:6px}
+#stage.nogl.ph::after{display:none}#stage.nogl::after{content:"3D view is not supported on this device or browser. Photos, floor plans and the budget still work.";z-index:3;background:#0d1f19}
+@media(max-width:760px){#qsum{grid-template-columns:repeat(2,1fr)}#qsum div{padding:9px 8px}#qsum b{font-size:18px}#qsum span{font-size:12.5px}}
+/* room photo showcase in the walk, 20 Dec */
+#stage[data-v=walk] #ttlbox,#stage[data-v=walk] #revealbtn{display:none!important}
+#stage[data-v=walk]:not(.toolsopen) .bt{display:none}#stage[data-v=walk]:not(.toolsopen) #tourbar{bottom:14px}
+#stage.rvshow .tr,#stage.rvshow .bt,#stage.rvshow #mini,#stage.rvshow #joy,#stage.rvshow #jumpbtn,#stage.rvshow #hint,#stage.rvshow #cross,#stage.rvshow #labels,#stage.rvshow #toast,#stage.rvshow #vign{display:none!important}
+#stage.rvshow #tourbar{bottom:14px}
+#rvbg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(22px) brightness(.5)}
+#rvimg{width:109%;height:109%}
+#rv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,#000b);pointer-events:none}
+#rvcap{left:18px;right:18px;bottom:74px;top:auto;margin:0;background:none;border:0;padding:0;border-radius:0;z-index:1;color:#fff;text-shadow:0 2px 12px #000c}
+#rvcap b{display:block;font:700 clamp(24px,3vw,36px)/1.1 "Cormorant Garamond",serif}#rvcap span{display:block;font-size:13px;font-weight:500;color:#e9e1cf;margin-top:3px}
+#stage.imm #tourbar{left:8px;right:8px;transform:none;max-width:none;flex-wrap:wrap;justify-content:center}#stage.imm #goto{max-width:none;flex:1 1 200px;min-width:0}#stage.imm.rvshow #wstart{display:none}
+@media(min-width:761px){#tourbar{flex-wrap:nowrap;width:max-content;max-width:calc(100% - 28px)}#tourbar button{white-space:nowrap}#stage.rvshow #rvcap{bottom:82px}}
+#stage.imm #joy{bottom:calc(124px + env(safe-area-inset-bottom))}#stage.imm #jumpbtn{bottom:calc(144px + env(safe-area-inset-bottom))}#stage.imm #realph{bottom:calc(264px + env(safe-area-inset-bottom))}
+#stage.imm #rvcap{top:auto;left:16px;right:16px;bottom:calc(122px + env(safe-area-inset-bottom))}
+@media(max-aspect-ratio:1/1){#stage.imm #rvimg{width:100%;height:auto;aspect-ratio:3/2;top:40%}#stage.imm #rv::after{display:none}
+ #stage.imm #rvcap{bottom:auto;top:calc(40% + 33.4vw + 18px);text-align:center}#stage.imm #rvcap b{font-size:30px}}
 </style>
 </head>
 <body>
+<main>
 <section class="hero band"><div class="wrap">
  <div class="top"><a class="brand" id="brandlink" href="https://aviralinfratech.com/" target="_blank" rel="noopener" aria-label="Aviral Infratech, home page"><img src="img/aviral-mark.png" alt="" width="62" height="26"><span><b>AVIRAL</b><i>INFRATECH · EST. 2014</i></span></a><span class="topr"><button type="button" class="guideb" id="guidebtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Voice guide</span></button><a href="#contact">Talk to us</a></span></div>
  <h1>Plot-to-Home Simulator</h1>
@@ -410,7 +439,7 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
   <div class="stagecol">
   <div id="stage" class="ph">
    <img id="photo" alt="" decoding="async"><span id="aitag">AI-made illustrative photo</span>
-   <canvas id="gl" aria-label="3D model of the house. Drag to rotate, pinch or scroll to zoom."></canvas><div id="rv" aria-hidden="true"><img id="rvimg" alt="" decoding="async"><span id="rvcap"></span></div>
+   <canvas id="gl" aria-label="3D model of the house. Drag to rotate, pinch or scroll to zoom."></canvas><div id="rv"><img id="rvbg" alt="" aria-hidden="true"><img id="rvimg" alt="" decoding="async"><p id="rvcap"></p></div>
    <div id="labels"></div><div id="rvl" hidden><p id="rvltxt"></p><small id="rvlsub"></small><button type="button" id="rvskip">Skip ›</button></div>
    <div id="tip" hidden></div>
    <div id="ttlbox"><div id="ttl"></div><div id="facts"></div></div>
@@ -421,8 +450,8 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
    <div class="ov glass tr" id="tools">
     <button type="button" id="revealbtn" class="gold" title="Watch your home rise on your plot">✨ Stand on my plot</button><button type="button" id="morebtn" aria-expanded="false" title="More 3D tools">More</button><button type="button" id="cine" aria-pressed="true" title="Picture quality: Fast, HD or Ultra">✦ Quality: <b>HD</b></button><button type="button" id="spin" title="Auto-rotate">Rotate</button><button type="button" id="furn" title="Show furniture">Furniture</button><button type="button" id="snap" title="HD snapshot of the 3D model">Snapshot</button><button type="button" id="full" title="Full screen">Full screen</button>
    </div>
-   <div class="ov glass" id="tourbar" hidden><button type="button" id="prev" aria-label="Previous room">◀ Room</button><select id="goto" aria-label="Go to room"></select><button type="button" id="next" aria-label="Next room">Room ▶</button><button type="button" id="autotour" aria-pressed="false">▶ Auto tour</button><button type="button" id="rvtog" aria-pressed="true">✨ Real view</button></div>
-   <div id="walkui" hidden><div id="vign"></div><div id="fade"></div><button type="button" id="realph" hidden></button><button type="button" id="wstart"><b>▶ Start home tour</b><span>Arrow keys or W A S D to walk · Space to jump · Shift to run<br>Drag or click to look around · walk into the stairs to go up</span></button><button type="button" id="jumpbtn" aria-label="Jump">JUMP</button><button type="button" id="immx" aria-label="Leave the walk">✕</button><canvas id="mini" width="170" height="170" aria-label="Mini map showing where you are"></canvas><div id="toast" aria-live="polite"></div><div id="hint" hidden></div><div id="joy" aria-label="Walk joystick"><div id="knob"></div></div><div id="cross"></div></div>
+   <div class="ov glass" id="tourbar" hidden><button type="button" id="prev" aria-label="Previous room">◀ Room</button><select id="goto" aria-label="Go to room"></select><button type="button" id="next" aria-label="Next room">Room ▶</button><button type="button" id="autotour" aria-pressed="false">▶ Auto tour</button><button type="button" id="rvtog" aria-pressed="true" title="Show the HD photo of each room, or walk in 3D">Room photos</button></div>
+   <div id="walkui" hidden><div id="vign"></div><div id="fade"></div><button type="button" id="realph" aria-label="Open the HD photo of this room" hidden></button><button type="button" id="wstart"><b>▶ Start home tour</b><span>Arrow keys or W A S D to walk · Space to jump · Shift to run<br>Drag or click to look around · walk into the stairs to go up</span></button><button type="button" id="jumpbtn" aria-label="Jump">JUMP</button><button type="button" id="immx" aria-label="Leave the walk">✕</button><canvas id="mini" width="170" height="170" aria-label="Mini map showing where you are"></canvas><div id="toast" aria-live="polite"></div><div id="hint" hidden></div><div id="joy" aria-label="Walk joystick"><div id="knob"></div></div><div id="cross"></div></div>
    <div class="ov glass bt">
     <div class="seg" id="seasons" role="group" aria-label="Season" style="gap:4px"><button type="button" data-s="summer">Summer</button><button type="button" data-s="monsoon">Monsoon</button><button type="button" data-s="winter">Winter</button></div>
     <div class="seg" id="weather" role="group" aria-label="Lucknow weather" style="gap:4px"><button type="button" data-w="clear" title="Clear sky">Clear</button><button type="button" data-w="heat" title="Summer afternoon heat">Heat</button><button type="button" data-w="rain" title="Monsoon rain">Rain</button><button type="button" data-w="fog" title="Winter morning fog">Fog</button></div>
@@ -442,6 +471,7 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
    <div id="quizres" hidden></div>
    <div><span class="lbl">Plot size (sq ft)</span><div class="grid3" id="sizes"></div></div>
    <div><span class="lbl">Floors</span><div class="seg" id="floors"><button type="button" data-f="1">Ground only</button><button type="button" data-f="2">Ground + 1</button></div></div>
+   <div class="rowline"><label class="lbl" for="face">Road is on the</label><select id="face"><option value="0">North</option><option value="90">East</option><option value="180">South</option><option value="270">West</option></select></div>
    <div><span class="lbl">Bedrooms (BHK)</span><div class="seg bhkseg" id="bhk" role="group" aria-label="Bedrooms"></div><p class="bhknote" id="bhknote"></p></div>
    <div><span class="lbl">Look</span><div id="styles"></div></div>
    <details class="more" id="moreopt"><summary>More options <span id="moresum"></span></summary>
@@ -449,7 +479,6 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
      <div><label class="lbl" for="pw">Width, road side (ft)</label><input id="pw" type="number" min="15" max="80" inputmode="numeric"></div>
      <div><label class="lbl" for="pd">Depth (ft)</label><input id="pd" type="number" min="25" max="125" inputmode="numeric"></div>
     </div>
-    <div><label class="lbl" for="face">Road is on the</label><select id="face"><option value="0">North</option><option value="90">East</option><option value="180">South</option><option value="270">West</option></select></div>
     <div class="togs"><label class="tog"><input type="checkbox" id="vastu"> Best-Vastu plan</label><label class="tog"><input type="checkbox" id="mir"> Mirror plan</label></div>
    </details>
    <button type="button" class="quizcta" id="quizbtn"><b>Not sure? Take the 20-second quiz</b><span>5 questions about your family</span></button>
@@ -514,13 +543,15 @@ html{scroll-behavior:smooth}#plansec,#suncard,#budget,#vcard{scroll-margin-top:1
  </div>
 </div></section>
 
+</main>
 <footer class="band sec" id="contact"><div class="wrap">
  <div><h2>Talk about your plot</h2>
   <p>Want to discuss a plot or a home idea like these? Reach Aviral Infratech.</p>
   <div class="num">Call 63927 71476</div><div class="num">WhatsApp 70806 66665</div>
   <p><a href="tel:+916392771476">Call now</a> &nbsp; <a id="wa2" href="https://wa.me/917080666665">Open WhatsApp</a></p></div>
  <div class="disc"><h3 style="color:#fff;font-size:18px;margin-bottom:8px">Please read</h3>
-  These are computer-made illustrative concepts to help you imagine a home. They are not Aviral Infratech project layouts, not sanctioned building plans and not an offer. Room sizes, margins, floor counts and looks change with your plot, your road width and your development authority's bye-laws. A licensed architect must prepare and get approval for any real drawing. Vastu notes are general traditional guidance, not a guarantee. The house photos are AI-made pictures for inspiration only; a real home on your plot will look different. *Approx budgets are rough December 2026 Lucknow market rates for turnkey building (material and labour): Standard about ₹1,800 to ₹2,300, Premium (like the photos, the default) about ₹2,600 to ₹3,400 and Luxury about ₹3,600 to ₹4,600 per sq ft of covered area; the stage split is a typical share, not a contractor bill; EMI is simple maths for comparison, not a loan offer; interiors about ₹1,200 to ₹1,800 per sq ft for living rooms, ₹1,300 to ₹1,900 for bedrooms and ₹2,200 to ₹3,200 for modular kitchens. They are not a quote and leave out land, approvals, GST, furniture, appliances and ACs. Get a written quote from a contractor before you budget.</div>
+  These are computer-made illustrative concepts to help you imagine a home. They are not Aviral Infratech project layouts, not sanctioned building plans and not an offer. Budgets are rough estimates, not a quote.
+  <details class="discmore"><summary>Read the full note</summary>Room sizes, margins, floor counts and looks change with your plot, your road width and your development authority's bye-laws. A licensed architect must prepare and get approval for any real drawing. Vastu notes are general traditional guidance, not a guarantee. The house photos are AI-made pictures for inspiration only; a real home on your plot will look different. *Approx budgets are rough December 2026 Lucknow market rates for turnkey building (material and labour): Standard about ₹1,800 to ₹2,300, Premium (like the photos, the default) about ₹2,600 to ₹3,400 and Luxury about ₹3,600 to ₹4,600 per sq ft of covered area; the stage split is a typical share, not a contractor bill; EMI is simple maths for comparison, not a loan offer; interiors about ₹1,200 to ₹1,800 per sq ft for living rooms, ₹1,300 to ₹1,900 for bedrooms and ₹2,200 to ₹3,200 for modular kitchens. They are not a quote and leave out land, approvals, GST, furniture, appliances and ACs. Get a written quote from a contractor before you budget.</details></div>
 </div>
  <div class="fbrand"><img src="img/aviral-mark.png" alt="" width="72" height="30"><b>AVIRAL</b><span>Aviral Infratech Pvt Ltd · Est. 2014 · Lucknow · <a href="https://aviralinfratech.com">aviralinfratech.com</a></span></div>
 </div></footer>

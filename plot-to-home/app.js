@@ -156,7 +156,7 @@ function syncControls() {
  document.querySelectorAll('#seasons button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === st.season)); document.querySelectorAll('#weather button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === (st.weather || 'clear')));
  $('stage').classList.toggle('ph', st.view === 'photo'); $('stage').classList.toggle('walk', st.view === 'walk'); immMode();
  $('floorsel').hidden = !(st.view === 'inside' || st.view === 'top') || st.floors < 2;
- $('tourbar').hidden = st.view !== 'walk'; $('walkui').hidden = st.view !== 'walk';
+ $('stage').dataset.v = st.view; $('tourbar').hidden = st.view !== 'walk'; $('walkui').hidden = st.view !== 'walk';
  $('pw').value = st.w; $('pd').value = st.d; $('face').value = st.face; $('vastu').checked = st.vastu; $('mir').checked = st.mir;
  $('furn').setAttribute('aria-pressed', st.furn); $('spin').setAttribute('aria-pressed', st.spin);
  $('time').value = st.hours;
@@ -376,8 +376,8 @@ for (const id of ['pw', 'pd']) on(id, 'change', () => { const w = +$('pw').value
 on('face', 'change', () => { st.face = +$('face').value; render(); setSun(); });
 on('vastu', 'change', () => { st.vastu = $('vastu').checked; render(); });
 on('mir', 'change', () => { st.mir = $('mir').checked; render(); });
-on('views', 'click', e => { const b = e.target.closest('button'); if (!b || (!view && b.dataset.v !== 'photo')) return; if (view && view._rv) { view.revealEnd(true); revealOff(); } if (b.dataset.v !== st.view) { const S = $('stage'); S.classList.add('vx'); setTimeout(() => S.classList.remove('vx'), 140); } st.view = b.dataset.v;
- if (st.view !== 'walk') stopTour(); if (st.view === 'photo') { view && view.view === 'walk' && view.setView('ext'); } else if (st.view === 'walk') { view.gateForce = null; view.setView('walk'); setTimeout(() => realView(rvRoom), 60); if (!walkStarted) { $('wstart').hidden = false; walkStarted = true; } else { view.canvas.focus({ preventScroll: true }); showHint(); } } else view.setView(st.view);
+on('views', 'click', e => { const b = e.target.closest('button'); if (!b) return; if (!view && b.dataset.v !== 'photo') { const l = $('loading'); l.textContent = '3D view is not supported on this device or browser. Photos, floor plans and the budget still work.'; l.hidden = false; clearTimeout(l._t); l._t = setTimeout(() => { l.hidden = true; }, 4000); return; } if (view && view._rv) { view.revealEnd(true); revealOff(); } if (b.dataset.v !== st.view) { const S = $('stage'); S.classList.add('vx'); setTimeout(() => S.classList.remove('vx'), 140); } st.view = b.dataset.v;
+ if (st.view !== 'walk') stopTour(); if (st.view === 'photo') { view && view.view === 'walk' && view.setView('ext'); } else if (!view) { /* no WebGL: the stage shows a note */ } else if (st.view === 'walk') { view.gateForce = null; view.setView('walk'); setTimeout(() => realView(rvRoom), 60); if (!walkStarted) { $('wstart').hidden = false; walkStarted = true; } else { view.canvas.focus({ preventScroll: true }); showHint(); } } else view.setView(st.view);
  if (st.view === 'ext' && !(() => { try { return localStorage.getItem('p2hRev'); } catch (e) { return 1; } })() && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => revealRun(true), 350);
  syncControls(); drawLabels(); });
 on('floorsel', 'click', e => { const b = e.target.closest('button'); if (!b || !view) return; st.floor = b.dataset.f; view.setFloor(st.floor); syncControls(); });
@@ -414,14 +414,14 @@ const RVN = { living: 'living room', kitchen: 'kitchen', bed: 'bedroom' };
 function realView(o) { rvRoom = o || null; const rv = $('rv'); if (!rv || !view) return;
  const sh = !o ? null : o.t === 'living' || o.t === 'lounge' ? 'living' : o.t === 'kitchen' ? 'kitchen' : o.t === 'mbed' || o.t === 'bed' ? 'bed' : null, pk = P.photoKey(st.w, st.d);
  const src = rvOn && st.view === 'walk' && sh && has(st.style, pk, sh) ? img(st.style, pk, 0, sh) : null;
- if (src) { const im = $('rvimg'); if (!im.src.endsWith(src)) { rv.classList.remove('on'); const n = new Image(); n.onload = () => { im.src = src; if (rvRoom === o) rv.classList.add('on'); }; n.src = src; } else rv.classList.add('on');
+ if (src) { const im = $('rvimg'); if (!im.src.endsWith(src)) { rv.classList.remove('on'); const n = new Image(); n.onload = () => { im.src = src; $('rvbg').src = src.replace('img/', 'img/t-'); if (rvRoom === o) rv.classList.add('on'); }; n.src = src; } else rv.classList.add('on');
   rvYaw0 = view.pl ? view.pl.yaw : 0; rvPit0 = view.pl ? view.pl.pitch : 0; rvX = rvY = 0;
-  $('rvcap').textContent = `Real view · ${sty.name} ${RVN[sh]}${o.w ? ` · ${Math.round(o.w)} × ${Math.round(o.d)} ft` : ''} · AI-made photo`; $('realph').hidden = true; }
+  $('rvcap').innerHTML = `<b>${esc(o.name || P.label(o, sty, st.floors))}</b><span>${o.w ? `${Math.round(o.w)} × ${Math.round(o.d)} ft · ` : ''}${esc(sty.name)} · AI-made photo</span>`; $('realph').hidden = true; }
  else rv.classList.remove('on');
- $('walkui').classList.toggle('rvon', !!src); }
+ $('walkui').classList.toggle('rvon', !!src); $('stage').classList.toggle('rvshow', !!src); }
 function rvPan() { const rv = $('rv'); if (!rv || !rv.classList.contains('on') || !view || !view.pl) return; const S = $('stage'), w = S.clientWidth, h = S.clientHeight;
  let dy = view.pl.yaw - rvYaw0; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); const dp = view.pl.pitch - rvPit0, cl = (v, m) => Math.max(-m, Math.min(m, v));
- const tx = cl(dy * w * .55, w * .15), ty = cl(dp * h * .5, h * .15); rvX += (tx - rvX) * .35; rvY += (ty - rvY) * .35;
+ const pm = w < h ? 0 : .045, tx = cl(dy * w * .3, w * pm), ty = cl(dp * h * .3, h * pm); rvX += (tx - rvX) * .35; rvY += (ty - rvY) * .35;
  $('rvimg').style.transform = `translate(calc(-50% + ${rvX.toFixed(1)}px), calc(-50% + ${rvY.toFixed(1)}px))`; if (Math.abs(tx - rvX) > .5 || Math.abs(ty - rvY) > .5) view.dirty = true; }
 /* in the walk: open the AI HD photo of the room you are standing in */
 let realShot = null;
