@@ -111,6 +111,7 @@
 ./img/t-wood-25x40-kitchen.jpg
 ./img/t-wood-25x40-living.jpg
 ./img/t-wood-30x40-bed.jpg
+./img/t-wood-30x40-dining.jpg
 ./img/t-wood-30x40-g.jpg
 ./img/t-wood-30x40-g1.jpg
 ./img/t-wood-30x40-kitchen.jpg
@@ -171,6 +172,7 @@
 ./img/wood-25x40-kitchen.jpg
 ./img/wood-25x40-living.jpg
 ./img/wood-30x40-bed.jpg
+./img/wood-30x40-dining.jpg
 ./img/wood-30x40-g.jpg
 ./img/wood-30x40-g1.jpg
 ./img/wood-30x40-kitchen.jpg

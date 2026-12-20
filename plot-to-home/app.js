@@ -410,9 +410,11 @@ function drawMini() { const c = $('mini'); if (!view || !view.pl || st.view !== 
 /* Real view (walk): show the room's HD photo and pan inside it as you turn */
 let rvOn = (() => { try { return localStorage.getItem('p2hRV') !== '0'; } catch (e) { return true; } })(), rvRoom = null, rvYaw0 = 0, rvPit0 = 0, rvX = 0, rvY = 0;
 $('rvtog').setAttribute('aria-pressed', rvOn);
-const RVN = { living: 'living room', kitchen: 'kitchen', bed: 'bedroom' };
+const RVN = { living: 'living room', kitchen: 'kitchen', bed: 'bedroom', dining: 'dining area', bath: 'bathroom', pooja: 'pooja room', study: 'study' };
+const SHOT = { living: 'living', lounge: 'living', kitchen: 'kitchen', mbed: 'bed', bed: 'bed', dining: 'dining', toilet: 'bath', bath: 'bath', pooja: 'pooja', study: 'study' };
+function shotOf(o) { return o ? SHOT[o.t] || null : null; }
 function realView(o) { rvRoom = o || null; const rv = $('rv'); if (!rv || !view) return;
- const sh = !o ? null : o.t === 'living' || o.t === 'lounge' ? 'living' : o.t === 'kitchen' ? 'kitchen' : o.t === 'mbed' || o.t === 'bed' ? 'bed' : null, pk = P.photoKey(st.w, st.d);
+ const sh = shotOf(o), pk = P.photoKey(st.w, st.d);
  const src = rvOn && st.view === 'walk' && sh && has(st.style, pk, sh) ? img(st.style, pk, 0, sh) : null;
  if (src) { const im = $('rvimg'); if (!im.src.endsWith(src)) { rv.classList.remove('on'); const n = new Image(); n.onload = () => { im.src = src; $('rvbg').src = src.replace('img/', 'img/t-'); if (rvRoom === o) rv.classList.add('on'); }; n.src = src; } else rv.classList.add('on');
   rvYaw0 = view.pl ? view.pl.yaw : 0; rvPit0 = view.pl ? view.pl.pitch : 0; rvX = rvY = 0;
@@ -425,8 +427,8 @@ function rvPan() { const rv = $('rv'); if (!rv || !rv.classList.contains('on') |
  $('rvimg').style.transform = `translate(calc(-50% + ${rvX.toFixed(1)}px), calc(-50% + ${rvY.toFixed(1)}px))`; if (Math.abs(tx - rvX) > .5 || Math.abs(ty - rvY) > .5) view.dirty = true; }
 /* in the walk: open the AI HD photo of the room you are standing in */
 let realShot = null;
-function realBtn(o) { const b = $('realph'); const sh = !o ? null : o.t === 'living' || o.t === 'lounge' ? 'living' : o.t === 'kitchen' ? 'kitchen' : o.t === 'mbed' || o.t === 'bed' ? 'bed' : null;
- const pk = P.photoKey(st.w, st.d); realShot = sh && has(st.style, pk, sh) ? img(st.style, pk, 0, sh) : null; if (o && o.t === 'street') realShot = img(st.style, pk, 0, 'out'); b.hidden = !realShot; if (realShot) b.textContent = o && o.t === 'street' ? '📷 See the house as an HD photo' : `📷 See this ${sh === 'bed' ? 'bedroom' : sh === 'living' ? 'living room' : 'kitchen'} as an HD photo`; }
+function realBtn(o) { const b = $('realph'); const sh = shotOf(o);
+ const pk = P.photoKey(st.w, st.d); realShot = sh && has(st.style, pk, sh) ? img(st.style, pk, 0, sh) : null; if (o && o.t === 'street') realShot = img(st.style, pk, 0, 'out'); b.hidden = !realShot; if (realShot) b.textContent = o && o.t === 'street' ? '📷 See the house as an HD photo' : `📷 See this ${RVN[sh]} as an HD photo`; }
 const gateClick = () => { if (!view) return; view.gateForce = !((view.gateT || 0) > .5); view.dirty = true; };
 
 on('rvtog', 'click', () => { rvOn = !rvOn; try { localStorage.setItem('p2hRV', rvOn ? '1' : '0'); } catch (e) {} $('rvtog').setAttribute('aria-pressed', rvOn); if (!rvOn) realBtn(rvRoom); realView(rvRoom); });
