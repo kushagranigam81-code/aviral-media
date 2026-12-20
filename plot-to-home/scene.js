@@ -177,9 +177,51 @@ function wallsFor(list, W, bd) {
   const e = [['z', r.y, r.x, r.x + r.w], ['z', r.y + r.d, r.x, r.x + r.w], ['x', r.x, r.y, r.y + r.d], ['x', r.x + r.w, r.y, r.y + r.d]];
   for (const [o, c, a, b] of e) {
    push(o, c, a, b);
-   const perim = (o === 'x' && (c < .01 || c > W - .01)) || (o === 'z' && (c < .01 || c > bd - .01));
-   if (!perim && b - a > 5.5 && r.t !== 'stairs') { const m = (a + b) / 2; (doors[key(o, c)] = doors[key(o, c)] || []).push([m - 1.6, m + 1.6]); }
   }
+ }
+ // doors, placed the way an architect would: halls (living, dining, lounge) are the circulation; every other room gets one door from a hall;
+ // a toilet opens to a bedroom or a lobby; the staircase opens only to a hall (to another room only if no hall touches it); every room stays reachable.
+ {
+  const HALL = { living: 1, dining: 1, lounge: 1 }, DEAD = { toilet: 1, stairs: 1 };
+  const RANK = { living: 0, lounge: 1, dining: 2, study: 3, kitchen: 4, util: 5, pooja: 6, bed: 7, mbed: 8, toilet: 9, stairs: 10 };
+  const HALLS = ['living', 'lounge', 'dining'];
+  const PREF = { toilet: ['mbed', 'bed', 'lounge', 'dining', 'util', 'living', 'study', 'kitchen', 'pooja'], kitchen: ['dining', 'living', 'lounge'], util: ['kitchen', 'lounge', 'dining', 'living'], stairs: ['living', 'lounge', 'dining', 'study', 'kitchen', 'util', 'pooja', 'bed', 'mbed'] };
+  const share = (r, q) => { // the wall two rooms share, if it is long enough for a door; c is r's own edge
+   const T = [['x', r.x + r.w, q.x, r.y, r.y + r.d, q.y, q.y + q.d], ['x', r.x, q.x + q.w, r.y, r.y + r.d, q.y, q.y + q.d], ['z', r.y + r.d, q.y, r.x, r.x + r.w, q.x, q.x + q.w], ['z', r.y, q.y + q.d, r.x, r.x + r.w, q.x, q.x + q.w]];
+   for (const [o, c1, c2, a0, a1, b0, b1] of T) { if (Math.abs(c1 - c2) > .03) continue; const s0 = Math.max(a0, b0), s1 = Math.min(a1, b1); if (s1 - s0 >= 3) return { o, c: c1, s0, s1 }; }
+   return null; };
+  const adj = []; // walls between two enclosed rooms
+  for (let i = 0; i < enclosed.length; i++) for (let j = i + 1; j < enclosed.length; j++) { const e = share(enclosed[i], enclosed[j]); if (e) adj.push(Object.assign(e, { a: enclosed[i], b: enclosed[j], on: false })); }
+  const of = r => adj.filter(e => e.a === r || e.b === r), other = (e, r) => e.a === r ? e.b : e.a;
+  const nBed = enclosed.filter(r => r.t === 'bed' || r.t === 'mbed').length, nWc = enclosed.filter(r => r.t === 'toilet').length;
+  if (nWc < nBed) PREF.toilet = ['lounge', 'dining', 'mbed', 'bed', 'util', 'living', 'study', 'kitchen', 'pooja']; // fewer toilets than bedrooms: the ones a hall can reach are common toilets
+  const pick = (r, order, ok) => { let best = null, bi = 99, bl = 0; for (const e of of(r)) { const q = other(e, r), k = order.indexOf(q.t); if (k < 0 || (ok && !ok(e, q))) continue; const len = e.s1 - e.s0; if (k < bi || (k === bi && len > bl)) { best = e; bi = k; bl = len; } } return best; };
+  for (const e of adj) if (HALL[e.a.t] && HALL[e.b.t]) e.on = true;
+  for (const r of enclosed) {
+   if (HALL[r.t]) continue;
+   const e = r.t === 'stairs' ? (pick(r, HALLS, x => x.o === 'z' && Math.abs(x.c - r.y) < .03) || pick(r, PREF.stairs)) // the foot of the flight first
+    : pick(r, PREF[r.t] || HALLS);
+   if (e) e.on = true;
+  }
+  const start = enclosed.find(r => r.t === 'living') || enclosed.find(r => HALL[r.t]) || enclosed.slice().sort((p, q) => q.w * q.d - p.w * p.d)[0];
+  for (let guard = 0; start && guard < 40; guard++) { // connect whatever is still cut off, through the most public neighbour
+   const seen = new Set([start]), todo = [start];
+   while (todo.length) { const r = todo.pop(); if (DEAD[r.t] && r !== start) continue; for (const e of of(r)) if (e.on) { const q = other(e, r); if (!seen.has(q)) { seen.add(q); todo.push(q); } } }
+   let best = null, bk = 1e9;
+   for (const e of adj) { if (e.on) continue; const ia = seen.has(e.a), ib = seen.has(e.b); if (ia === ib) continue; const inn = ia ? e.a : e.b, out = ia ? e.b : e.a; if (DEAD[inn.t]) continue;
+    const k = RANK[inn.t] * 20 + (RANK[out.t] || 0) - Math.min(9, e.s1 - e.s0) * .1; if (k < bk) { bk = k; best = e; } }
+   if (!best) break; best.on = true;
+  }
+  const put = (o, c, s0, s1) => { const m = (s0 + s1) / 2, h = Math.min(1.6, (s1 - s0 - .5) / 2); (doors[key(o, c)] = doors[key(o, c)] || []).push([m - h, m + h]); };
+  for (const e of adj) if (e.on) put(e.o, e.c, e.s0, e.s1);
+  // doors to the outside: one main door from the entry porch (or the parking side) into a hall; one balcony or terrace door per room that has one
+  const opens = list.filter(o => P.OPEN[o.t] || o.t === 'porch'), ext = [];
+  for (const r of enclosed) for (const q of opens) { const e = share(r, q); if (e) ext.push(Object.assign(e, { a: r, b: q })); }
+  const byHall = (p, q) => (RANK[p.a.t] - RANK[q.a.t]) || ((q.s1 - q.s0) - (p.s1 - p.s0));
+  const main = ext.filter(e => e.b.t === 'porch' && HALL[e.a.t]).sort(byHall)[0] || ext.filter(e => (e.b.t === 'park' || e.b.t === 'porch') && !DEAD[e.a.t]).sort(byHall)[0];
+  if (main) put(main.o, main.c, main.s0, main.s1);
+  const OUT = { living: 1, dining: 1, lounge: 1, bed: 1, mbed: 1, study: 1, kitchen: 1, util: 1 }, got = new Set();
+  for (const e of ext) if ((e.b.t === 'balc' || e.b.t === 'terr') && OUT[e.a.t] && !got.has(e.a) && e !== main) { put(e.o, e.c, e.s0, e.s1); got.add(e.a); }
  }
  // party walls along both sides for every room except balcony/terrace
  for (const r of list) {

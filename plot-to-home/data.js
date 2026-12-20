@@ -5,40 +5,43 @@ const FM = 3.3; // front open margin in ft (about 1 m, UP Building Bye-laws 2025
 
 /* Slicing trees in feet. 'h' splits along depth (front to back), 'v' splits along width (left to right). */
 const H = (...a) => ({ d: 'h', a }), V = (...a) => ({ d: 'v', a });
+/* Every plan has a circulation spine, the way an architect draws it: entry porch -> living -> dining (the central hall) -> a family lounge/passage in deeper homes.
+   Each bedroom, the kitchen and the common toilet open off that spine; the staircase starts from the living or lounge; attached toilets sit beside their bedroom.
+   The staircase rectangle is the same on both floors. scene.js wallsFor() places the doors from these adjacencies. */
 const T = {
 600: { w: 20, d: 30,
- G: H([10, V([7, 'park'], [13, 'living'])], [16.7, V([13, H([7.7, 'kitchen'], [9, 'mbed'])], [7, H([10, 'stairs'], [6.7, 'toilet'])])]),
- F: H([10, V([7, 'balc'], [13, 'bed'])], [16.7, V([13, H([7.7, 'lounge'], [9, 'terr'])], [7, H([10, 'stairs'], [6.7, 'toilet'])])]) },
+ G: H([10, V([8, 'park'], [12, 'living'])], [16.7, V([13, H([7.7, V([7.5, 'kitchen'], [5.5, 'dining'])], [9, 'mbed'])], [7, H([10, 'stairs'], [6.7, 'toilet'])])]),
+ F: H([10, V([8, 'balc'], [12, 'bed'])], [16.7, V([13, H([7.7, 'lounge'], [9, V([9, 'terr'], [4, 'util'])])], [7, H([10, 'stairs'], [6.7, 'toilet'])])]) },
 800: { w: 20, d: 40,
- G: H([16, V([9.5, 'park'], [10.5, H([5, 'porch'], [11, 'living'])])], [20.7, V([12.5, H([8, 'kitchen'], [12.7, 'mbed'])], [7.5, H([10.5, 'stairs'], [3.7, 'pooja'], [6.5, 'toilet'])])]),
- F: H([16, H([4, 'balc'], [12, V([12.5, 'bed'], [7.5, 'toilet'])])], [20.7, V([12.5, H([8, 'lounge'], [12.7, 'bed'])], [7.5, H([10.5, 'stairs'], [10.2, 'util'])])]) },
+ G: H([16, V([8, 'park'], [12, H([5, V([4, 'pooja'], [8, 'porch'])], [11, 'living'])])], [20.7, V([12.5, H([8, V([7, 'kitchen'], [5.5, 'dining'])], [12.7, 'mbed'])], [7.5, H([10.5, 'stairs'], [5.7, 'toilet'], [4.5, 'util'])])]),
+ F: H([16, H([4, 'balc'], [12, V([12.5, 'bed'], [7.5, 'toilet'])])], [20.7, V([12.5, H([8, 'lounge'], [12.7, 'bed'])], [7.5, H([10.5, 'stairs'], [5.7, 'toilet'], [4.5, 'util'])])]) },
 1000: { w: 25, d: 40,
- G: H([16, V([10, 'park'], [15, H([5, 'porch'], [11, 'living'])])], [20.7, V([13, H([9, 'dining'], [11.7, 'mbed'])], [12, H([9, 'kitchen'], [11.7, V([7, 'stairs'], [5, H([6.5, 'toilet'], [5.2, 'pooja'])])])])]),
- F: H([16, H([4, 'balc'], [12, V([15, 'bed'], [10, H([6.5, 'toilet'], [5.5, 'util'])])])], [20.7, V([13, H([9, 'lounge'], [11.7, 'bed'])], [12, H([9, 'terr'], [11.7, V([7, 'stairs'], [5, 'toilet'])])])]) },
+ G: H([16, V([10, 'park'], [15, H([5, V([4, 'pooja'], [11, 'porch'])], [11, 'living'])])], [9, V([9, 'kitchen'], [16, 'dining'])], [11.7, V([13, 'mbed'], [5, 'toilet'], [7, 'stairs'])]),
+ F: H([4, 'balc'], [12, V([15, 'bed'], [10, 'study'])], [9, 'lounge'], [11.7, V([13, 'bed'], [5, 'toilet'], [7, 'stairs'])]) },
 1200: { w: 30, d: 40,
- G: H([16, V([11, 'park'], [19, H([5, 'porch'], [11, 'living'])])], [9.5, V([9, 'dining'], [4, 'pooja'], [9, 'kitchen'], [8, 'stairs'])], [11.2, V([13, 'mbed'], [5.5, 'toilet'], [11.5, 'bed'])]),
- F: H([16, H([4, 'balc'], [12, V([14.5, 'bed'], [6, 'toilet'], [9.5, 'study'])])], [9.5, V([22, 'lounge'], [8, 'stairs'])], [11.2, V([13, 'bed'], [5.5, 'toilet'], [11.5, 'terr'])]) },
+ G: H([16, V([11, 'park'], [19, H([5, V([4, 'pooja'], [15, 'porch'])], [11, 'living'])])], [9.5, V([9, 'kitchen'], [13, 'dining'], [8, 'stairs'])], [11.2, V([13, 'mbed'], [5, 'toilet'], [12, 'bed'])]),
+ F: H([16, H([4, 'balc'], [12, V([12, 'bed'], [5, 'toilet'], [13, 'study'])])], [9.5, V([22, 'lounge'], [8, 'stairs'])], [11.2, V([13, 'bed'], [5, 'toilet'], [12, 'terr'])]) },
 1400: { w: 35, d: 40,
- G: H([16, V([11, 'park'], [24, H([5, 'porch'], [11, 'living'])])], [9.5, V([11, 'dining'], [4, 'pooja'], [10, 'kitchen'], [10, 'stairs'])], [11.2, V([13, 'mbed'], [5.5, 'toilet'], [11, 'bed'], [5.5, 'toilet'])]),
- F: H([16, H([4, 'balc'], [12, V([14, 'bed'], [6, 'toilet'], [15, 'bed'])])], [9.5, V([15, 'lounge'], [10, 'study'], [10, 'stairs'])], [11.2, V([11, 'study'], [5.5, 'toilet'], [18.5, 'terr'])]) },
+ G: H([16, V([11, 'park'], [24, H([5, V([4, 'pooja'], [20, 'porch'])], [11, 'living'])])], [9.5, V([9, 'kitchen'], [15, 'dining'], [11, 'stairs'])], [11.2, V([13, 'mbed'], [5.5, 'toilet'], [11, 'bed'], [5.5, 'toilet'])]),
+ F: H([16, H([4, 'balc'], [12, V([14, 'bed'], [6, 'toilet'], [15, 'bed'])])], [9.5, V([24, 'lounge'], [11, 'stairs'])], [11.2, V([13, 'study'], [5.5, 'toilet'], [16.5, 'terr'])]) },
 1600: { w: 40, d: 40,
- G: H([16, V([12, 'park'], [28, H([5, 'porch'], [11, V([17, 'living'], [11, 'bed'])])])], [9.5, V([12, 'dining'], [4, 'pooja'], [11, 'kitchen'], [9, 'stairs'], [4, 'util'])], [11.2, V([14, 'mbed'], [6, 'toilet'], [13, 'bed'], [7, 'toilet'])]),
- F: H([16, H([4, 'balc'], [12, V([16, 'bed'], [6, 'toilet'], [18, 'study'])])], [9.5, V([18, 'lounge'], [9, 'study'], [9, 'stairs'], [4, 'util'])], [11.2, V([14, 'bed'], [6, 'toilet'], [20, 'terr'])]) },
+ G: H([16, V([12, 'park'], [28, H([5, V([24, 'porch'], [4, 'pooja'])], [11, V([11, 'bed'], [17, 'living'])])])], [9.5, V([10, 'kitchen'], [17, 'dining'], [9, 'stairs'], [4, 'toilet'])], [11.2, V([14, 'mbed'], [6, 'toilet'], [13, 'bed'], [7, 'toilet'])]),
+ F: H([16, H([4, 'balc'], [12, V([16, 'bed'], [6, 'toilet'], [18, 'study'])])], [9.5, V([27, 'lounge'], [9, 'stairs'], [4, 'toilet'])], [11.2, V([14, 'bed'], [6, 'toilet'], [20, 'terr'])]) },
 2000: { w: 40, d: 50,
- G: H([16, V([12, 'park'], [28, H([5, 'porch'], [11, V([17, 'living'], [11, 'bed'])])])], [12.7, V([13, 'dining'], [5, 'pooja'], [12, 'kitchen'], [10, 'stairs'])], [18, V([15, 'mbed'], [6, 'toilet'], [13, 'bed'], [6, 'toilet'])]),
+ G: H([16, V([12, 'park'], [28, H([5, V([24, 'porch'], [4, 'pooja'])], [11, V([11, 'bed'], [17, 'living'])])])], [12.7, V([11, 'kitchen'], [19, 'dining'], [10, 'stairs'])], [18, V([15, 'mbed'], [6, 'toilet'], [13, 'bed'], [6, 'toilet'])]),
  F: H([16, H([4, 'balc'], [12, V([16, 'bed'], [6, 'toilet'], [18, 'study'])])], [12.7, V([30, 'lounge'], [10, 'stairs'])], [18, V([15, 'bed'], [6, 'toilet'], [19, 'terr'])]) },
 2400: { w: 40, d: 60,
- G: H([16, V([12, 'park'], [28, H([5, 'porch'], [11, V([17, 'living'], [11, 'bed'])])])], [12.7, V([13, 'dining'], [5, 'pooja'], [12, 'kitchen'], [10, 'stairs'])], [14, V([15, 'mbed'], [6, 'toilet'], [13, 'bed'], [6, 'toilet'])], [14, V([16, 'lounge'], [14, 'bed'], [6, 'toilet'], [4, 'util'])]),
+ G: H([16, V([12, 'park'], [28, H([5, V([24, 'porch'], [4, 'pooja'])], [11, V([11, 'bed'], [17, 'living'])])])], [12.7, V([11, 'kitchen'], [19, 'dining'], [10, 'stairs'])], [28, V([15, H([14, 'bed'], [14, 'mbed'])], [10, H([18, 'lounge'], [5, 'toilet'], [5, 'toilet'])], [15, H([14, V([10, 'bed'], [5, 'toilet'])], [14, 'study'])])]),
  F: H([16, H([4, 'balc'], [12, V([16, 'bed'], [6, 'toilet'], [18, 'study'])])], [12.7, V([30, 'lounge'], [10, 'stairs'])], [14, V([15, 'bed'], [6, 'toilet'], [19, 'bed'])], [14, V([34, 'terr'], [6, 'toilet'])]) },
 3000: { w: 50, d: 60,
- G: H([16, V([12, 'park'], [12, 'park'], [26, H([5, 'porch'], [11, V([16, 'living'], [10, 'bed'])])])], [12.7, V([16, 'dining'], [5, 'pooja'], [13, 'kitchen'], [6, 'util'], [10, 'stairs'])], [14, V([16, 'mbed'], [7, 'toilet'], [14, 'bed'], [6, 'toilet'], [7, 'study'])], [14, V([20, 'lounge'], [16, 'bed'], [7, 'toilet'], [7, 'util'])]),
- F: H([16, H([4, 'balc'], [12, V([18, 'bed'], [7, 'toilet'], [25, 'lounge'])])], [12.7, V([20, 'study'], [20, 'lounge'], [10, 'stairs'])], [14, V([16, 'bed'], [7, 'toilet'], [27, 'terr'])], [14, V([16, 'bed'], [7, 'toilet'], [27, 'terr'])]) },
+ G: H([16, V([12, 'park'], [12, 'park'], [26, H([5, V([22, 'porch'], [4, 'pooja'])], [11, V([10, 'bed'], [16, 'living'])])])], [12.7, V([6, 'util'], [13, 'kitchen'], [21, 'dining'], [10, 'stairs'])], [28, V([17, H([14, 'bed'], [14, 'mbed'])], [12, H([18, 'lounge'], [5, 'toilet'], [5, 'toilet'])], [21, H([14, V([15, 'bed'], [6, 'toilet'])], [14, 'study'])])]),
+ F: H([16, H([4, 'balc'], [12, V([18, 'bed'], [7, 'toilet'], [25, 'study'])])], [12.7, V([14, 'study'], [26, 'lounge'], [10, 'stairs'])], [28, V([17, H([14, 'bed'], [14, 'bed'])], [12, H([18, 'lounge'], [5, 'toilet'], [5, 'toilet'])], [21, 'terr'])]) },
 4000: { w: 50, d: 80,
- G: H([16, V([12, 'park'], [12, 'park'], [26, H([5, 'porch'], [11, V([16, 'living'], [10, 'bed'])])])], [12.7, V([16, 'dining'], [5, 'pooja'], [13, 'kitchen'], [6, 'util'], [10, 'stairs'])], [16, V([16, 'mbed'], [7, 'toilet'], [14, 'bed'], [6, 'toilet'], [7, 'study'])], [16, V([20, 'lounge'], [16, 'bed'], [7, 'toilet'], [7, 'util'])], [16, V([18, 'bed'], [7, 'toilet'], [25, 'study'])]),
- F: H([16, H([4, 'balc'], [12, V([18, 'bed'], [7, 'toilet'], [25, 'lounge'])])], [12.7, V([20, 'study'], [20, 'lounge'], [10, 'stairs'])], [16, V([16, 'bed'], [7, 'toilet'], [27, 'lounge'])], [16, V([16, 'bed'], [7, 'toilet'], [27, 'terr'])], [16, V([50, 'terr'])]) },
+ G: H([16, V([12, 'park'], [12, 'park'], [26, H([5, V([22, 'porch'], [4, 'pooja'])], [11, V([10, 'bed'], [16, 'living'])])])], [12.7, V([6, 'util'], [13, 'kitchen'], [21, 'dining'], [10, 'stairs'])], [48, V([17, H([16, 'bed'], [16, 'study'], [16, 'mbed'])], [12, H([38, 'lounge'], [5, 'toilet'], [5, 'toilet'])], [21, H([16, V([15, 'bed'], [6, 'toilet'])], [16, 'lounge'], [16, V([15, 'bed'], [6, 'toilet'])])])]),
+ F: H([16, H([4, 'balc'], [12, V([18, 'bed'], [7, 'toilet'], [25, 'study'])])], [12.7, V([14, 'study'], [26, 'lounge'], [10, 'stairs'])], [32, V([17, H([16, 'bed'], [16, 'bed'])], [12, H([22, 'lounge'], [5, 'toilet'], [5, 'toilet'])], [21, 'terr'])], [16, 'terr']) },
 5000: { w: 50, d: 100,
- G: H([16, V([12, 'park'], [12, 'park'], [26, H([5, 'porch'], [11, V([16, 'living'], [10, 'bed'])])])], [12.7, V([16, 'dining'], [5, 'pooja'], [13, 'kitchen'], [6, 'util'], [10, 'stairs'])], [16, V([16, 'mbed'], [7, 'toilet'], [14, 'bed'], [6, 'toilet'], [7, 'study'])], [16, V([20, 'lounge'], [16, 'bed'], [7, 'toilet'], [7, 'util'])], [16, V([18, 'bed'], [7, 'toilet'], [25, 'study'])], [20, V([16, 'lounge'], [7, 'toilet'], [17, 'study'], [10, 'util'])]),
- F: H([16, H([4, 'balc'], [12, V([18, 'bed'], [7, 'toilet'], [25, 'lounge'])])], [12.7, V([20, 'study'], [20, 'lounge'], [10, 'stairs'])], [16, V([16, 'bed'], [7, 'toilet'], [27, 'lounge'])], [16, V([16, 'bed'], [7, 'toilet'], [27, 'terr'])], [16, V([16, 'bed'], [7, 'toilet'], [27, 'terr'])], [20, V([50, 'terr'])]) }
+ G: H([16, V([12, 'park'], [12, 'park'], [26, H([5, V([22, 'porch'], [4, 'pooja'])], [11, V([10, 'bed'], [16, 'living'])])])], [12.7, V([6, 'util'], [13, 'kitchen'], [21, 'dining'], [10, 'stairs'])], [68, V([17, H([16, 'bed'], [16, 'study'], [16, 'bed'], [20, 'mbed'])], [12, H([56, 'lounge'], [6, 'toilet'], [6, 'toilet'])], [21, H([16, V([15, 'bed'], [6, 'toilet'])], [16, 'lounge'], [16, V([15, 'bed'], [6, 'toilet'])], [20, 'study'])])]),
+ F: H([16, H([4, 'balc'], [12, V([18, 'bed'], [7, 'toilet'], [25, 'study'])])], [12.7, V([14, 'study'], [26, 'lounge'], [10, 'stairs'])], [48, V([17, H([16, 'bed'], [16, 'bed'], [16, 'bed'])], [12, H([38, 'lounge'], [5, 'toilet'], [5, 'toilet'])], [21, 'terr'])], [20, 'terr']) }
 };
 const SIZES = [600, 800, 1000, 1200, 1400, 1600], ALL = [...SIZES, 2000, 2400, 3000, 4000, 5000], PHOTO = SIZES;
 
@@ -144,7 +147,7 @@ function vastu(R, W, D, F, floors) {
 
 /* bestVastu(): mirror the plan and swap same-class ground-floor rooms (e.g. kitchen and dining, pooja and toilet) to score best. */
 function bestVastu(key, W, D, F, floors) {
- const fix = { park: 1, porch: 1, living: 1, stairs: 1, balc: 1, terr: 1 }, cls = o => o.w * o.d < 45 ? 's' : 'b';
+ const fix = { park: 1, porch: 1, living: 1, dining: 1, lounge: 1, stairs: 1, balc: 1, terr: 1 }, cls = o => o.w * o.d < 45 ? 's' : 'b';
  let best = null;
  for (const mir of [false, true]) {
   const R = rooms(key, W, D, mir); let v = vastu(R, W, D, F, floors), moved = 0;
@@ -164,7 +167,8 @@ function bestVastu(key, W, D, F, floors) {
 /* Choose-your-BHK: turn study / terrace / lounge into bedrooms (or extra bedrooms back into a study or lounge) */
 const isBed = o => o.t === 'mbed' || o.t === 'bed', canBed = o => Math.min(o.w, o.d) >= 8.5 && o.w * o.d >= 85, ADD = ['study', 'terr', 'lounge'];
 function bhkList(R, floors) { return (floors > 1 ? ['G', 'F'] : ['G']).flatMap(f => R[f]); }
-const okAdd = (o, L) => ADD.includes(o.t) && canBed(o) && (o.t !== 'lounge' || L.filter(x => x.f === o.f && x.t === 'lounge').length > 1);
+const touch = (a, b) => a !== b && a.f === b.f && a.x < b.x + b.w + .05 && b.x < a.x + a.w + .05 && a.y < b.y + b.d + .05 && b.y < a.y + a.d + .05;
+const okAdd = (o, L) => ADD.includes(o.t) && canBed(o) && (o.t !== 'lounge' || (L.filter(x => x.f === o.f && x.t === 'lounge').length > 1 && !L.some(x => (x.t === 'stairs' || x.t === 'lounge') && touch(o, x)))); // a lounge that is the passage stays a lounge
 function bhkRange(key, W, D, floors) { const L = bhkList(rooms(key, W, D, false), floors), now = L.filter(isBed).length, cov = L.filter(o => !OPEN[o.t] || o.t === 'park').reduce((a, o) => a + o.w * o.d, 0);
  const cap = Math.max(now, Math.min(now + 2, Math.round(cov / 350))), extra = L.filter(o => okAdd(o, L)).length;
  return { min: 1, def: now, max: Math.min(Math.max(now, now + extra), cap) }; }
