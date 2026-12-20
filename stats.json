@@ -64,24 +64,32 @@
    "date": "2026-12-20",
    "fb": 8,
    "ig": 90,
-   "ig_media": 35
+   "ig_media": 36
   }
  ],
  "fb_insights": {},
  "ig_insights": {},
  "ig_posts": [
   {
-   "id": "18120287420119680",
+   "id": "18140128702782214",
    "comments_count": 0,
    "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhLEdMGOs8a/",
+   "timestamp": "2026-12-20T14:02:00+0000"
+  },
+  {
+   "id": "18120287420119680",
+   "comments_count": 0,
+   "like_count": 7,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhK2x9MgVIw/",
    "timestamp": "2026-12-20T12:02:29+0000"
   },
   {
    "id": "18212789896374461",
-   "comments_count": 1,
-   "like_count": 5,
+   "comments_count": 2,
+   "like_count": 6,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhKUe1hBPGO/",
    "timestamp": "2026-12-20T07:02:45+0000"
@@ -89,22 +97,22 @@
   {
    "id": "18103732517443950",
    "comments_count": 0,
-   "like_count": 10,
+   "like_count": 11,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhIfrYJBClY/",
    "timestamp": "2026-12-19T14:01:48+0000"
   },
   {
    "id": "18161130541526882",
-   "comments_count": 1,
-   "like_count": 62,
+   "comments_count": 2,
+   "like_count": 64,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhISBz9icAb/",
    "timestamp": "2026-12-19T12:02:45+0000"
   },
   {
    "id": "18200447644400734",
-   "comments_count": 7,
+   "comments_count": 8,
    "like_count": 35,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhHvv5mBTHf/",
@@ -157,14 +165,6 @@
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhABM3vyej5/",
    "timestamp": "2026-12-16T07:01:31+0000"
-  },
-  {
-   "id": "18138618949822465",
-   "comments_count": 0,
-   "like_count": 5,
-   "media_product_type": "FEED",
-   "permalink": "https://www.instagram.com/p/Dg-MaIel5hZ/",
-   "timestamp": "2026-12-15T14:00:42+0000"
   }
  ],
  "fb": {
@@ -176,8 +176,8 @@
  "ig": {
   "id": "17841472215305990",
   "followers_count": 90,
-  "media_count": 35,
+  "media_count": 36,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-20T17:36+05:30"
+ "updated": "2026-12-20T19:32+05:30"
 }
