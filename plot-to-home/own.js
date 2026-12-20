@@ -88,8 +88,8 @@ function use(ai) { const t = build(ai); if (!t) return false; P.T.own = t; try {
 async function read(file) {
  if (!/^image\//.test(file.type)) throw new Error('Please choose a photo or screenshot of the plan (JPG or PNG).');
  const data = await shrink(file).catch(() => { throw new Error('This picture could not be opened. Try a JPG or PNG.'); });
- const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ image: data }) }).catch(() => null);
- const j = r && await r.json().catch(() => null);
+ const ask = async () => { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ image: data }) }).catch(() => null); return r && await r.json().catch(() => null); };
+ let j = await ask(); if (!j) { await new Promise(r => setTimeout(r, 1500)); j = await ask(); } // one quiet retry: the first call after a quiet spell can fail
  if (!j) throw new Error('Could not reach the plan reader. Please try again in a minute.');
  if (j.error) throw new Error(j.msg || 'The plan could not be read. Please try a clearer picture.');
  const t = use(j.plan); if (!t) throw new Error('We could not find rooms in this picture. Try a clearer, straight photo of the plan.');
