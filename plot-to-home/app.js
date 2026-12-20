@@ -29,7 +29,7 @@ const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const emiOf = (P0, ratePct, yrs) => { const r = ratePct / 1200, n = yrs * 12; return r ? P0 * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P0 / n; };
 const lakh = n => n >= 1e7 ? (n / 1e7).toFixed(2) + ' Cr' : (n / 1e5).toFixed(n < 1e6 ? 1 : 0) + ' L';
 const rng = (sq, r) => `₹${lakh(sq * r[0])} – ${lakh(sq * r[1])}`;
-const SHOTS = { out: 'Outside', living: 'Living room', kitchen: 'Kitchen', bed: 'Master bedroom' };
+const SHOTS = { out: 'Outside', living: 'Living room', kitchen: 'Kitchen', bed: 'Master bedroom', dining: 'Dining', bath: 'Bathroom', pooja: 'Pooja room', study: 'Study' };
 const AV = new Set(window.P2H_IMG || []);
 const imgName = (id, key, shot, fl) => `${id}-${P.T[key].w}x${P.T[key].d}-${!shot || shot === 'out' ? ((fl || st.floors) > 1 ? 'g1' : 'g') : shot}`;
 const has = (id, key, shot, fl) => !AV.size || AV.has(imgName(id, key, shot, fl));
@@ -107,10 +107,10 @@ function render(rebuild3d) {
  const pk = P.photoKey(W, D), pT = P.T[pk];
  if (st.shot !== 'out' && !has(st.style, pk, st.shot)) st.shot = 'out';
  const ph = $('photo'), src = img(st.style, pk, 0, st.shot);
- const rmOf = t => [...R.G, ...(st.floors > 1 ? R.F : [])].find(o => o.t === (t === 'bed' ? 'mbed' : t)) || R.G.find(o => o.t === 'bed');
+ const rmOf = t => [...R.G, ...(st.floors > 1 ? R.F : [])].find(o => o.t === (t === 'bed' ? 'mbed' : t === 'bath' ? 'toilet' : t)) || (t === 'bed' ? R.G.find(o => o.t === 'bed') : null);
  const shR = st.shot !== 'out' && rmOf(st.shot);
  const shA = shR ? Math.round(shR.w * shR.d) : 0;
- $('phcap').textContent = st.shot === 'out' ? `Outside · ${W} × ${D} ft plot · ${st.floors > 1 ? 'G + 1' : 'ground floor'} · build approx ${rng(covered, RATE.build)}*` : (shR ? `${SHOTS[st.shot]} · ${Math.round(shR.w)} × ${Math.round(shR.d)} ft (${shA} sq ft) · interiors approx ${rng(shA, RATE[st.shot])}*` : SHOTS[st.shot]);
+ $('phcap').textContent = st.shot === 'out' ? `Outside · ${W} × ${D} ft plot · ${st.floors > 1 ? 'G + 1' : 'ground floor'} · build approx ${rng(covered, RATE.build)}*` : (shR ? `${SHOTS[st.shot]} · ${Math.round(shR.w)} × ${Math.round(shR.d)} ft (${shA} sq ft)${RATE[st.shot] ? ` · interiors approx ${rng(shA, RATE[st.shot])}*` : ''}` : SHOTS[st.shot]);
  document.querySelectorAll('#phtabs button[data-sh]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.sh === st.shot); b.hidden = b.dataset.sh !== 'out' && !has(st.style, pk, b.dataset.sh); });
  if (pT.w !== W || pT.d !== D) $('phcap').textContent += ` · photo shows the nearest ${pT.w} × ${pT.d} ft design`;
  if (st.shot === 'out' && !has(st.style, pk, 'out')) $('phcap').textContent += ' · photo shows the G + 1 version';
@@ -226,7 +226,7 @@ const bedsFor = s => P.bhkRange(s, P.T[s].w, P.T[s].d, 2).max;
 $('sizes').innerHTML = P.SIZES.map(s => `<button type="button" data-s="${s}"><b>${s}</b><span>${P.T[s].w} × ${P.T[s].d} ft<i>up to ${bedsFor(s)} BHK</i></span></button>`).join('');
 $('styles').innerHTML = LOOKS.map(s => `<button type="button" data-id="${s.id}"><img alt="" width="84" height="56"><span>${esc(s.name)}<small>${esc(s.region)}</small></span></button>`).join('');
 let galF = 'out';
-function galDraw() { const list = []; for (const k of P.SIZES) for (const s of LOOKS) for (const sh of ['out', 'living', 'kitchen', 'bed']) { if (galF !== 'all' && galF !== sh) continue; if (sh !== 'out' && !(AV.size && AV.has(imgName(s.id, k, sh)))) continue; list.push([k, s, sh]); }
+function galDraw() { const list = []; for (const k of P.SIZES) for (const s of LOOKS) for (const sh of ['out', 'living', 'kitchen', 'bed', 'dining', 'bath', 'pooja', 'study']) { if (galF !== 'all' && galF !== sh) continue; if (sh !== 'out' && !(AV.size && AV.has(imgName(s.id, k, sh)))) continue; list.push([k, s, sh]); }
  $('gal').innerHTML = list.map(([k, s, sh]) => `<button type="button" data-s="${k}" data-id="${s.id}" data-sh="${sh}"><img loading="lazy" src="${img(s.id, k, 1, sh, 2)}" alt="${esc(s.name)} ${sh === 'out' ? 'house' : SHOTS[sh].toLowerCase()}, ${k} sq ft plot" width="240" height="160"><span>${k} sq ft · ${P.T[k].w}×${P.T[k].d}<small>${esc(s.name)}${sh === 'out' ? '' : ' · ' + SHOTS[sh]}</small></span></button>`).join('');
  const n = { out: 0, living: 0, kitchen: 0, bed: 0 }; for (const k of P.SIZES) for (const s of LOOKS) for (const sh in n) if (sh === 'out' || (AV.size && AV.has(imgName(s.id, k, sh)))) n[sh]++;
  document.querySelectorAll('#galf button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.f === galF); const c = b.dataset.f === 'all' ? n.out + n.living + n.kitchen + n.bed : n[b.dataset.f]; b.querySelector('i').textContent = c; }); }
