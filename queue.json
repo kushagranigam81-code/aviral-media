@@ -304,7 +304,7 @@
         "publish_after_ist": "2026-12-22T12:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "8d356281a5e98626cbd9163ee8f69c3ebcbf4dce15bf83b7b26e7c52dd80ece8",
+        "sha256": "64d0698beaa7d73101ac5d42b46c9c1e1bc1ab979dec72db20cb187cbe09b5ea",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
     {
@@ -319,7 +319,7 @@
         "publish_after_ist": "2026-12-22T19:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "d3edaf81653fe1daf551d085b4f3ac6512f2296384df52ab8b7eeb5fe9cf8f4d",
+        "sha256": "3cf21b67b0be9083accfa9554f4794f0e0a1633e651e78ffa1abff454a4756dc",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
     {
@@ -334,7 +334,7 @@
         "publish_after_ist": "2026-12-23T12:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "0d22cfa3af2adf3e2e9175455c08e44a849d9496c26a954d25a20fc53671b157",
+        "sha256": "2fd89d42047ccd77961dd7a4dedd5be272e9463d82e9b3914ff7e01586c26cc2",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
     {
@@ -349,7 +349,7 @@
         "publish_after_ist": "2026-12-23T19:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "f90057806e919f7424accaff2825ef0da80a66a7ebc5ce71cd14399e97ab65ca",
+        "sha256": "53102a0d80e60f2438cd7bc5a46f07a38584de6645c0bb59ec6bd18c4d4675c7",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
     {
@@ -364,7 +364,7 @@
         "publish_after_ist": "2026-12-24T12:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "4839af1e015724a8e1085b4138925b6cba8e69a1c2f2a7ba1ba08deaef3cd987",
+        "sha256": "dc6077aea440bb31e0d54599124016205fd88e62221ca9ec5a28b598e1090973",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
     {
@@ -379,7 +379,7 @@
         "publish_after_ist": "2026-12-24T19:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "b37b6fc35723acce391fa52d3cc547c630bd57204c4ca4fa1c2f93f366fe928f",
+        "sha256": "fe5bc13dac373545dd77bc51f359eda9c37b94027d8916ce5ce0cdafe0fd2245",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
     {
@@ -394,7 +394,7 @@
         "publish_after_ist": "2026-12-25T12:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "112ab22ecd00e2591255f9de21af171bc9b0c1297df307ee2c6ba8b1a202c365",
+        "sha256": "5b18de60b24c1dcd00954eeede71e991bd7474a04b4e237ec9bec9f8a386c21e",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
     {
@@ -409,7 +409,7 @@
         "publish_after_ist": "2026-12-25T19:30",
         "keyword": "MAP",
         "source": "reels-thread",
-        "sha256": "432b77300282f3b1deff158fcf96cd22234b5f18688f8cd4f5cdab3dc9153e36",
+        "sha256": "aa15b7cc6f6a3ceb79b5c1a139cd943ff62ae46e72bc409d79f76186fc179a97",
         "last_frame_checked_by": "claude: last frame viewed 18 Dec, shows WhatsApp 70806 66665 / Call 63927 71476 (re-render 18 Dec)"
     },
 {
@@ -469,7 +469,7 @@
         "publish_after_ist": "2026-12-22T17:30",
         "source": "reels-thread",
         "cost_estimate_ok": true,
-        "sha256": "7e818186cc4e436b676ecb1278f51a53911c599f392e509118705430fe13539d",
+        "sha256": "26032f2724d349bec1022e383910652e69b2b76130fc035598b59ca34e3de22c",
         "last_frame_checked_by": "reels-thread: owner reviewed and approved 19 Dec"
     },
     {
@@ -484,7 +484,7 @@
         "publish_after_ist": "2026-12-23T17:30",
         "source": "reels-thread",
         "cost_estimate_ok": true,
-        "sha256": "146ad8ea54eb2571fee0675b5f5149a4f9e8f34fa84c0b7e0e908528db708553",
+        "sha256": "ec4031d62e2c24fdaa9955118e502d5add57126bc361c9c14ad4d97987d98fff",
         "last_frame_checked_by": "reels-thread: owner reviewed and approved 19 Dec"
     },
     {
@@ -499,7 +499,7 @@
         "publish_after_ist": "2026-12-24T17:30",
         "source": "reels-thread",
         "cost_estimate_ok": true,
-        "sha256": "cc2c7117c3f229f00b6006fa69adcead025ee2c4467430ae0df397ecde942ce8",
+        "sha256": "84a47d3cfaa511c34e59df70b586c0b2570ab2bf58d36b17ea952057a9f43697",
         "last_frame_checked_by": "reels-thread: owner approved 21 Dec"
     },
     {
@@ -514,7 +514,7 @@
         "publish_after_ist": "2026-12-25T17:30",
         "source": "reels-thread",
         "cost_estimate_ok": true,
-        "sha256": "b62689a62bd6dc62a43904209fe9d9dddd9dd6a2ca798b91020d9c4eb2191b45",
+        "sha256": "8aec9ed855ce0b6110b8c408849b1e023436e804504d9af6f3b0638014150c92",
         "last_frame_checked_by": "reels-thread: owner approved 21 Dec"
     },
     {
@@ -528,7 +528,7 @@
         "caption": "Gomti Nagar mein plot ka layout kaise check karein\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nLegal baat apne vakeel se confirm karein. Voiceover: AI. Visuals: AI illustration.\nComment mein \"NAKSHA\" likho.\n#GomtiNagar #LucknowPlots #LucknowProperty #PlotInLucknow #LucknowRealEstate",
         "publish_after_ist": "2026-12-22T10:00",
         "source": "reels-thread",
-        "sha256": "3f67f5db4c6cf08699e91725d42843c279af68d0b9318ce33fea64c60338b55b",
+        "sha256": "3c800796beb4e42b81954cf14030d00f1d14da25ee176f853d361932523e4927",
         "last_frame_checked_by": "reels-thread: owner approved 21 Dec"
     },
     {
@@ -542,7 +542,7 @@
         "caption": "Banthra Lucknow mein khasra khatauni kaise check karein\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nLegal baat apne vakeel se confirm karein. Voiceover: AI. Visuals: AI illustration.\nComment mein \"NAKSHA\" likho.\n#Banthra #BanthraLucknow #LucknowPlots #LucknowProperty #LucknowRealEstate",
         "publish_after_ist": "2026-12-23T10:00",
         "source": "reels-thread",
-        "sha256": "aac23799e0182c49054df4627e6609f633bb848bd7749952f451bab549d41da4",
+        "sha256": "df0ea7f6768fbbdf86b3f32d8d5497519293800e2d541fac1a3e9f69e4abe632",
         "last_frame_checked_by": "reels-thread: owner approved 21 Dec"
     },
     {
@@ -556,7 +556,7 @@
         "caption": "Mohanlalganj mein plot size kaise check karein\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nLegal baat apne vakeel se confirm karein. Voiceover: AI. Visuals: AI illustration.\nComment mein \"NAKSHA\" likho.\n#Mohanlalganj #MohanlalganjLucknow #LucknowPlots #PlotInLucknow #LucknowProperty",
         "publish_after_ist": "2026-12-24T10:00",
         "source": "reels-thread",
-        "sha256": "a631a0a2f19a5c29e83483ca0c27f23b3cc4f2c96c1169238c2b07090a94db44",
+        "sha256": "8771fc38b47fce5caa8dd2cabc503b307906101cd3ad85b8cd86d5ebe2b68716",
         "last_frame_checked_by": "reels-thread: owner approved 21 Dec"
     },
     {
@@ -570,7 +570,7 @@
         "caption": "Sarojini Nagar Lucknow plot approval kaise check karein\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nLegal baat apne vakeel se confirm karein. Voiceover: AI. Visuals: AI illustration.\nComment mein \"NAKSHA\" likho.\n#SarojiniNagar #SarojiniNagarLucknow #LucknowPlots #LucknowProperty #LucknowRealEstate",
         "publish_after_ist": "2026-12-25T10:00",
         "source": "reels-thread",
-        "sha256": "95eca8c4ee64525a66d931105b4ad1a09dcedf0605baaa9166145179de2d0146",
+        "sha256": "f1ca1949de54db29375dfa6f34fe9c62a593fc2ea7e8cf84ded1f9ecb07cfb9a",
         "last_frame_checked_by": "reels-thread: owner approved 21 Dec"
     },
     {
@@ -584,7 +584,7 @@
         "caption": "Sultanpur Road Lucknow plot lene se pehle kya check karein\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nLegal baat apne vakeel se confirm karein. Voiceover: AI. Visuals: AI illustration.\nComment mein \"NAKSHA\" likho.\n#SultanpurRoad #SultanpurRoadLucknow #LucknowPlots #PlotInLucknow #LucknowProperty",
         "publish_after_ist": "2026-12-26T10:00",
         "source": "reels-thread",
-        "sha256": "6524e6462672cc0167f8f8f11a8833bf900f1a72dd82652280c4e27d1e0e8111",
+        "sha256": "ba0d30475ded5102b4b1444cfd781b3c7a4f6208e319d8161e5ba1ac2005abf0",
         "last_frame_checked_by": "reels-thread: owner approved 21 Dec"
     },
     {
@@ -598,7 +598,7 @@
         "caption": "100 gaj kitne square feet hota hai\n1 gaj = 9 sq ft. Comment mein UNIT likho!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #PlotInLucknow #GajToSqft #LucknowProperty #UnitKaJaadu",
         "publish_after_ist": "2026-12-26T12:30",
         "source": "reels-thread",
-        "sha256": "83b410c6ac8e4d05964256f98aca7defa9001e6accec468b392a91203b30dc5e",
+        "sha256": "411f2a7bb2a023afd4e9fb486c0458e374303ac461e674f655a26569c7debdfc",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -612,7 +612,7 @@
         "caption": "1000 square feet kitne gaj\nCHALLENGE: jawab comment mein, sahi jawab kal!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #PlotInLucknow #SqftToGaj #LucknowRealEstate #UnitKaJaadu",
         "publish_after_ist": "2026-12-26T19:30",
         "source": "reels-thread",
-        "sha256": "92c5505bcf218692b8dc5476278805f203b03294e64dff5175bae1b67f7b9630",
+        "sha256": "31ee3796b3f04e6bb576364d637107fed2e23bd3c5b479c67e79a316d0a8bdf9",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -626,7 +626,7 @@
         "caption": "30x40 plot kitne gaj ka hota hai\nKal ka jawab: 111 gaj. Bonus: 30x40 = 133.3 gaj\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #30x40Plot #PlotInLucknow #LucknowProperty #UnitKaJaadu",
         "publish_after_ist": "2026-12-27T12:30",
         "source": "reels-thread",
-        "sha256": "2b69979057d4210e5ab09cb745f80204432379690e367b15d18673aafd449d77",
+        "sha256": "00e52ea2a9defad0723ac74c5abdbe5ce278ce63ae2e1679cafb0ce4cc47b7a9",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -640,7 +640,7 @@
         "caption": "Square metre ko square feet mein kaise badlein\n1 sq m = 10.76 sq ft. Save karo!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #SqmToSqft #PlotInLucknow #LucknowRealEstate #UnitKaJaadu",
         "publish_after_ist": "2026-12-27T19:30",
         "source": "reels-thread",
-        "sha256": "b07edebaefdc248f58c436f13aee43a953a5fc9bbc137cc2e01a83de3a18bd16",
+        "sha256": "415b810c7a3e46adca6bd28b1bb9bb1401944c41cd8f8f99a15062e2b3d75288",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -654,7 +654,7 @@
         "caption": "Lucknow plot size gaj mein\n20x30, 25x40, 30x40, 30x50: kaunsa aapka?\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #GomtiNagar #Mohanlalganj #PlotInLucknow #UnitKaJaadu",
         "publish_after_ist": "2026-12-28T12:30",
         "source": "reels-thread",
-        "sha256": "9e098ae80df9e1323b4909be8e07a4b585c9f9ac0cc0e775bdba7ec54408808b",
+        "sha256": "ea079abc90e483e0565ea660e234d09d0e43ae4993c98b6d15c5b0cb7b6ba047",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -668,7 +668,7 @@
         "caption": "30x50 plot kitne gaj\nCHALLENGE: jawab comment mein, sahi jawab kal!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #30x50Plot #PlotInLucknow #LucknowProperty #UnitKaJaadu",
         "publish_after_ist": "2026-12-28T19:30",
         "source": "reels-thread",
-        "sha256": "a019b0a8f45c8fc8d22f1cc11d4b3c25aad5ab5135e1dd5dca232a8f2ea668fe",
+        "sha256": "e912918c7ff577bbe2bd07ebcb2c0adcb1808de16c2ea9fe07a9b397dbb7e80f",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -682,7 +682,7 @@
         "caption": "Tedha plot ka area kaise nikale\nKal ka jawab: 166.7 gaj. Tedhe plot ka average trick\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #PlotInLucknow #PlotArea #LucknowRealEstate #UnitKaJaadu",
         "publish_after_ist": "2026-12-29T12:30",
         "source": "reels-thread",
-        "sha256": "a7c244745ea447c9cbd1079f8f1bfc9533fcf0bc9b68635fe5c3625dd489ac13",
+        "sha256": "ca7093d704295416472d48abae695af025a5312494e19d957a1085b546d6d442",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -696,7 +696,7 @@
         "caption": "Bigha kitne square feet ka hota hai UP\nBigha har jagah alag! Tehsil record se confirm karein\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#UPLand #Bigha #LucknowPlots #PlotInLucknow #UnitKaJaadu",
         "publish_after_ist": "2026-12-29T19:30",
         "source": "reels-thread",
-        "sha256": "65afce6c156fd6bffa79abc609fd5eb22b46d317ba50b47d0a952e09650641b4",
+        "sha256": "c36ce08e4877d05f1fedc5941a226ac28561357eef7ac517c791c0cf1daa8ace",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -710,7 +710,7 @@
         "caption": "Khatauni mein hectare ko square feet mein kaise badlein\n0.0100 ha = 100 sq m = 1076 sq ft\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#Khatauni #LucknowPlots #HectareToSqft #PlotInLucknow #UnitKaJaadu",
         "publish_after_ist": "2026-12-30T12:30",
         "source": "reels-thread",
-        "sha256": "2d4faa508bda3690a7d6f040cadb15b3cd6b636aa4f4f535abb300c254378871",
+        "sha256": "5d669f8bb0a35d1ed1f22798132f3d5b2f9f808924dd1bc2aa94889b63cba6c3",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -724,7 +724,7 @@
         "caption": "Banthra khatauni area kaise padhein\nExample: 0.0093 ha = 1001 sq ft = 111 gaj\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#Banthra #Khatauni #LucknowPlots #PlotInLucknow #UnitKaJaadu",
         "publish_after_ist": "2026-12-30T19:30",
         "source": "reels-thread",
-        "sha256": "440314785dc76e59fd99b4b1208f0db4966c6f33eb8c80885e1bff46a9ac425a",
+        "sha256": "aebbc2826b3c9ea78db9b046e34a2ffdef9cf10ab1818b528bf0c9cb5d8aa8aa",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -738,7 +738,7 @@
         "caption": "Hectare to square feet calculator trick\nTOUGH CHALLENGE: 0.0125 ha = ? sq ft. Jawab kal!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #HectareToSqft #Khatauni #PlotInLucknow #UnitKaJaadu",
         "publish_after_ist": "2026-12-31T12:30",
         "source": "reels-thread",
-        "sha256": "539633aff10d1ed608972754254ff46ee2362777a147e1a32e5c9b39a9a1a6d4",
+        "sha256": "e661cc99bf711f8efc19f27f2d730c7ffb0d5f79597d2b58d0ee013a76738ea2",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -752,7 +752,7 @@
         "caption": "Plot area built up area carpet area difference\nKal ka jawab: 1345 sq ft. Teeno area alag!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #CarpetArea #BuiltUpArea #LucknowRealEstate #UnitKaJaadu",
         "publish_after_ist": "2026-12-31T19:30",
         "source": "reels-thread",
-        "sha256": "dd6693ce37f80c216600169e197875866876e0e420107522abb396ddde629749",
+        "sha256": "79fd672624643b120518604f4ceab1d576e77ead1fa63a9f19b147e989855a4d",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -766,7 +766,7 @@
         "caption": "Plot unit quiz Lucknow\n5 sawaal: kitne sahi? Jawab comment mein!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #PlotInLucknow #LucknowProperty #Quiz #UnitKaJaadu",
         "publish_after_ist": "2027-01-01T12:30",
         "source": "reels-thread",
-        "sha256": "d0b1512f3a96bfd9bc397fca883ce4d1d082f738a4eb908d92d6f99a33bf058c",
+        "sha256": "5f1eac1e77736f84c112e506013f08680ca3584c65864aecec8c1fecb928e844",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     },
     {
@@ -780,7 +780,7 @@
         "caption": "Mohanlalganj plot ka size gaj mein\nSize bhejo: gaj, sq ft, sq m + FREE naksha\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#Mohanlalganj #Banthra #LucknowPlots #PlotInLucknow #UnitKaJaadu",
         "publish_after_ist": "2027-01-01T19:30",
         "source": "reels-thread",
-        "sha256": "a3eb267b8e264a5259a5ab637d92c0f23068c9a1c19b4086a09e161ac2e5ba8c",
+        "sha256": "5e39654b60ed7f773e8184a8458264878e38d753136c415048d4b0652da80f7d",
         "last_frame_checked_by": "claude 21 Dec: end card viewed (WhatsApp 70806 66665 / Call 63927 71476, comment/share/save)"
     }
 ]
