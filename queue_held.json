@@ -303,5 +303,30 @@
             "sha256": "cef39c4744306355d56d7336f8a6bf97b31090db5f1fd88ffe3bea97d5f35607",
             "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
         }
+    },
+    {
+        "held_reason": "Owner 21 Dec asked why photo posts went out; caption had Kanpur Road. Held until owner says yes. Not read by any publisher. To release, move 'item' back into queue_posts.json.",
+        "from": "queue_posts.json",
+        "item": {
+            "id": "2026-12-22-right-of-way",
+            "type": "image",
+            "platforms": [
+                "ig",
+                "fb"
+            ],
+            "files": [
+                "2026-12-22-right-of-way.jpg"
+            ],
+            "sha256": {
+                "2026-12-22-right-of-way.jpg": "577a8a19f44f13d14e2b86893e4fa032ee0167853cad16654ef4e682d4393a9b"
+            },
+            "caption": "Expressway ya highway ke paas plot? Check karein ki plot ki boundary road ki Right of Way ke bahar hai. RoW ke andar ka plot register nahi hota. Approved layout plan mein approach road bhi dekhein. Free checklist chahiye? WhatsApp par PAPERS bhejiye: +91 70806 66665. Call: +91 63927 71476. #Lucknow #KanpurRoad #PlotBuying #AviralInfratech",
+            "publish_after_ist": "2026-12-22T19:30",
+            "keyword": "PAPERS",
+            "checked_by": "growth-hq-visual",
+            "alt_text": "Tip card: plot outside road Right of Way",
+            "source": "news-thread",
+            "style": 1
+        }
     }
 ]
