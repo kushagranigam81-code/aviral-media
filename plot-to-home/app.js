@@ -571,7 +571,7 @@ $('loading').hidden = true;
 
 /* "Stand on my plot": the home rises on the empty plot, then evening lights come on */
 let rvH0 = null, rvEve = 18.5;
-function revealRun(auto) { if (!view) return; try { localStorage.setItem('p2hRev', '1'); } catch (e) {}
+function revealRun(auto) { if (!view) return; try { localStorage.setItem('p2hRev', '1'); } catch (e) {} ['rv1', 'rv2', 'rv3f', 'rv3g', 'rv4', 'rv5'].forEach(k => { try { fetch('voice/' + k + '.mp3'); } catch (e) {} });
  if (st.view !== 'ext') { const b = document.querySelector('#views [data-v=ext]'); if (b) b.click(); }
  view.view = 'ext'; view.applyView(true); rvH0 = st.hours; rvEve = 18.5; try { const dt = SEASONS[st.season][0]; for (let h = 16; h < 20; h += .05) if (window.P2Hsun(dt, h).alt < 1.5) { rvEve = Math.round((h + .2) * 100) / 100; break; } } catch (e) {} const S = $('stage'); S.classList.add('revealing'); $('rvl').hidden = false;
  const W = st.w, D = st.d, fl = st.floors > 1, L = [
