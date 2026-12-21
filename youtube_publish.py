@@ -3,13 +3,13 @@
 Until Google audits the API project, uploads are forced to PRIVATE by YouTube; after the audit they follow privacy_status.
 Secrets (env only): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Queue: queue_youtube.json. DRY_RUN=1 default.
 Same safety gate as the other publishers (public number only, no banned text, sha256, daytime IST, whole-video OCR)."""
-import csv, datetime as dt, hashlib, json, os, subprocess, sys, tempfile, urllib.parse, urllib.request
+import csv, re, datetime as dt, hashlib, json, os, subprocess, sys, tempfile, urllib.parse, urllib.request
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 BAD = ["rera", "₹", "lakh", "lac ", "per sq", "discount", "offer"]
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 def die(m): print("STOP:", m); sys.exit(1)
 def now(): return dt.datetime.now(IST)
-def ocr(path, fps=2):
+def ocr(path, fps=2, spaces=False):
     d = tempfile.mkdtemp(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", f"fps={fps},scale=720:-1", f"{d}/f%03d.png"], check=True)
     out = []
     for f in sorted(os.listdir(d)):
@@ -17,7 +17,7 @@ def ocr(path, fps=2):
         if r.returncode != 0: die("tesseract missing (fail closed)")
         out.append(r.stdout.lower())
     if not out: die("no frames extracted (fail closed)")
-    return " ".join(out).replace(" ", "")
+    return " ".join(out) if spaces else " ".join(out).replace(" ", "")
 def check(it, path):
     for t in (it["title"], it["description"]):
         for b in BAD:
@@ -33,10 +33,12 @@ def check(it, path):
         if not os.path.exists(th): die(f"missing {th}")
         if hashlib.sha256(open(th, "rb").read()).hexdigest() != it.get("thumbnail_sha256"): die("thumbnail sha256 mismatch")
     if not (os.environ.get("SKIP_OCR") == "1" and DRY):
-        t = ocr(path, 1 if long else 2)
+        reviewed = it.get("ocr_rera_reviewed")       # a person looked at the frames where OCR noise spelled "rera": then only the whole word counts
+        t = ocr(path, 1 if long else 2, spaces=bool(reviewed))
         if th: t += ocr_image(th)
         for b in (["rera"] if it.get("cost_estimate_ok") else ["rera", "₹"]):
-            if b in t: die(f"'{b}' read inside video {it['id']}")
+            hit = re.search(r"(?<![a-z])rera(?![a-z])", t) if (reviewed and b == "rera") else (b in t)
+            if hit: die(f"'{b}' read inside video {it['id']}")
 def ocr_image(path):
     r = subprocess.run(["tesseract", path, "-", "--psm", "6"], capture_output=True, text=True)
     if r.returncode != 0: die("tesseract missing (fail closed)")
@@ -62,7 +64,19 @@ def upload(it, path, tok):
             urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", open(tp, "rb").read(), method="POST",
                 headers={"Authorization": "Bearer " + tok, "Content-Type": "image/jpeg"}), timeout=120); print("thumbnail set")
         except Exception as e: print("thumbnail not set (video is up):", type(e).__name__, str(e)[:120])
+    if it.get("playlist"):                        # add to a playlist (found or made by title); the video stays up if this fails
+        try: add_to_playlist(vid, it["playlist"], tok); print("added to playlist", it["playlist"])
+        except Exception as e: print("playlist not set (video is up):", type(e).__name__, str(e)[:160])
     return vid
+def yt(method, path, tok, body=None, **q):
+    url = "https://www.googleapis.com/youtube/v3/" + path + "?" + urllib.parse.urlencode(q)
+    r = urllib.request.Request(url, json.dumps(body).encode() if body else None, method=method, headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=60))
+def add_to_playlist(vid, title, tok):
+    pid = next((p["id"] for p in yt("GET", "playlists", tok, part="snippet", mine="true", maxResults=50).get("items", []) if p["snippet"]["title"] == title), None)
+    if not pid:
+        pid = yt("POST", "playlists", tok, {"snippet": {"title": title, "defaultLanguage": "hi"}, "status": {"privacyStatus": "public"}}, part="snippet,status")["id"]
+    yt("POST", "playlistItems", tok, {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet")
 def main():
     q = json.load(open("queue_youtube.json")) if os.path.exists("queue_youtube.json") else []
     posted = json.load(open("posted_youtube.json")) if os.path.exists("posted_youtube.json") else {}
