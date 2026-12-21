@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk inside a 30×40 home in 360° | Aviral Infratech, Lucknow</title><meta name="description" content="Walk from the street, through the front door and into every room of a sample 30×40 house in Lucknow. AI illustration by Aviral Infratech."><link rel="canonical" href="https://aviralinfratech.com/plot-to-home/walk360/">
+<link rel="stylesheet" href="../pannellum.css">
+<style>
+html,body{margin:0;height:100%;background:#0d1512;font-family:system-ui,sans-serif;color:#fff}
+#pano{position:fixed;inset:0}
+.top{position:fixed;top:12px;left:12px;z-index:5;background:rgba(10,20,16,.72);padding:8px 12px;border-radius:12px;font-size:14px;backdrop-filter:blur(6px)}
+.top b{color:#e9c46a}
+.rooms{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
+.rooms button{border:0;border-radius:20px;padding:9px 14px;background:rgba(10,20,16,.75);color:#fff;font-size:14px;cursor:pointer}
+.rooms button.on{background:#e9c46a;color:#111}
+.tag{position:fixed;bottom:62px;right:12px;z-index:5;font-size:11px;opacity:.75}
+.pnlm-hotspot-base.go{width:58px;height:58px;border-radius:50%;background:rgba(233,196,106,.9);box-shadow:0 0 0 6px rgba(233,196,106,.3);cursor:pointer}
+.pnlm-hotspot-base.go span{position:absolute;top:66px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:8px;font-size:13px;visibility:inherit!important;width:auto!important;margin:0!important}
+.pnlm-hotspot-base.go:after{content:"➜";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#111}
+.pnlm-panorama-info{display:none!important}.rooms button{white-space:nowrap}.walk{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:6;border:0;border-radius:26px;padding:13px 22px;background:#e9c46a;color:#111;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);white-space:nowrap}
+.turn{position:fixed;top:50%;z-index:6;transform:translateY(-50%);width:46px;height:64px;border:0;border-radius:14px;background:rgba(10,20,16,.6);color:#fff;font-size:34px;cursor:pointer}#tl{left:10px}#tr{right:10px}
+.tag{bottom:118px}#pano{transition:filter .6s,transform .9s}#pano.walking{filter:blur(3px) brightness(1.08);transform:scale(1.06)}
+#tv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;background:#000}
+.rooms{max-width:96vw;overflow-x:auto;scrollbar-width:none}.rooms button{flex:none;padding:8px 12px;font-size:13px}
+.back{position:fixed;top:12px;right:12px;z-index:6;display:flex;gap:8px}.back a{background:rgba(10,20,16,.78);color:#fff;text-decoration:none;padding:8px 12px;border-radius:12px;font-size:13px;backdrop-filter:blur(6px)}.back a.wa{background:#e9c46a;color:#111;font-weight:700}
+@media(max-width:640px){.top{display:none}.back{top:10px;right:10px}.back a{padding:7px 10px;font-size:12px}}
+</style></head><body>
+<div id="pano"></div>
+<video id="tv" hidden muted playsinline preload="auto" title="Tap to skip"></video>
+<div class="top"><b>Walk inside</b><i> · drag or use the arrows to look around,</i> tap the gold button to walk</div><div class="back"><a href="../">&#8592; Simulator</a><a class="wa" href="https://wa.me/917080666665?text=Hi%2C%20I%20walked%20the%20360%C2%B0%20house%20on%20your%20website%20and%20want%20to%20know%20more" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="rooms" id="rooms"></div>
+<button id="walk" class="walk"></button>
+<button class="turn" id="tl" aria-label="Turn left">&#8249;</button><button class="turn" id="tr" aria-label="Turn right">&#8250;</button>
+<div class="tag">AI illustration · sample design · Aviral Infratech, Lucknow</div>
+<script src="../pannellum.js"></script>
+<script>
+const R = window.ROOMS || {
+  outside: {title:'Outside', img:'outside-360.jpg', yaw:-1, go:[{to:'living',yaw:-18,pitch:-3,face:8,hfov:118,label:'Enter the house',vid:matchMedia('(max-width:760px)').matches?'walk-in-m.mp4':'walk-in.mp4'}]},
+  living:  {title:'Living hall', img:'living-360.jpg', yaw:140, go:[{to:'bed',yaw:174,pitch:-6},{to:'kitchen',yaw:56,pitch:-8,face:80},{to:'outside',yaw:-25,pitch:-6,face:-1,label:'Go outside'}]},
+  kitchen: {title:'Kitchen & dining', img:'kitchen-360.jpg', yaw:80, go:[{to:'living',yaw:-19,pitch:-8,face:140}]},
+  bed:     {title:'Master bedroom', img:'bedroom-360.jpg', yaw:60, go:[{to:'living',yaw:107,pitch:-6,face:20}]}
+};
+const scenes={};
+for (const [k,r] of Object.entries(R)) scenes[k]={type:'equirectangular',panorama:r.img,title:r.title,hfov:matchMedia('(pointer:coarse)').matches?100:112,yaw:r.yaw||0,autoLoad:true,
+  hotSpots:r.go.map(g=>({pitch:g.pitch||-8,yaw:g.yaw,cssClass:'go',clickHandlerFunc:()=>walkTo(g),createTooltipFunc:(d)=>{const s=document.createElement('span');s.textContent=g.label||R[g.to].title;d.appendChild(s)},createTooltipArgs:null}))};
+const v=window.V=pannellum.viewer('pano',{default:{firstScene:Object.keys(R)[0],sceneFadeDuration:900,autoRotate:-2,showControls:false,orientationOnByDefault:matchMedia('(pointer:coarse)').matches},scenes});
+const box=document.getElementById('rooms');
+for (const [k,r] of Object.entries(R)){const b=document.createElement('button');b.textContent=r.title;b.dataset.k=k;b.onclick=()=>v.loadScene(k);box.appendChild(b)}
+const mark=()=>[...box.children].forEach(b=>b.classList.toggle('on',b.dataset.k===v.getScene()));
+v.on('scenechange',()=>setTimeout(mark,50));v.on('load',mark);
+const wb=document.getElementById('walk');
+const dy=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
+const go=()=>R[v.getScene()].go.slice().sort((a,b)=>dy(a.yaw,v.getYaw())-dy(b.yaw,v.getYaw()))[0];
+const setWalk=()=>{const g=go();if(g)wb.textContent=(g.label||'Walk to '+R[g.to].title)+'  \u2192';};
+setInterval(()=>{if(!busy)setWalk()},400);
+let busy=0;const pano=document.getElementById('pano'),vid=document.getElementById('tv');{const og=Object.values(R).flatMap(r=>r.go).find(g=>g.vid);if(og)vid.src=og.vid;}
+const walkTo=g=>{if(busy)return;busy=1;v.stopAutoRotate();
+ v.lookAt(-4,g.yaw,v.getHfov(),650,()=>{pano.classList.add('walking');v.setHfov(38,900);
+  setTimeout(()=>{ if(g.vid){if(!vid.src.endsWith(g.vid))vid.src=g.vid;vid.hidden=false;vid.currentTime=0;let done=0;const fin=()=>{if(done++)return;arrive(g)};vid.onended=fin;vid.onerror=fin;vid.onclick=fin;vid.play().catch(fin);} else arrive(g); },650);});};
+const arrive=g=>{v.loadScene(g.to,R[g.to].pitch||0,g.face!=null?g.face:R[g.to].yaw||0,g.hfov||100);
+ setTimeout(()=>{pano.classList.remove('walking');vid.hidden=true;vid.pause();busy=0;setWalk()},500);};
+wb.onclick=()=>{const g=go();if(g)walkTo(g)};
+const turn=d=>{v.stopAutoRotate();v.setYaw(v.getYaw()+d,500)};
+document.getElementById('tl').onclick=()=>turn(-60);document.getElementById('tr').onclick=()=>turn(60);
+v.on('scenechange',()=>setTimeout(setWalk,60));v.on('load',setWalk);
+v.on('mousedown',()=>v.stopAutoRotate());v.on('touchstart',()=>v.stopAutoRotate());
+</script></body></html>

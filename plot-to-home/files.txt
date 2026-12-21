@@ -543,3 +543,10 @@
 ./voice/terr.mp3
 ./voice/vastu.mp3
 ./walk.js
+./walk360/index.html
+./walk360/living-360.jpg
+./walk360/bedroom-360.jpg
+./walk360/kitchen-360.jpg
+./walk360/outside-360.jpg
+./walk360/walk-in.mp4
+./walk360/walk-in-m.mp4
