@@ -349,7 +349,7 @@
   }
  },
  {
-  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "held_reason": "owner 22 Dec: \"drop all\" (3 PM text-slide YouTube set). Do not re-queue.",
   "from": "queue_youtube.json",
   "item": {
    "id": "2026-12-22-bainama-vs-registry-yt",
@@ -368,7 +368,7 @@
   }
  },
  {
-  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "held_reason": "owner 22 Dec: \"drop all\" (3 PM text-slide YouTube set). Do not re-queue.",
   "from": "queue_youtube.json",
   "item": {
    "id": "2026-12-23-mutation-yt",
@@ -387,7 +387,7 @@
   }
  },
  {
-  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "held_reason": "owner 22 Dec: \"drop all\" (3 PM text-slide YouTube set). Do not re-queue.",
   "from": "queue_youtube.json",
   "item": {
    "id": "2026-12-24-encumbrance-certificate-yt",
@@ -406,7 +406,7 @@
   }
  },
  {
-  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "held_reason": "owner 22 Dec: \"drop all\" (3 PM text-slide YouTube set). Do not re-queue.",
   "from": "queue_youtube.json",
   "item": {
    "id": "2026-12-25-site-visit-yt",
@@ -425,7 +425,7 @@
   }
  },
  {
-  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "held_reason": "owner 22 Dec: \"drop all\" (3 PM text-slide YouTube set). Do not re-queue.",
   "from": "queue_youtube.json",
   "item": {
    "id": "2026-12-26-nri-checks-yt",
@@ -444,7 +444,7 @@
   }
  },
  {
-  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "held_reason": "owner 22 Dec: \"drop all\" (3 PM text-slide YouTube set). Do not re-queue.",
   "from": "queue_youtube.json",
   "item": {
    "id": "2026-12-27-token-money-yt",
