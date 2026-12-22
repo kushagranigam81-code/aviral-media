@@ -1,332 +1,465 @@
 [
-    {
-        "held_on": "2026-12-10",
-        "held_reason": "No-price rule: the video shows rupee and lakh figures. Not read by any publisher. To release, move 'item' back into queue.json.",
-        "item": {
-            "file": "stamp-reel-v3.mp4",
-            "caption": "Registry ke time stamp duty kitni lagegi? Circle rate dekh ke hi hisaab lagao. Save kar lo. WhatsApp +91 70806 66665 or call +91 63927 71476. #StampDuty #CircleRate #PlotInLucknow",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "sha256": "9edc3991e5a8a1433f4b5febaab447ad2f75b4aea91c1ee47a68072d6f73f2b4",
-            "last_frame_checked_by": "claude-visual",
-            "publish_after_ist": "2026-12-12T12:00"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_threads.json. Not read by any publisher. To release, move 'item' back into queue_threads.json with a new date.",
-        "item": {
-            "id": "2026-12-19-threads-am",
-            "type": "text",
-            "cta": true,
-            "text": "NRI hain aur Lucknow mein plot lena hai? Paisa NRE ya NRO account se jayega aur papers ka check video call par bhi ho sakta hai. Pehle papers, phir paisa.\n\nWhatsApp \"NRI\" on 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
-            "publish_after_ist": "2026-12-19T12:40",
-            "keyword": "NRI",
-            "checked_by": "claude"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_threads.json. Not read by any publisher. To release, move 'item' back into queue_threads.json with a new date.",
-        "item": {
-            "id": "2026-12-19-threads-pm",
-            "type": "text",
-            "cta": true,
-            "text": "NRI hain aur Lucknow mein plot dekh rahe hain? Paisa bhejne se pehle papers ki jaanch karwayein: khatauni, registry, EC. Video call par bhi papers dikhaye ja sakte hain.\n\nWhatsApp \"NRI\" on 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
-            "publish_after_ist": "2026-12-19T19:50",
-            "keyword": "NRI",
-            "checked_by": "claude"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_posts.json. Not read by any publisher. To release, move 'item' back into queue_posts.json with a new date.",
-        "item": {
-            "id": "2026-12-19-papers-tip",
-            "type": "image",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "files": [
-                "2026-12-19-papers-tip.jpg"
-            ],
-            "sha256": {
-                "2026-12-19-papers-tip.jpg": "b92169369672d7af3d71649285a6dbbf0ebf3098dda9ac9923d3c4704245b844"
-            },
-            "caption": "Registry se pehle yeh 3 papers zaroor dekhein: 1) Khatauni/khasra, zameen kiske naam hai. 2) Encumbrance certificate, girvi ya dispute to nahi. 3) Approved layout plan, plot no. aur road width. Free checklist chahiye? WhatsApp PAPERS to +91 70806 66665. #Lucknow #KanpurRoad #PlotBuying #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
-            "publish_after_ist": "2026-12-19T19:30",
-            "keyword": "PAPERS",
-            "checked_by": "growth-hq-visual",
-            "source": "news-thread",
-            "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 70806 66665"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_posts.json. Not read by any publisher. To release, move 'item' back into queue_posts.json with a new date.",
-        "item": {
-            "id": "2026-12-20-airport-cargo",
-            "type": "image",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "files": [
-                "2026-12-20-airport-cargo.jpg"
-            ],
-            "sha256": {
-                "2026-12-20-airport-cargo.jpg": "fa7ecc96864e3f33d3608af64d3710df7a76e472172cbb54e4784fe7fb1f2f1d"
-            },
-            "caption": "Lucknow airport ab passenger ke saath air-cargo gateway bhi ban raha hai (source: Times of India, 9 Dec 2026). Airport Kanpur Road se jura hai. Site visit se pehle apna safar time khud check karein. Checklist chahiye? WhatsApp CHECKLIST to +91 70806 66665. #Lucknow #KanpurRoad #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
-            "publish_after_ist": "2026-12-20T19:30",
-            "keyword": "CHECKLIST",
-            "checked_by": "growth-hq-visual",
-            "source": "news-thread",
-            "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 70806 66665"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_youtube.json. Not read by any publisher. To release, move 'item' back into queue_youtube.json with a new date.",
-        "item": {
-            "id": "2026-12-19-token-receipt-reel-yt",
-            "file": "2026-12-19-token-receipt-reel.mp4",
-            "title": "Token dene se pehle likhit mein kya lein #Shorts",
-            "description": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665\nhttps://wa.me/917080666665?text=PAPERS\n\n#Shorts #TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty",
-            "tags": [
-                "token amount",
-                "plot in Lucknow",
-                "property papers"
-            ],
-            "sha256": "aa8fa93846ed40e96aa2aee3bb1239e76399c88a4c15b4eacba1a96fd689f593",
-            "privacy": "public",
-            "upload_after_ist": "2026-12-19T15:00"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_youtube.json. Not read by any publisher. To release, move 'item' back into queue_youtube.json with a new date.",
-        "item": {
-            "id": "2026-12-20-saturday-desk-reel-yt",
-            "file": "2026-12-20-saturday-desk-reel.mp4",
-            "title": "Har Saturday free plot paper check #Shorts",
-            "description": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665\nhttps://wa.me/917080666665?text=PAPERS\n\n#Shorts #PlotPaperCheck #PlotInLucknow #LucknowProperty #Khatauni",
-            "tags": [
-                "plot paper check",
-                "plot in Lucknow",
-                "khatauni"
-            ],
-            "sha256": "6cc11e16800a90c876be98ff6a80b3e422a70df8b3068c3685dd76e28e06b020",
-            "privacy": "public",
-            "upload_after_ist": "2026-12-20T15:00"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue.json. Not read by any publisher. To release, move 'item' back into queue.json with a new date.",
-        "item": {
-            "id": "2026-12-19-token-receipt-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-19-token-receipt-reel.mp4",
-            "caption": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
-            "per_platform_caption": {
-                "ig": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
-                "fb": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
-                "yt": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia"
-            },
-            "yt_title": "Token dene se pehle likhit mein kya lein #Shorts",
-            "yt_privacy": "public",
-            "publish_after_ist": "2026-12-19T12:30",
-            "keyword": "CHECKLIST",
-            "style": 1,
-            "source": "growth-hq",
-            "sha256": "aa8fa93846ed40e96aa2aee3bb1239e76399c88a4c15b4eacba1a96fd689f593",
-            "last_frame_checked_by": "growth-hq: generated from text constants, no 70806; last frame and all slides viewed"
-        }
-    },
-    {
-        "held_on": "2026-12-18",
-        "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue.json. Not read by any publisher. To release, move 'item' back into queue.json with a new date.",
-        "item": {
-            "id": "2026-12-20-saturday-desk-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-20-saturday-desk-reel.mp4",
-            "caption": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
-            "per_platform_caption": {
-                "ig": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
-                "fb": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
-                "yt": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips"
-            },
-            "yt_title": "Har Saturday free plot paper check #Shorts",
-            "yt_privacy": "public",
-            "publish_after_ist": "2026-12-20T12:30",
-            "keyword": "PAPERS",
-            "style": 1,
-            "source": "growth-hq",
-            "sha256": "6cc11e16800a90c876be98ff6a80b3e422a70df8b3068c3685dd76e28e06b020",
-            "last_frame_checked_by": "growth-hq: generated from text constants, no 70806; last frame and all slides viewed"
-        }
-    },
-    {
-        "held_on": "2026-12-19",
-        "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
-        "item": {
-            "id": "2026-12-21-khatauni-vs-khasra-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-21-khatauni-vs-khasra.mp4",
-            "caption": "Khatauni aur khasra ek hi cheez nahi hai. Khasra plot ka number hai, khatauni batati hai naam kiska hai. Dono ka milan karein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Khatauni #Khasra #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
-            "publish_after_ist": "2026-12-21T15:00",
-            "source": "growth-hq",
-            "sha256": "2d0dbac3e55152d0002df77c0a18f7e42a19d95226690f097be31ed576c1647b",
-            "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
-        }
-    },
-    {
-        "held_on": "2026-12-19",
-        "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
-        "item": {
-            "id": "2026-12-22-bainama-vs-registry-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-22-bainama-vs-registry.mp4",
-            "caption": "Bainama sirf agreement hai, ownership registry se transfer hoti hai. Bainama se pehle seller ka ID aur khatauni ki copy zaroor lein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Registry #Bainama #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
-            "publish_after_ist": "2026-12-22T15:00",
-            "source": "growth-hq",
-            "sha256": "0e05a44824d1d83ba748b55effa914dd6556490d921d179cc04feeaf33da77fe",
-            "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
-        }
-    },
-    {
-        "held_on": "2026-12-19",
-        "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
-        "item": {
-            "id": "2026-12-23-mutation-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-23-mutation.mp4",
-            "caption": "Registry ke baad mutation (dakhil-kharij) karwayein, tabhi records mein aapka naam chadhta hai.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par CHECKLIST Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Mutation #DakhilKharij #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
-            "publish_after_ist": "2026-12-23T15:00",
-            "source": "growth-hq",
-            "sha256": "3661b78c79ca7c557b479a0921153c5cf205963cd5168183bf2a530092ba9266",
-            "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
-        }
-    },
-    {
-        "held_on": "2026-12-19",
-        "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
-        "item": {
-            "id": "2026-12-24-encumbrance-certificate-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-24-encumbrance-certificate.mp4",
-            "caption": "Encumbrance Certificate mein loan ya mortgage, pichli registries aur poori history dekhein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#EncumbranceCertificate #EC #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
-            "publish_after_ist": "2026-12-24T15:00",
-            "source": "growth-hq",
-            "sha256": "939afcf9940d94f865d9d588d28d471f5fff8f48137d2d0f68daca8aaf7f05c1",
-            "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
-        }
-    },
-    {
-        "held_on": "2026-12-19",
-        "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
-        "item": {
-            "id": "2026-12-25-site-visit-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-25-site-visit.mp4",
-            "caption": "Rasta aur access, boundary aur naapi, aas-paas ki zameen. Site visit par yeh teen cheezein zaroor dekhein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par CHECKLIST Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#SiteVisit #PlotBuying #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
-            "publish_after_ist": "2026-12-25T15:00",
-            "source": "growth-hq",
-            "sha256": "2ed221b2a7a1c99bf0ba63783aee2309aa533326a21a092d68ed496fb5b94983",
-            "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
-        }
-    },
-    {
-        "held_on": "2026-12-19",
-        "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
-        "item": {
-            "id": "2026-12-26-nri-checks-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-26-nri-checks.mp4",
-            "caption": "NRI hain? Paisa baad mein, papers pehle. Video call par bhi papers dikhaye ja sakte hain.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par NRI Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#NRIProperty #Lucknow #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
-            "publish_after_ist": "2026-12-26T15:00",
-            "source": "growth-hq",
-            "sha256": "55572442ae016deaaa72d8380d52042139dfd4cfab038be12a672d6f55f134a6",
-            "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
-        }
-    },
-    {
-        "held_on": "2026-12-19",
-        "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
-        "item": {
-            "id": "2026-12-27-token-money-reel",
-            "type": "reel",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "file": "2026-12-27-token-money.mp4",
-            "caption": "Likhit receipt, papers pehle, aur dues clear hain ya nahi. Token dene se pehle yeh teen cheezein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#TokenMoney #PlotBuying #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
-            "publish_after_ist": "2026-12-27T15:00",
-            "source": "growth-hq",
-            "sha256": "cef39c4744306355d56d7336f8a6bf97b31090db5f1fd88ffe3bea97d5f35607",
-            "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
-        }
-    },
-    {
-        "held_reason": "Owner 21 Dec asked why photo posts went out; caption had Kanpur Road. Held until owner says yes. Not read by any publisher. To release, move 'item' back into queue_posts.json.",
-        "from": "queue_posts.json",
-        "item": {
-            "id": "2026-12-22-right-of-way",
-            "type": "image",
-            "platforms": [
-                "ig",
-                "fb"
-            ],
-            "files": [
-                "2026-12-22-right-of-way.jpg"
-            ],
-            "sha256": {
-                "2026-12-22-right-of-way.jpg": "577a8a19f44f13d14e2b86893e4fa032ee0167853cad16654ef4e682d4393a9b"
-            },
-            "caption": "Expressway ya highway ke paas plot? Check karein ki plot ki boundary road ki Right of Way ke bahar hai. RoW ke andar ka plot register nahi hota. Approved layout plan mein approach road bhi dekhein. Free checklist chahiye? WhatsApp par PAPERS bhejiye: +91 70806 66665. Call: +91 63927 71476. #Lucknow #KanpurRoad #PlotBuying #AviralInfratech",
-            "publish_after_ist": "2026-12-22T19:30",
-            "keyword": "PAPERS",
-            "checked_by": "growth-hq-visual",
-            "alt_text": "Tip card: plot outside road Right of Way",
-            "source": "news-thread",
-            "style": 1
-        }
-    }
+ {
+  "held_on": "2026-12-10",
+  "held_reason": "No-price rule: the video shows rupee and lakh figures. Not read by any publisher. To release, move 'item' back into queue.json.",
+  "item": {
+   "file": "stamp-reel-v3.mp4",
+   "caption": "Registry ke time stamp duty kitni lagegi? Circle rate dekh ke hi hisaab lagao. Save kar lo. WhatsApp +91 70806 66665 or call +91 63927 71476. #StampDuty #CircleRate #PlotInLucknow",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "sha256": "9edc3991e5a8a1433f4b5febaab447ad2f75b4aea91c1ee47a68072d6f73f2b4",
+   "last_frame_checked_by": "claude-visual",
+   "publish_after_ist": "2026-12-12T12:00"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_threads.json. Not read by any publisher. To release, move 'item' back into queue_threads.json with a new date.",
+  "item": {
+   "id": "2026-12-19-threads-am",
+   "type": "text",
+   "cta": true,
+   "text": "NRI hain aur Lucknow mein plot lena hai? Paisa NRE ya NRO account se jayega aur papers ka check video call par bhi ho sakta hai. Pehle papers, phir paisa.\n\nWhatsApp \"NRI\" on 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
+   "publish_after_ist": "2026-12-19T12:40",
+   "keyword": "NRI",
+   "checked_by": "claude"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_threads.json. Not read by any publisher. To release, move 'item' back into queue_threads.json with a new date.",
+  "item": {
+   "id": "2026-12-19-threads-pm",
+   "type": "text",
+   "cta": true,
+   "text": "NRI hain aur Lucknow mein plot dekh rahe hain? Paisa bhejne se pehle papers ki jaanch karwayein: khatauni, registry, EC. Video call par bhi papers dikhaye ja sakte hain.\n\nWhatsApp \"NRI\" on 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
+   "publish_after_ist": "2026-12-19T19:50",
+   "keyword": "NRI",
+   "checked_by": "claude"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_posts.json. Not read by any publisher. To release, move 'item' back into queue_posts.json with a new date.",
+  "item": {
+   "id": "2026-12-19-papers-tip",
+   "type": "image",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "files": [
+    "2026-12-19-papers-tip.jpg"
+   ],
+   "sha256": {
+    "2026-12-19-papers-tip.jpg": "b92169369672d7af3d71649285a6dbbf0ebf3098dda9ac9923d3c4704245b844"
+   },
+   "caption": "Registry se pehle yeh 3 papers zaroor dekhein: 1) Khatauni/khasra, zameen kiske naam hai. 2) Encumbrance certificate, girvi ya dispute to nahi. 3) Approved layout plan, plot no. aur road width. Free checklist chahiye? WhatsApp PAPERS to +91 70806 66665. #Lucknow #KanpurRoad #PlotBuying #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
+   "publish_after_ist": "2026-12-19T19:30",
+   "keyword": "PAPERS",
+   "checked_by": "growth-hq-visual",
+   "source": "news-thread",
+   "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 70806 66665"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_posts.json. Not read by any publisher. To release, move 'item' back into queue_posts.json with a new date.",
+  "item": {
+   "id": "2026-12-20-airport-cargo",
+   "type": "image",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "files": [
+    "2026-12-20-airport-cargo.jpg"
+   ],
+   "sha256": {
+    "2026-12-20-airport-cargo.jpg": "fa7ecc96864e3f33d3608af64d3710df7a76e472172cbb54e4784fe7fb1f2f1d"
+   },
+   "caption": "Lucknow airport ab passenger ke saath air-cargo gateway bhi ban raha hai (source: Times of India, 9 Dec 2026). Airport Kanpur Road se jura hai. Site visit se pehle apna safar time khud check karein. Checklist chahiye? WhatsApp CHECKLIST to +91 70806 66665. #Lucknow #KanpurRoad #AviralInfratech\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665",
+   "publish_after_ist": "2026-12-20T19:30",
+   "keyword": "CHECKLIST",
+   "checked_by": "growth-hq-visual",
+   "source": "news-thread",
+   "alt_text": "Aviral Infratech tip card, Kanpur Road Lucknow, WhatsApp 70806 66665"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_youtube.json. Not read by any publisher. To release, move 'item' back into queue_youtube.json with a new date.",
+  "item": {
+   "id": "2026-12-19-token-receipt-reel-yt",
+   "file": "2026-12-19-token-receipt-reel.mp4",
+   "title": "Token dene se pehle likhit mein kya lein #Shorts",
+   "description": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665\nhttps://wa.me/917080666665?text=PAPERS\n\n#Shorts #TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty",
+   "tags": [
+    "token amount",
+    "plot in Lucknow",
+    "property papers"
+   ],
+   "sha256": "aa8fa93846ed40e96aa2aee3bb1239e76399c88a4c15b4eacba1a96fd689f593",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-19T15:00"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue_youtube.json. Not read by any publisher. To release, move 'item' back into queue_youtube.json with a new date.",
+  "item": {
+   "id": "2026-12-20-saturday-desk-reel-yt",
+   "file": "2026-12-20-saturday-desk-reel.mp4",
+   "title": "Har Saturday free plot paper check #Shorts",
+   "description": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\n\nWhatsApp par PAPERS Bhejiye: +91 70806 66665\nhttps://wa.me/917080666665?text=PAPERS\n\n#Shorts #PlotPaperCheck #PlotInLucknow #LucknowProperty #Khatauni",
+   "tags": [
+    "plot paper check",
+    "plot in Lucknow",
+    "khatauni"
+   ],
+   "sha256": "6cc11e16800a90c876be98ff6a80b3e422a70df8b3068c3685dd76e28e06b020",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-20T15:00"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue.json. Not read by any publisher. To release, move 'item' back into queue.json with a new date.",
+  "item": {
+   "id": "2026-12-19-token-receipt-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-19-token-receipt-reel.mp4",
+   "caption": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
+   "per_platform_caption": {
+    "ig": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia",
+    "fb": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
+    "yt": "Token dene se pehle yeh 4 cheezein likhwao: kitna paisa aur kab, plot ki poori pehchaan (gata/khasra), registry ki tareekh aur baaki payment plan, aur receipt par sign ke saath apni copy.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp CHECKLIST to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#TokenAmount #PlotInLucknow #PropertyPapers #LucknowProperty #KanpurRoad #PlotBuyingTips #RealEstateIndia"
+   },
+   "yt_title": "Token dene se pehle likhit mein kya lein #Shorts",
+   "yt_privacy": "public",
+   "publish_after_ist": "2026-12-19T12:30",
+   "keyword": "CHECKLIST",
+   "style": 1,
+   "source": "growth-hq",
+   "sha256": "aa8fa93846ed40e96aa2aee3bb1239e76399c88a4c15b4eacba1a96fd689f593",
+   "last_frame_checked_by": "growth-hq: generated from text constants, no 70806; last frame and all slides viewed"
+  }
+ },
+ {
+  "held_on": "2026-12-18",
+  "held_reason": "Owner chose on 18 Dec: Naksha series runs alone 19-25 Dec. Moved from queue.json. Not read by any publisher. To release, move 'item' back into queue.json with a new date.",
+  "item": {
+   "id": "2026-12-20-saturday-desk-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-20-saturday-desk-reel.mp4",
+   "caption": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
+   "per_platform_caption": {
+    "ig": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips",
+    "fb": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.",
+    "yt": "Har Saturday, 11 AM se 2 PM: free plot paper check, Kanpur Road office pe. Kisi bhi plot ke papers le aao, hamara ho ya kisi aur ka, koi charge nahi. Khatauni, registry, layout aur case/loan check.\n\nFree paper check every Saturday, 11 AM-2 PM. WhatsApp PAPERS to +91 70806 66665.\nSave kar lo, dost ko bhejo jo plot kharid raha hai.\n\n#PlotPaperCheck #PlotInLucknow #LucknowProperty #KanpurRoad #PropertyPapers #Khatauni #PlotBuyingTips"
+   },
+   "yt_title": "Har Saturday free plot paper check #Shorts",
+   "yt_privacy": "public",
+   "publish_after_ist": "2026-12-20T12:30",
+   "keyword": "PAPERS",
+   "style": 1,
+   "source": "growth-hq",
+   "sha256": "6cc11e16800a90c876be98ff6a80b3e422a70df8b3068c3685dd76e28e06b020",
+   "last_frame_checked_by": "growth-hq: generated from text constants, no 70806; last frame and all slides viewed"
+  }
+ },
+ {
+  "held_on": "2026-12-19",
+  "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
+  "item": {
+   "id": "2026-12-21-khatauni-vs-khasra-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-21-khatauni-vs-khasra.mp4",
+   "caption": "Khatauni aur khasra ek hi cheez nahi hai. Khasra plot ka number hai, khatauni batati hai naam kiska hai. Dono ka milan karein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Khatauni #Khasra #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
+   "publish_after_ist": "2026-12-21T15:00",
+   "source": "growth-hq",
+   "sha256": "2d0dbac3e55152d0002df77c0a18f7e42a19d95226690f097be31ed576c1647b",
+   "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
+  }
+ },
+ {
+  "held_on": "2026-12-19",
+  "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
+  "item": {
+   "id": "2026-12-22-bainama-vs-registry-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-22-bainama-vs-registry.mp4",
+   "caption": "Bainama sirf agreement hai, ownership registry se transfer hoti hai. Bainama se pehle seller ka ID aur khatauni ki copy zaroor lein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Registry #Bainama #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
+   "publish_after_ist": "2026-12-22T15:00",
+   "source": "growth-hq",
+   "sha256": "0e05a44824d1d83ba748b55effa914dd6556490d921d179cc04feeaf33da77fe",
+   "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
+  }
+ },
+ {
+  "held_on": "2026-12-19",
+  "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
+  "item": {
+   "id": "2026-12-23-mutation-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-23-mutation.mp4",
+   "caption": "Registry ke baad mutation (dakhil-kharij) karwayein, tabhi records mein aapka naam chadhta hai.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par CHECKLIST Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Mutation #DakhilKharij #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
+   "publish_after_ist": "2026-12-23T15:00",
+   "source": "growth-hq",
+   "sha256": "3661b78c79ca7c557b479a0921153c5cf205963cd5168183bf2a530092ba9266",
+   "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
+  }
+ },
+ {
+  "held_on": "2026-12-19",
+  "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
+  "item": {
+   "id": "2026-12-24-encumbrance-certificate-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-24-encumbrance-certificate.mp4",
+   "caption": "Encumbrance Certificate mein loan ya mortgage, pichli registries aur poori history dekhein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#EncumbranceCertificate #EC #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
+   "publish_after_ist": "2026-12-24T15:00",
+   "source": "growth-hq",
+   "sha256": "939afcf9940d94f865d9d588d28d471f5fff8f48137d2d0f68daca8aaf7f05c1",
+   "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
+  }
+ },
+ {
+  "held_on": "2026-12-19",
+  "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
+  "item": {
+   "id": "2026-12-25-site-visit-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-25-site-visit.mp4",
+   "caption": "Rasta aur access, boundary aur naapi, aas-paas ki zameen. Site visit par yeh teen cheezein zaroor dekhein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par CHECKLIST Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#SiteVisit #PlotBuying #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
+   "publish_after_ist": "2026-12-25T15:00",
+   "source": "growth-hq",
+   "sha256": "2ed221b2a7a1c99bf0ba63783aee2309aa533326a21a092d68ed496fb5b94983",
+   "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
+  }
+ },
+ {
+  "held_on": "2026-12-19",
+  "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
+  "item": {
+   "id": "2026-12-26-nri-checks-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-26-nri-checks.mp4",
+   "caption": "NRI hain? Paisa baad mein, papers pehle. Video call par bhi papers dikhaye ja sakte hain.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par NRI Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#NRIProperty #Lucknow #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
+   "publish_after_ist": "2026-12-26T15:00",
+   "source": "growth-hq",
+   "sha256": "55572442ae016deaaa72d8380d52042139dfd4cfab038be12a672d6f55f134a6",
+   "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
+  }
+ },
+ {
+  "held_on": "2026-12-19",
+  "held_reason": "IG/FB volume: 4 reels a day with naksha and ghar-style series; owner to decide. Not read by any publisher. To release, move 'item' into queue.json.",
+  "item": {
+   "id": "2026-12-27-token-money-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-27-token-money.mp4",
+   "caption": "Likhit receipt, papers pehle, aur dues clear hain ya nahi. Token dene se pehle yeh teen cheezein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#TokenMoney #PlotBuying #PlotBuyingGuide #AviralInfratech #Lucknow #KanpurRoad",
+   "publish_after_ist": "2026-12-27T15:00",
+   "source": "growth-hq",
+   "sha256": "cef39c4744306355d56d7336f8a6bf97b31090db5f1fd88ffe3bea97d5f35607",
+   "last_frame_checked_by": "growth-hq: contact sheets of all 5 slides of every video viewed, hard cuts only, no overlap, 70806 66665 as WhatsApp number, 63927 71476 as call number, no price/RERA words"
+  }
+ },
+ {
+  "held_reason": "Owner 21 Dec asked why photo posts went out; caption had Kanpur Road. Held until owner says yes. Not read by any publisher. To release, move 'item' back into queue_posts.json.",
+  "from": "queue_posts.json",
+  "item": {
+   "id": "2026-12-22-right-of-way",
+   "type": "image",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "files": [
+    "2026-12-22-right-of-way.jpg"
+   ],
+   "sha256": {
+    "2026-12-22-right-of-way.jpg": "577a8a19f44f13d14e2b86893e4fa032ee0167853cad16654ef4e682d4393a9b"
+   },
+   "caption": "Expressway ya highway ke paas plot? Check karein ki plot ki boundary road ki Right of Way ke bahar hai. RoW ke andar ka plot register nahi hota. Approved layout plan mein approach road bhi dekhein. Free checklist chahiye? WhatsApp par PAPERS bhejiye: +91 70806 66665. Call: +91 63927 71476. #Lucknow #KanpurRoad #PlotBuying #AviralInfratech",
+   "publish_after_ist": "2026-12-22T19:30",
+   "keyword": "PAPERS",
+   "checked_by": "growth-hq-visual",
+   "alt_text": "Tip card: plot outside road Right of Way",
+   "source": "news-thread",
+   "style": 1
+  }
+ },
+ {
+  "held_reason": "owner 22 Dec: drop Khatauni vs Khasra",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-21-khatauni-vs-khasra-yt",
+   "file": "2026-12-21-khatauni-vs-khasra.mp4",
+   "title": "Khatauni vs Khasra: fark 30 second mein #Shorts",
+   "description": "Khatauni aur khasra ek hi cheez nahi hai. Khasra plot ka number hai, khatauni batati hai naam kiska hai. Dono ka milan karein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Khatauni #Khasra #PlotBuyingGuide #AviralInfratech #Lucknow #LucknowPlots\n\n#Shorts",
+   "tags": [
+    "Lucknow",
+    "plot buying",
+    "property papers",
+    "Lucknow plots"
+   ],
+   "sha256": "2d0dbac3e55152d0002df77c0a18f7e42a19d95226690f097be31ed576c1647b",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-21T15:00"
+  }
+ },
+ {
+  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-22-bainama-vs-registry-yt",
+   "file": "2026-12-22-bainama-vs-registry.mp4",
+   "title": "Bainama vs registry: kaun sa pehle? #Shorts",
+   "description": "Bainama sirf agreement hai, ownership registry se transfer hoti hai. Bainama se pehle seller ka ID aur khatauni ki copy zaroor lein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Registry #Bainama #PlotBuyingGuide #AviralInfratech #Lucknow #LucknowPlots\n\n#Shorts",
+   "tags": [
+    "Lucknow",
+    "plot buying",
+    "property papers",
+    "Lucknow plots"
+   ],
+   "sha256": "0e05a44824d1d83ba748b55effa914dd6556490d921d179cc04feeaf33da77fe",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-22T15:00"
+  }
+ },
+ {
+  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-23-mutation-yt",
+   "file": "2026-12-23-mutation.mp4",
+   "title": "Registry ke baad mutation kyun zaroori hai #Shorts",
+   "description": "Registry ke baad mutation (dakhil-kharij) karwayein, tabhi records mein aapka naam chadhta hai.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par CHECKLIST Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#Mutation #DakhilKharij #PlotBuyingGuide #AviralInfratech #Lucknow #LucknowPlots\n\n#Shorts",
+   "tags": [
+    "Lucknow",
+    "plot buying",
+    "property papers",
+    "Lucknow plots"
+   ],
+   "sha256": "3661b78c79ca7c557b479a0921153c5cf205963cd5168183bf2a530092ba9266",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-23T15:00"
+  }
+ },
+ {
+  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-24-encumbrance-certificate-yt",
+   "file": "2026-12-24-encumbrance-certificate.mp4",
+   "title": "EC mein kya dekhna hai? 3 checks #Shorts",
+   "description": "Encumbrance Certificate mein loan ya mortgage, pichli registries aur poori history dekhein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#EncumbranceCertificate #EC #PlotBuyingGuide #AviralInfratech #Lucknow #LucknowPlots\n\n#Shorts",
+   "tags": [
+    "Lucknow",
+    "plot buying",
+    "property papers",
+    "Lucknow plots"
+   ],
+   "sha256": "939afcf9940d94f865d9d588d28d471f5fff8f48137d2d0f68daca8aaf7f05c1",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-24T15:00"
+  }
+ },
+ {
+  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-25-site-visit-yt",
+   "file": "2026-12-25-site-visit.mp4",
+   "title": "Site visit par ye 3 cheezein dekhein #Shorts",
+   "description": "Rasta aur access, boundary aur naapi, aas-paas ki zameen. Site visit par yeh teen cheezein zaroor dekhein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par CHECKLIST Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#SiteVisit #PlotBuying #PlotBuyingGuide #AviralInfratech #Lucknow #LucknowPlots\n\n#Shorts",
+   "tags": [
+    "Lucknow",
+    "plot buying",
+    "property papers",
+    "Lucknow plots"
+   ],
+   "sha256": "2ed221b2a7a1c99bf0ba63783aee2309aa533326a21a092d68ed496fb5b94983",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-25T15:00"
+  }
+ },
+ {
+  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-26-nri-checks-yt",
+   "file": "2026-12-26-nri-checks.mp4",
+   "title": "NRI hain? Paisa bhejne se pehle papers dekhein #Shorts",
+   "description": "NRI hain? Paisa baad mein, papers pehle. Video call par bhi papers dikhaye ja sakte hain.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par NRI Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#NRIProperty #Lucknow #PlotBuyingGuide #AviralInfratech #Lucknow #LucknowPlots\n\n#Shorts",
+   "tags": [
+    "Lucknow",
+    "plot buying",
+    "property papers",
+    "Lucknow plots"
+   ],
+   "sha256": "55572442ae016deaaa72d8380d52042139dfd4cfab038be12a672d6f55f134a6",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-26T15:00"
+  }
+ },
+ {
+  "held_reason": "owner 22 Dec asked where the 3 PM YouTube set came from; held until he watches and says yes",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-27-token-money-yt",
+   "file": "2026-12-27-token-money.mp4",
+   "title": "Token dene se pehle 3 cheezein #Shorts",
+   "description": "Likhit receipt, papers pehle, aur dues clear hain ya nahi. Token dene se pehle yeh teen cheezein.\n\nFree paper check every Saturday, 11 AM-2 PM.\nWhatsApp par PAPERS Bhejiye: +91 70806 66665. Call: +91 63927 71476.\nSave kar lo, dost ko bhejo.\n\n#TokenMoney #PlotBuying #PlotBuyingGuide #AviralInfratech #Lucknow #LucknowPlots\n\n#Shorts",
+   "tags": [
+    "Lucknow",
+    "plot buying",
+    "property papers",
+    "Lucknow plots"
+   ],
+   "sha256": "cef39c4744306355d56d7336f8a6bf97b31090db5f1fd88ffe3bea97d5f35607",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-27T15:00"
+  }
+ }
 ]
