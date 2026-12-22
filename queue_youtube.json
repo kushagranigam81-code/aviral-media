@@ -187,7 +187,7 @@
   ],
   "sha256": "fd8acd493427da21cfa8ed334c28233613fdbd3d0c1117681d818f11f7e2cee0",
   "privacy": "public",
-  "upload_after_ist": "2026-12-21T12:35"
+  "upload_after_ist": "2026-12-22T08:00"
  },
  {
   "id": "2026-12-21-naksha-ep06-b-yt",
@@ -201,7 +201,7 @@
   ],
   "sha256": "01521868019e10cc3f4fd9038a9d9f4abf9dbfa3843c6ca6af31a52ec3ca7168",
   "privacy": "public",
-  "upload_after_ist": "2026-12-21T19:35"
+  "upload_after_ist": "2026-12-22T08:03"
  },
  {
   "id": "2026-12-22-naksha-ep07-a-yt",
@@ -358,7 +358,7 @@
   ],
   "sha256": "0697538e11dbecd245c4f80b9a811ce355e32691f510ab3030201f777772f5fe",
   "privacy": "public",
-  "upload_after_ist": "2026-12-21T17:35",
+  "upload_after_ist": "2026-12-22T08:02",
   "cost_estimate_ok": true
  },
  {
@@ -374,7 +374,7 @@
   ],
   "sha256": "2d0dbac3e55152d0002df77c0a18f7e42a19d95226690f097be31ed576c1647b",
   "privacy": "public",
-  "upload_after_ist": "2026-12-21T15:00"
+  "upload_after_ist": "2026-12-22T08:01"
  },
  {
   "id": "2026-12-22-bainama-vs-registry-yt",
