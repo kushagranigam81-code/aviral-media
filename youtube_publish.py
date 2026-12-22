@@ -81,7 +81,7 @@ def main():
     q = json.load(open("queue_youtube.json")) if os.path.exists("queue_youtube.json") else []
     posted = json.load(open("posted_youtube.json")) if os.path.exists("posted_youtube.json") else {}
     if not DRY and not (8 <= now().hour < 23): print("outside posting window (8 AM-11 PM IST): nothing uploaded"); return
-    tok = None; done = 0
+    tok = None; done = 0; failed = []
     if DRY and os.environ.get("YT_REFRESH_TOKEN"):    # test runs prove the keys work; the key is never printed
         token(); print("YouTube sign-in OK")
     for it in q:
@@ -89,7 +89,10 @@ def main():
         due = dt.datetime.fromisoformat(it["upload_after_ist"]).replace(tzinfo=IST) if "upload_after_ist" in it else now()
         if due > now() or done >= 1: continue         # max 1 upload per run (quota discipline)
         if due.date() < now().date() and not it.get("publish_at"): continue      # its day is over: never carried to another day
-        path = os.path.join("approved", it["file"]); check(it, path)
+        path = os.path.join("approved", it["file"])
+        try: check(it, path)
+        except SystemExit:                            # one failed safety check skips only that item; the rest still go out
+            failed.append(it["id"]); print("SKIPPED (failed safety check):", it["id"]); continue
         print(("DRY-RUN " if DRY else "") + "upload", it["id"])
         if DRY: continue
         tok = tok or token(); vid = upload(it, path, tok)
@@ -98,4 +101,5 @@ def main():
         with open("posted_log.csv", "a", newline="") as f: csv.writer(f).writerow([now().date(), f"{now():%H:%M}", "yt", it["id"], vid, it["title"][:80]])
         done += 1
     print("done", done)
+    if failed: die(f"{len(failed)} item(s) failed the safety check and were skipped: {', '.join(failed)}")
 if __name__ == "__main__": main()
