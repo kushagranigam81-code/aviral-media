@@ -305,7 +305,7 @@
   }
  },
  {
-  "held_reason": "Owner 21 Dec asked why photo posts went out; caption had Kanpur Road. Held until owner says yes. Not read by any publisher. To release, move 'item' back into queue_posts.json.",
+  "held_reason": "owner 22 Dec: \"drop it\". Never post.",
   "from": "queue_posts.json",
   "item": {
    "id": "2026-12-22-right-of-way",
