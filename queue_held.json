@@ -461,5 +461,139 @@
    "privacy": "public",
    "upload_after_ist": "2026-12-27T15:00"
   }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue.json",
+  "item": {
+   "id": "2026-12-26-3d-ghar-e1-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-26-3d-ghar-e1.mp4",
+   "caption": "Lucknow mein sirf 20 foot chauda plot? Phir bhi aisa ghar ban sakta hai 🏡\nKhaali plot se poora ghar, 40 second mein.\n\n1. Neeche stilt parking: ground floor khula aur hawadaar\n2. Seedhi ek side ki deewar ke saath, upar skylight: beech ke kamron tak dhoop\n3. Lakdi ke louvers: dhoop bhi ruke, privacy bhi\n4. Chhat par chhota garden: shaam ki chai ka spot\n\nAapke plot ki chaudai kitni hai? Comment mein likho 👇\nApne plot par ghar 3D mein dekho: aviralinfratech.com/plot-to-home/\nWhatsApp 70806 66665 | Call 63927 71476\n\nVoiceover: AI · Visuals: AI illustration, sample design (not an Aviral project)\n#lucknow #lucknowhomes #narrowhouse #gharkadesign #Dharalekh",
+   "publish_after_ist": "2026-12-26T17:30",
+   "source": "reels-thread (3D house week, owner OK 23 Dec)",
+   "sha256": "748ff9b061a0424925b158b8540b463b78420bec892ce06b0c1f89181be42677",
+   "last_frame_checked_by": "claude 23 Dec: frames viewed (logo, AI illustration label, comment/share/save end card)"
+  }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue.json",
+  "item": {
+   "id": "2026-12-27-3d-ghar-e2-reel",
+   "type": "reel",
+   "platforms": [
+    "ig",
+    "fb"
+   ],
+   "file": "2026-12-27-3d-ghar-e2.mp4",
+   "caption": "Corner plot mila hai? Zyaadatar log iska aadha fayda gawa dete hain 🏡\n\n1. Dono sadkon ki taraf facade design karo: ghar dugna bada dikhega\n2. Corner par ghoomti balcony: har kamre ko hawa aur view\n3. Corner ke bade sheeshe par louvers: roshni poori, privacy bhi\n4. Gate chhoti gali ki taraf: aana-jaana surakshit\n\nCorner plot ya normal plot, aapki pasand? Comment karo 👇\nApne plot par ghar 3D mein dekho: aviralinfratech.com/plot-to-home/\nWhatsApp 70806 66665 | Call 63927 71476\n\nVoiceover: AI · Visuals: AI illustration, sample design (not an Aviral project)\n#lucknow #lucknowhomes #cornerplot #gharkadesign #Dharalekh",
+   "publish_after_ist": "2026-12-27T17:30",
+   "source": "reels-thread (3D house week, owner OK 23 Dec)",
+   "sha256": "46fb4064cfd2b3243e7cd6d9e606741ced15895bc856a2b8970bcb3ae05867ab",
+   "last_frame_checked_by": "claude 23 Dec: frames viewed (logo, AI illustration label, comment/share/save end card)"
+  }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-26-3d-ghar-e1-yt",
+   "file": "2026-12-26-3d-ghar-e1.mp4",
+   "title": "20 foot ke plot par aisa ghar? 🏡 | Lucknow | Aviral #Shorts",
+   "description": "Lucknow mein sirf 20 foot chauda plot? Phir bhi aisa ghar ban sakta hai 🏡\nKhaali plot se poora ghar, 40 second mein.\n\n1. Neeche stilt parking: ground floor khula aur hawadaar\n2. Seedhi ek side ki deewar ke saath, upar skylight: beech ke kamron tak dhoop\n3. Lakdi ke louvers: dhoop bhi ruke, privacy bhi\n4. Chhat par chhota garden: shaam ki chai ka spot\n\nAapke plot ki chaudai kitni hai? Comment mein likho 👇\nApne plot par ghar 3D mein dekho: aviralinfratech.com/plot-to-home/\nWhatsApp 70806 66665 | Call 63927 71476\n\nVoiceover: AI · Visuals: AI illustration, sample design (not an Aviral project)\n#lucknow #lucknowhomes #narrowhouse #gharkadesign #Dharalekh\n\n#Shorts",
+   "tags": [
+    "Lucknow house design",
+    "3D ghar",
+    "ghar ka naksha",
+    "Aviral Infratech",
+    "Dharalekh"
+   ],
+   "sha256": "748ff9b061a0424925b158b8540b463b78420bec892ce06b0c1f89181be42677",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-26T17:35",
+   "playlist": "3D Ghar"
+  }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-27-3d-ghar-e2-yt",
+   "file": "2026-12-27-3d-ghar-e2.mp4",
+   "title": "Corner plot hai? Aise design karo 🏡 | Lucknow | Aviral #Shorts",
+   "description": "Corner plot mila hai? Zyaadatar log iska aadha fayda gawa dete hain 🏡\n\n1. Dono sadkon ki taraf facade design karo: ghar dugna bada dikhega\n2. Corner par ghoomti balcony: har kamre ko hawa aur view\n3. Corner ke bade sheeshe par louvers: roshni poori, privacy bhi\n4. Gate chhoti gali ki taraf: aana-jaana surakshit\n\nCorner plot ya normal plot, aapki pasand? Comment karo 👇\nApne plot par ghar 3D mein dekho: aviralinfratech.com/plot-to-home/\nWhatsApp 70806 66665 | Call 63927 71476\n\nVoiceover: AI · Visuals: AI illustration, sample design (not an Aviral project)\n#lucknow #lucknowhomes #cornerplot #gharkadesign #Dharalekh\n\n#Shorts",
+   "tags": [
+    "Lucknow house design",
+    "3D ghar",
+    "ghar ka naksha",
+    "Aviral Infratech",
+    "Dharalekh"
+   ],
+   "sha256": "46fb4064cfd2b3243e7cd6d9e606741ced15895bc856a2b8970bcb3ae05867ab",
+   "privacy": "public",
+   "upload_after_ist": "2026-12-27T17:35",
+   "playlist": "3D Ghar"
+  }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue_telegram.json",
+  "item": {
+   "id": "2026-12-26-3d-ghar-e1-telegram",
+   "type": "video",
+   "video": "2026-12-26-3d-ghar-e1-tg.mp4",
+   "sha256": "d5299aa817b7be062ed45a2cf87d317c1444ef832edd36ee4ee53ed6121f07ef",
+   "checked_by": "claude 23 Dec: frames viewed (logo, AI illustration label, comment/share/save end card)",
+   "cta": false,
+   "publish_after_ist": "2026-12-26T17:35",
+   "text": "Lucknow mein sirf 20 foot chauda plot? Phir bhi aisa ghar ban sakta hai 🏡\nKhaali plot se poora ghar, 40 second mein.\n\n1. Neeche stilt parking: ground floor khula aur hawadaar\n2. Seedhi ek side ki deewar ke saath, upar skylight: beech ke kamron tak dhoop\n3. Lakdi ke louvers: dhoop bhi ruke, privacy bhi\n4. Chhat par chhota garden: shaam ki chai ka spot\n\nAapke plot ki chaudai kitni hai? Comment mein likho 👇\nApne plot par ghar 3D mein dekho: aviralinfratech.com/plot-to-home/\nWhatsApp 70806 66665 | Call 63927 71476\n\nVoiceover: AI · Visuals: AI illustration, sample design (not an Aviral project)\n#lucknow #lucknowhomes #narrowhouse #gharkadesign #Dharalekh"
+  }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue_telegram.json",
+  "item": {
+   "id": "2026-12-27-3d-ghar-e2-telegram",
+   "type": "video",
+   "video": "2026-12-27-3d-ghar-e2-tg.mp4",
+   "sha256": "7269da186ffa8f79a26211739ef93f66c0e55ca750505bd59cd7aa07caca2443",
+   "checked_by": "claude 23 Dec: frames viewed (logo, AI illustration label, comment/share/save end card)",
+   "cta": false,
+   "publish_after_ist": "2026-12-27T17:35",
+   "text": "Corner plot mila hai? Zyaadatar log iska aadha fayda gawa dete hain 🏡\n\n1. Dono sadkon ki taraf facade design karo: ghar dugna bada dikhega\n2. Corner par ghoomti balcony: har kamre ko hawa aur view\n3. Corner ke bade sheeshe par louvers: roshni poori, privacy bhi\n4. Gate chhoti gali ki taraf: aana-jaana surakshit\n\nCorner plot ya normal plot, aapki pasand? Comment karo 👇\nApne plot par ghar 3D mein dekho: aviralinfratech.com/plot-to-home/\nWhatsApp 70806 66665 | Call 63927 71476\n\nVoiceover: AI · Visuals: AI illustration, sample design (not an Aviral project)\n#lucknow #lucknowhomes #cornerplot #gharkadesign #Dharalekh"
+  }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue_threads.json",
+  "item": {
+   "id": "2026-12-26-3d-ghar-e1-threads",
+   "type": "video",
+   "cta": false,
+   "publish_after_ist": "2026-12-26T17:45",
+   "text": "Lucknow mein sirf 20 foot chauda plot? Phir bhi aisa ghar ban sakta hai 🏡\nKhaali plot se poora ghar, 40 second mein.\n\nAapke plot ki chaudai kitni hai? Comment mein likho 👇\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI · Visuals: AI illustration #Dharalekh",
+   "checked_by": "claude 23 Dec: frames viewed (logo, AI illustration label, comment/share/save end card)",
+   "video": "2026-12-26-3d-ghar-e1.mp4",
+   "sha256": "748ff9b061a0424925b158b8540b463b78420bec892ce06b0c1f89181be42677"
+  }
+ },
+ {
+  "held_reason": "3D house thread 23 Dec: E1/E2 fail owner's quality rule (mostly stills); hold until upgraded versions arrive. Old 30fps files.",
+  "from": "queue_threads.json",
+  "item": {
+   "id": "2026-12-27-3d-ghar-e2-threads",
+   "type": "video",
+   "cta": false,
+   "publish_after_ist": "2026-12-27T17:45",
+   "text": "Corner plot mila hai? Zyaadatar log iska aadha fayda gawa dete hain 🏡\n\nCorner plot ya normal plot, aapki pasand? Comment karo 👇\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI · Visuals: AI illustration #Dharalekh",
+   "checked_by": "claude 23 Dec: frames viewed (logo, AI illustration label, comment/share/save end card)",
+   "video": "2026-12-27-3d-ghar-e2.mp4",
+   "sha256": "46fb4064cfd2b3243e7cd6d9e606741ced15895bc856a2b8970bcb3ae05867ab"
+  }
  }
 ]
