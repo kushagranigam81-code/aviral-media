@@ -810,5 +810,19 @@
         "source": "reels-thread (3D house week, owner OK 23 Dec)",
         "sha256": "46fb4064cfd2b3243e7cd6d9e606741ced15895bc856a2b8970bcb3ae05867ab",
         "last_frame_checked_by": "claude 23 Dec: frames viewed (logo, AI illustration label, comment/share/save end card)"
+    },
+    {
+        "id": "2026-12-24-christmas-reel",
+        "type": "reel",
+        "platforms": [
+            "ig",
+            "fb"
+        ],
+        "file": "2026-12-24-christmas-santa-ki-chitthi.mp4",
+        "caption": "Lucknow mein apna ghar... kuch sapne bachche chitthi mein likhte hain ❤️\n\n7 saal ki Pari ne Santa se khilona nahi maanga.\nUsne Papa ke liye ek ghar maanga.\n\nKuch Santa laal kapde nahi pehente... unhe Papa kehte hain.\n\nApne Papa ko ye video bhejo 🎄\nAur batao: aapke ghar mein star kahan lagega?\n\nMerry Christmas, Aviral Infratech ki taraf se.\n\nCall 63927 71476 | WhatsApp 70806 66665\n\nKahani kaalpanik hai · Voiceover: AI · Visuals: AI illustration (not an Aviral project)\n#lucknow #merrychristmas #papa #apnaghar #Dharalekh",
+        "publish_after_ist": "2026-12-24T19:30",
+        "source": "festive thread (owner card OK 23 Dec)",
+        "sha256": "de97659c0acb28a4123b84970aad1366edeccc60a370368be46f3cf67fc71761",
+        "last_frame_checked_by": "claude 23 Dec"
     }
 ]
