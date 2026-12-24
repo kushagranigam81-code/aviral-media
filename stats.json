@@ -83,14 +83,28 @@
    "fb": 11,
    "ig": 113,
    "ig_media": 47
+  },
+  {
+   "date": "2026-12-24",
+   "fb": 11,
+   "ig": 113,
+   "ig_media": 48
   }
  ],
  "fb_insights": {},
  "ig_insights": {},
  "ig_posts": [
   {
-   "id": "17960456031304405",
+   "id": "18006503808106349",
    "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhUWjABq70n/",
+   "timestamp": "2026-12-24T04:33:45+0000"
+  },
+  {
+   "id": "17960456031304405",
+   "comments_count": 1,
    "like_count": 2,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhSy-9Zil-3/",
@@ -98,8 +112,8 @@
   },
   {
    "id": "18353032552250726",
-   "comments_count": 0,
-   "like_count": 10,
+   "comments_count": 1,
+   "like_count": 12,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhSlR3GhxXE/",
    "timestamp": "2026-12-23T12:04:03+0000"
@@ -115,7 +129,7 @@
   {
    "id": "18138900790673269",
    "comments_count": 1,
-   "like_count": 7,
+   "like_count": 8,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhRxsAvhPJu/",
    "timestamp": "2026-12-23T04:32:29+0000"
@@ -123,7 +137,7 @@
   {
    "id": "18145929619622741",
    "comments_count": 2,
-   "like_count": 6,
+   "like_count": 7,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhQOGVWTDau/",
    "timestamp": "2026-12-22T14:02:16+0000"
@@ -175,14 +189,6 @@
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhM5NZKFU5R/",
    "timestamp": "2026-12-21T07:01:52+0000"
-  },
-  {
-   "id": "18140128702782214",
-   "comments_count": 0,
-   "like_count": 12,
-   "media_product_type": "REELS",
-   "permalink": "https://www.instagram.com/reel/DhLEdMGOs8a/",
-   "timestamp": "2026-12-20T14:02:00+0000"
   }
  ],
  "fb": {
@@ -194,8 +200,8 @@
  "ig": {
   "id": "17841472215305990",
   "followers_count": 113,
-  "media_count": 47,
+  "media_count": 48,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-23T23:27+05:30"
+ "updated": "2026-12-24T10:04+05:30"
 }
