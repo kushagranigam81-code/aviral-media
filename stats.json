@@ -96,8 +96,8 @@
  "ig_posts": [
   {
    "id": "18116708516638094",
-   "comments_count": 0,
-   "like_count": 0,
+   "comments_count": 1,
+   "like_count": 1,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhVXvZgua-_/",
    "timestamp": "2026-12-24T14:03:02+0000"
@@ -203,5 +203,5 @@
   "media_count": 51,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-24T19:35+05:30"
+ "updated": "2026-12-24T19:52+05:30"
 }
