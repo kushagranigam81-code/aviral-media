@@ -93,7 +93,7 @@
   {
    "date": "2026-12-25",
    "fb": 12,
-   "ig": 121,
+   "ig": 122,
    "ig_media": 56
   }
  ],
@@ -111,7 +111,7 @@
   {
    "id": "18105634010071199",
    "comments_count": 0,
-   "like_count": 0,
+   "like_count": 1,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhXu0Y1FAPA/",
    "timestamp": "2026-12-25T12:03:37+0000"
@@ -205,9 +205,9 @@
  },
  "ig": {
   "id": "17841472215305990",
-  "followers_count": 121,
+  "followers_count": 122,
   "media_count": 56,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-25T21:12+05:30"
+ "updated": "2026-12-25T21:59+05:30"
 }
