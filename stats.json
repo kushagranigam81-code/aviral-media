@@ -110,7 +110,7 @@
   },
   {
    "date": "2026-12-28",
-   "fb": 12,
+   "fb": 13,
    "ig": 156,
    "ig_media": 67
   }
@@ -121,7 +121,7 @@
   {
    "id": "18028431899959298",
    "comments_count": 0,
-   "like_count": 0,
+   "like_count": 1,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhfrIrcpWIM/",
    "timestamp": "2026-12-28T14:04:58+0000"
@@ -129,7 +129,7 @@
   {
    "id": "18027634967971137",
    "comments_count": 0,
-   "like_count": 8,
+   "like_count": 10,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhfdRQku0ZX/",
    "timestamp": "2026-12-28T12:03:27+0000"
@@ -217,8 +217,8 @@
  ],
  "fb": {
   "name": "Aviral Infratech Pvt Ltd",
-  "fan_count": 12,
-  "followers_count": 12,
+  "fan_count": 13,
+  "followers_count": 13,
   "id": "1408297795709670"
  },
  "ig": {
@@ -227,5 +227,5 @@
   "media_count": 67,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-28T20:10+05:30"
+ "updated": "2026-12-28T21:00+05:30"
 }
