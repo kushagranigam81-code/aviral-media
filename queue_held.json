@@ -696,5 +696,26 @@
    "upload_after_ist": "2027-01-01T19:35",
    "playlist": "Unit Ka Jaadu"
   }
+ },
+ {
+  "held_on": "2026-12-29",
+  "held_reason": "YouTube 2/day (owner 29 Dec): 2 Jan 12:35 slot given to the Tirchha plot Short (owner yes 29 Dec). Can be re-queued on a later free YouTube day.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-31-unit-ka-jaadu-ep12-yt",
+   "file": "2026-12-31-unit-ka-jaadu-ep12.mp4",
+   "title": "प्लॉट, बिल्ट-अप और कारपेट एरिया में फर्क? Plot vs Built Up vs Carpet Area Lucknow #Shorts",
+   "description": "Plot area built up area carpet area difference\nKal ka jawab: 1345 sq ft. Teeno area alag!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #CarpetArea #BuiltUpArea #LucknowRealEstate #UnitKaJaadu\n\n#Shorts #Dharalekh",
+   "tags": [
+    "Lucknow plot",
+    "gaj to sq ft",
+    "plot size",
+    "Unit Ka Jaadu"
+   ],
+   "sha256": "c42624e7de57b36f72f98ae10b361d1c90d50dbc0b650a3fadb4928298237006",
+   "privacy": "public",
+   "upload_after_ist": "2027-01-02T12:35",
+   "playlist": "Unit Ka Jaadu"
+  }
  }
 ]
