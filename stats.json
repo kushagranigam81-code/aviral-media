@@ -118,12 +118,20 @@
    "date": "2026-12-29",
    "fb": 13,
    "ig": 159,
-   "ig_media": 67
+   "ig_media": 68
   }
  ],
  "fb_insights": {},
  "ig_insights": {},
  "ig_posts": [
+  {
+   "id": "17880140988593907",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dhhf0VgOcFG/",
+   "timestamp": "2026-12-29T07:04:23+0000"
+  },
   {
    "id": "18028431899959298",
    "comments_count": 0,
@@ -135,7 +143,7 @@
   {
    "id": "18027634967971137",
    "comments_count": 1,
-   "like_count": 23,
+   "like_count": 27,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhfdRQku0ZX/",
    "timestamp": "2026-12-28T12:03:27+0000"
@@ -211,27 +219,19 @@
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhZgFIcT-Dw/",
    "timestamp": "2026-12-26T04:33:25+0000"
-  },
-  {
-   "id": "18135505348877746",
-   "comments_count": 1,
-   "like_count": 4,
-   "media_product_type": "REELS",
-   "permalink": "https://www.instagram.com/reel/DhX8gQ3NttH/",
-   "timestamp": "2026-12-25T14:02:28+0000"
   }
  ],
  "fb": {
+  "id": "1408297795709670",
   "name": "Aviral Infratech Pvt Ltd",
   "fan_count": 13,
-  "followers_count": 13,
-  "id": "1408297795709670"
+  "followers_count": 13
  },
  "ig": {
   "id": "17841472215305990",
   "followers_count": 159,
-  "media_count": 67,
+  "media_count": 68,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-29T10:20+05:30"
+ "updated": "2026-12-29T12:35+05:30"
 }
