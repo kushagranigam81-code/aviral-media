@@ -139,7 +139,7 @@
   {
    "id": "18210259426331479",
    "comments_count": 0,
-   "like_count": 0,
+   "like_count": 1,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhnZZ55INao/",
    "timestamp": "2026-12-31T14:03:36+0000"
@@ -147,7 +147,7 @@
   {
    "id": "18008127066040794",
    "comments_count": 0,
-   "like_count": 11,
+   "like_count": 15,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhnLnj_B8mZ/",
    "timestamp": "2026-12-31T12:03:18+0000"
@@ -245,5 +245,5 @@
   "media_count": 77,
   "username": "aviral.infratech"
  },
- "updated": "2026-12-31T19:52+05:30"
+ "updated": "2026-12-31T20:28+05:30"
 }
