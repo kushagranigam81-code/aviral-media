@@ -3,7 +3,7 @@
 Separate from the reel publisher so it cannot disturb it. Same safety rules. Dry run by default (DRY_RUN=0 to publish).
 Queue: queue_posts.json. Images live in approved_images/ and are served from GitHub Pages."""
 import csv, datetime as dt, hashlib, json, os, subprocess, sys, tempfile, time, urllib.parse, urllib.request
-V = "https://graph.facebook.com/v21.0"
+V = "https://graph.facebook.com/v25.0"
 BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved_images/")
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only check: can the publisher's token reach the Aviral Instagram account? Posts nothing."""
 import json, os, sys, urllib.error, urllib.parse, urllib.request
-V = "https://graph.facebook.com/v21.0"
+V = "https://graph.facebook.com/v25.0"
 tok, ig = os.environ.get("META_TOKEN", ""), os.environ.get("IG_ID", "")
 if ig != "17841472215305990": sys.exit("STOP: IG_ID is not the Aviral Instagram account")
 

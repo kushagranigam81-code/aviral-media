@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily account stats for the command-central app (official Graph API, read-only). Writes stats.json. Needs META_TOKEN."""
 import datetime as dt, json, os, urllib.parse, urllib.request
-V = "https://graph.facebook.com/v21.0"; IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+V = "https://graph.facebook.com/v25.0"; IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 tok = os.environ.get("META_TOKEN"); 
 if not tok: raise SystemExit("no token: skipping stats")
 def g(path, **p):

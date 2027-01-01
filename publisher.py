@@ -3,7 +3,7 @@
 Runs in GitHub Actions on a timer (free). Secrets come ONLY from environment (GitHub secrets): META_TOKEN, IG_ID, PAGE_ID.
 Default is DRY RUN; set DRY_RUN=0 to publish. YouTube is NOT handled here (use YouTube Studio scheduling)."""
 import csv, datetime as dt, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
-V = "https://graph.facebook.com/v21.0"
+V = "https://graph.facebook.com/v25.0"
 BASE = os.environ.get("MEDIA_BASE_URL", "https://kushagranigam81-code.github.io/aviral-media/approved/")
 DRY = os.environ.get("DRY_RUN", "1") != "0"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
