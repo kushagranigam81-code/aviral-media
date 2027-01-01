@@ -699,5 +699,27 @@
    "upload_after_ist": "2027-01-06T12:35",
    "playlist": "Unit Ka Jaadu"
   }
+ },
+ {
+  "held_on": "2027-01-01",
+  "held_reason": "YouTube 2/day: slot given to a 5 baatein Short (owner card 1 Jan). Re-queue on a free YouTube day.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-30-unit-ka-jaadu-ep09-yt",
+   "ocr_rera_reviewed": "claude 27 Dec: v3 file, OCR read sweater texture at 14 s as rera; frame viewed, no RERA text",
+   "file": "2026-12-30-unit-ka-jaadu-ep09.mp4",
+   "title": "खतौनी में हेक्टेयर को स्क्वायर फीट कैसे बदलें? Hectare to Sq Ft Khatauni Lucknow #Shorts",
+   "description": "Khatauni mein hectare ko square feet mein kaise badlein\n0.0100 ha = 100 sq m = 1076 sq ft\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#Khatauni #LucknowPlots #HectareToSqft #PlotInLucknow #UnitKaJaadu\n\n#Shorts #Dharalekh",
+   "tags": [
+    "Lucknow plot",
+    "gaj to sq ft",
+    "plot size",
+    "Unit Ka Jaadu"
+   ],
+   "sha256": "aaea1fb03a45b32faf1fa1177e099b5955312eb9334979ecec29ec27f40428d8",
+   "privacy": "public",
+   "upload_after_ist": "2027-01-05T17:35",
+   "playlist": "Unit Ka Jaadu"
+  }
  }
 ]

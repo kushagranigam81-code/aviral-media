@@ -871,23 +871,6 @@
   "ocr_rera_reviewed": "2026-12-29: frames 089/118/147/185/188 viewed, OCR noise on Hindi captions, no RERA text"
  },
  {
-  "id": "2026-12-30-unit-ka-jaadu-ep09-yt",
-  "ocr_rera_reviewed": "claude 27 Dec: v3 file, OCR read sweater texture at 14 s as rera; frame viewed, no RERA text",
-  "file": "2026-12-30-unit-ka-jaadu-ep09.mp4",
-  "title": "खतौनी में हेक्टेयर को स्क्वायर फीट कैसे बदलें? Hectare to Sq Ft Khatauni Lucknow #Shorts",
-  "description": "Khatauni mein hectare ko square feet mein kaise badlein\n0.0100 ha = 100 sq m = 1076 sq ft\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#Khatauni #LucknowPlots #HectareToSqft #PlotInLucknow #UnitKaJaadu\n\n#Shorts #Dharalekh",
-  "tags": [
-   "Lucknow plot",
-   "gaj to sq ft",
-   "plot size",
-   "Unit Ka Jaadu"
-  ],
-  "sha256": "aaea1fb03a45b32faf1fa1177e099b5955312eb9334979ecec29ec27f40428d8",
-  "privacy": "public",
-  "upload_after_ist": "2027-01-05T17:35",
-  "playlist": "Unit Ka Jaadu"
- },
- {
   "id": "2027-01-03-5b-r1-5-papers-yt",
   "file": "2027-01-03-5b-r1-5-papers.mp4",
   "title": "प्लॉट लेने से पहले कौन से 5 पेपर देखें? Plot Documents Checklist Lucknow #Shorts",
@@ -1100,5 +1083,22 @@
   "privacy": "public",
   "upload_after_ist": "2027-01-06T12:35",
   "ocr_rera_reviewed": "2027-01-01: frame 050 viewed, house facade + end card misread, no RERA text"
+ },
+ {
+  "id": "2027-01-05-5b-r2-naksha-ki-5-galtiyan-yt",
+  "file": "2027-01-05-5b-r2-naksha-ki-5-galtiyan.mp4",
+  "title": "घर का नक्शा बनवाते समय कौन सी 5 गलतियां? House Plan Mistakes Lucknow #Shorts",
+  "description": "Ghar ka naksha banwate waqt ye 5 galtiyan mat karna\n\nDhoop-hawa, seedhi, store-almari, upar ki manzil, bijli points. Free naksha chahiye? Comment mein NAKSHA likho. Jo ghar banane wala hai, usko bhejo.\n\nSawaal ho toh WhatsApp: 70806 66665 | Call: 63927 71476\nVoiceover: AI · AI illustration\n#GharKaNaksha #HousePlan #LucknowHome #NakshaTips #Dharalekh\n\n#Shorts",
+  "tags": [
+   "ghar ka naksha",
+   "house plan",
+   "naksha tips",
+   "Aviral Infratech",
+   "Dharalekh"
+  ],
+  "sha256": "820700479fc53c6f16ddba858ab992e3c9c531ea51290a362f0d27e17417b36c",
+  "privacy": "public",
+  "upload_after_ist": "2027-01-05T17:35",
+  "ocr_rera_reviewed": "2027-01-01: frame 033 viewed, aerial houses + \"Upar ki manzil\" caption misread, no RERA text"
  }
 ]
