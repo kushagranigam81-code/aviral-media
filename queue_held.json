@@ -636,5 +636,68 @@
    "upload_after_ist": "2027-01-07T12:35",
    "playlist": "Unit Ka Jaadu"
   }
+ },
+ {
+  "held_on": "2027-01-01",
+  "held_reason": "YouTube 2/day: slot given to a 5 baatein Short (owner card 1 Jan). Re-queue on a free YouTube day.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2027-01-01-unit-ka-jaadu-ep14-yt",
+   "file": "2027-01-01-unit-ka-jaadu-ep14.mp4",
+   "title": "मोहनलालगंज में प्लॉट कितने गज का? Plot Size Gaj Mohanlalganj Lucknow #Shorts",
+   "description": "Mohanlalganj plot ka size gaj mein\nSize bhejo: gaj, sq ft, sq m + FREE naksha\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#Mohanlalganj #Banthra #LucknowPlots #PlotInLucknow #UnitKaJaadu\n\n#Shorts #Dharalekh",
+   "tags": [
+    "Lucknow plot",
+    "gaj to sq ft",
+    "plot size",
+    "Unit Ka Jaadu"
+   ],
+   "sha256": "3f30fd06891d214648cb191a4b184247f394eec39db19009c2cfe5efd58af7e5",
+   "privacy": "public",
+   "upload_after_ist": "2027-01-05T12:35",
+   "playlist": "Unit Ka Jaadu"
+  }
+ },
+ {
+  "held_on": "2027-01-01",
+  "held_reason": "YouTube 2/day: slot given to a 5 baatein Short (owner card 1 Jan). Re-queue on a free YouTube day.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-31-unit-ka-jaadu-ep12-yt",
+   "file": "2026-12-31-unit-ka-jaadu-ep12.mp4",
+   "title": "प्लॉट, बिल्ट-अप और कारपेट एरिया में फर्क? Plot vs Built Up vs Carpet Area Lucknow #Shorts",
+   "description": "Plot area built up area carpet area difference\nKal ka jawab: 1345 sq ft. Teeno area alag!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #CarpetArea #BuiltUpArea #LucknowRealEstate #UnitKaJaadu\n\n#Shorts #Dharalekh",
+   "tags": [
+    "Lucknow plot",
+    "gaj to sq ft",
+    "plot size",
+    "Unit Ka Jaadu"
+   ],
+   "sha256": "c42624e7de57b36f72f98ae10b361d1c90d50dbc0b650a3fadb4928298237006",
+   "privacy": "public",
+   "upload_after_ist": "2027-01-08T12:35",
+   "playlist": "Unit Ka Jaadu"
+  }
+ },
+ {
+  "held_on": "2027-01-01",
+  "held_reason": "YouTube 2/day: slot given to a 5 baatein Short (owner card 1 Jan). Re-queue on a free YouTube day.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-31-unit-ka-jaadu-ep11-yt",
+   "file": "2026-12-31-unit-ka-jaadu-ep11.mp4",
+   "title": "हेक्टेयर से स्क्वायर फीट जल्दी कैसे? Hectare to Square Feet Trick Lucknow #Shorts",
+   "description": "Hectare to square feet calculator trick\nTOUGH CHALLENGE: 0.0125 ha = ? sq ft. Jawab kal!\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #HectareToSqft #Khatauni #PlotInLucknow #UnitKaJaadu\n\n#Shorts #Dharalekh",
+   "tags": [
+    "Lucknow plot",
+    "gaj to sq ft",
+    "plot size",
+    "Unit Ka Jaadu"
+   ],
+   "sha256": "71dbd8613c655abae4000bc76e1ca88d953d862a38ff6e256e839611cc5953e7",
+   "privacy": "public",
+   "upload_after_ist": "2027-01-06T12:35",
+   "playlist": "Unit Ka Jaadu"
+  }
  }
 ]
