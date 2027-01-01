@@ -615,5 +615,26 @@
    "upload_after_ist": "2027-01-01T12:35",
    "playlist": "Unit Ka Jaadu"
   }
+ },
+ {
+  "held_on": "2027-01-01",
+  "held_reason": "YouTube 2/day: 7 Jan now has both 5 baatein Shorts. Re-queue on a free YouTube day.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2026-12-29-unit-ka-jaadu-ep07-yt",
+   "file": "2026-12-29-unit-ka-jaadu-ep07.mp4",
+   "title": "टेढ़े प्लॉट का एरिया कैसे निकालें? Irregular Plot Area Lucknow #Shorts",
+   "description": "Tedha plot ka area kaise nikale\nKal ka jawab: 166.7 gaj. Tedhe plot ka average trick\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #PlotInLucknow #PlotArea #LucknowRealEstate #UnitKaJaadu\n\n#Shorts #Dharalekh",
+   "tags": [
+    "Lucknow plot",
+    "gaj to sq ft",
+    "plot size",
+    "Unit Ka Jaadu"
+   ],
+   "sha256": "d9eff87883e66346bd943d01c6b0301703f9d3d0c38091358fce149ddb230674",
+   "privacy": "public",
+   "upload_after_ist": "2027-01-07T12:35",
+   "playlist": "Unit Ka Jaadu"
+  }
  }
 ]

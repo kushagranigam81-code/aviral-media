@@ -871,22 +871,6 @@
   "ocr_rera_reviewed": "2026-12-29: frames 089/118/147/185/188 viewed, OCR noise on Hindi captions, no RERA text"
  },
  {
-  "id": "2026-12-29-unit-ka-jaadu-ep07-yt",
-  "file": "2026-12-29-unit-ka-jaadu-ep07.mp4",
-  "title": "टेढ़े प्लॉट का एरिया कैसे निकालें? Irregular Plot Area Lucknow #Shorts",
-  "description": "Tedha plot ka area kaise nikale\nKal ka jawab: 166.7 gaj. Tedhe plot ka average trick\n\nPlot ka size WhatsApp karo, hum FREE naksha bana kar bhejenge 🏡\nWhatsApp 70806 66665 | Call 63927 71476\nVoiceover: AI. Visuals: AI illustration. Sample sizes only; apne record se confirm karein.\n#LucknowPlots #PlotInLucknow #PlotArea #LucknowRealEstate #UnitKaJaadu\n\n#Shorts #Dharalekh",
-  "tags": [
-   "Lucknow plot",
-   "gaj to sq ft",
-   "plot size",
-   "Unit Ka Jaadu"
-  ],
-  "sha256": "d9eff87883e66346bd943d01c6b0301703f9d3d0c38091358fce149ddb230674",
-  "privacy": "public",
-  "upload_after_ist": "2027-01-07T12:35",
-  "playlist": "Unit Ka Jaadu"
- },
- {
   "id": "2026-12-30-unit-ka-jaadu-ep09-yt",
   "ocr_rera_reviewed": "claude 27 Dec: v3 file, OCR read sweater texture at 14 s as rera; frame viewed, no RERA text",
   "file": "2026-12-30-unit-ka-jaadu-ep09.mp4",
@@ -1082,5 +1066,37 @@
   "sha256": "6657239670bf741007742861ab045420be739e0c702ef56f3c03d001ae840142",
   "privacy": "public",
   "upload_after_ist": "2027-01-09T17:35"
+ },
+ {
+  "id": "2027-01-07-5b-r1-east-ya-north-yt",
+  "file": "2027-01-07-5b-r1-east-ya-north.mp4",
+  "title": "ईस्ट या नॉर्थ फेसिंग प्लॉट, कौन सा लें? East vs North Facing Plot Lucknow #Shorts",
+  "description": "East facing ya North facing plot? Pehle ye 5 baatein samjho\n\nSubah ki dhoop, south-west ki tez dhoop, sadak aur gate, hawa, aur family ki zaroorat. Aapka plot kis taraf hai? Comment karo, family ko bhejo.\n\nSawaal ho toh WhatsApp: 70806 66665 | Call: 63927 71476\nVoiceover: AI · AI illustration\n#EastFacingPlot #NorthFacingPlot #LucknowPlot #GharKaDesign #Dharalekh\n\n#Shorts",
+  "tags": [
+   "east facing plot",
+   "north facing plot",
+   "Lucknow plot",
+   "Aviral Infratech",
+   "Dharalekh"
+  ],
+  "sha256": "03e1cb2a47bdf84d79dd8eca70f6b5eec5305228d4d6736c7941ad9fb8aeb492",
+  "privacy": "public",
+  "upload_after_ist": "2027-01-07T12:35"
+ },
+ {
+  "id": "2027-01-08-5b-r2-neev-ki-5-baatein-yt",
+  "file": "2027-01-08-5b-r2-neev-ki-5-baatein.mp4",
+  "title": "घर की नींव कैसे मज़बूत हो? House Foundation Tips Lucknow #Shorts",
+  "description": "Ghar utna mazboot, jitni uski neev: 5 baatein\n\nMitti jaanch, engineer ki drawing, sahi sariya-concrete aur curing, DPC, aage ki manzil ka bojh. Engineer se salah zaroor lo. Jo ghar banane wala hai, usko bhejo.\n\nSawaal ho toh WhatsApp: 70806 66665 | Call: 63927 71476\nVoiceover: AI · AI illustration\n#Foundation #GharBanana #ConstructionTips #LucknowHome #Dharalekh\n\n#Shorts",
+  "tags": [
+   "foundation",
+   "neev",
+   "ghar banana",
+   "Aviral Infratech",
+   "Dharalekh"
+  ],
+  "sha256": "f8844bf3045a847ad4a1446a730c923527b2b743cce20ebfdfee78d9692d765a",
+  "privacy": "public",
+  "upload_after_ist": "2027-01-08T19:35"
  }
 ]
