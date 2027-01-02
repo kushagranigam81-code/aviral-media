@@ -667,5 +667,65 @@
   "checked_by": "claude 2 Jan: owner card 2 Jan 4:15 PM IST \"Yes, with the new cut\" (3 Jan package, captions v2 without RERA lines); OCR checked, f068 noise",
   "video": "2027-01-03-fl1-it-city-v2.mp4",
   "sha256": "5c12880b52b6fbdf46a7cefba12dfdaaab49a484ee47ba18775900ec7570c23d"
+ },
+ {
+  "id": "2027-01-04-fl-rc2-threads",
+  "type": "video",
+  "cta": false,
+  "publish_after_ist": "2027-01-04T15:15",
+  "text": "LDA ke naam par call aaya ki allotment atka hai, abhi payment karo?\n\nPhone par aaya payment link mat kholiye. Status sirf LDA ki website ya office se check kijiye. Shak ho to 1930 par report kijiye.\n\nAwaaz aur chitran: AI #Dharalekh",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 5:09 PM IST \"Approve all six days\" (4-9 Jan flagship, thread \"Launch premium daily content series\")",
+  "video": "2027-01-04-fl-rc2.mp4",
+  "sha256": "d6f976534f2c046611af31172c73aa9e72bd88350e414593eb0700c0cd89ee91"
+ },
+ {
+  "id": "2027-01-05-fl-bh1-threads",
+  "type": "video",
+  "cta": false,
+  "publish_after_ist": "2027-01-05T15:15",
+  "text": "Dono taraf padosi ki deewar ho, to ghar mein roshni kahan se aaye?\n\nAangan, seedhi ke upar skylight, unchi khidkiyan. 26 second mein dekhiye.\n\nAapke ghar mein sabse andhera kamra kaunsa hai?\n\nConcept design, AI visuals #Dharalekh",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 5:09 PM IST \"Approve all six days\" (4-9 Jan flagship, thread \"Launch premium daily content series\")",
+  "video": "2027-01-05-fl-bh1.mp4",
+  "sha256": "29feeb50a54280806b72542c54029597470adc09b4acf1a00732c7ca420e42de"
+ },
+ {
+  "id": "2027-01-06-fl-fl2-threads",
+  "type": "video",
+  "cta": false,
+  "publish_after_ist": "2027-01-06T15:15",
+  "text": "Nagram mein ghar banana hai. Naksha kaun pass karega?\n\nLDA ki seema badhane ka prastaav CM maan chuke hain. 26 Nov ki khabar tak cabinet ki manzoori baaki thi.\n\nPlot lene se pehle likhit mein poochhiye.\n\nAwaaz: AI #Dharalekh",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 5:09 PM IST \"Approve all six days\" (4-9 Jan flagship, thread \"Launch premium daily content series\")",
+  "video": "2027-01-06-fl-fl2.mp4",
+  "sha256": "b603551f80900edc2ad5ef81c62a7a8a796065fbd2bf3a6574facb910f1c7b15"
+ },
+ {
+  "id": "2027-01-07-fl-rc3-threads",
+  "type": "video",
+  "cta": false,
+  "publish_after_ist": "2027-01-07T15:15",
+  "text": "LDA ne August aur October mein 7 avaidh plotting todi.\n\nPaisa dene se pehle teen kaagaz: pass layout ki copy, bechne wale ke naam ki registry, aaj ki khatauni.\n\nTeeno mein naam aur number ek hona chahiye.\n\nAwaaz aur chitran: AI #Dharalekh",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 5:09 PM IST \"Approve all six days\" (4-9 Jan flagship, thread \"Launch premium daily content series\")",
+  "video": "2027-01-07-fl-rc3.mp4",
+  "sha256": "d1c4c342f5cbff3442668ab55cc7748e411590c550299c88bac03941f794eaa9"
+ },
+ {
+  "id": "2027-01-08-fl-bh2-threads",
+  "type": "video",
+  "cta": false,
+  "publish_after_ist": "2027-01-08T15:15",
+  "text": "20 x 40 mein parking, aangan aur teen kamre ho sakte hain.\n\nGaadi aage, seedhi aangan ke bagal mein, beech se hawa aur roshni.\n\nAapke plot ka size kya hai?\n\nConcept naksha, AI visuals #Dharalekh",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 5:09 PM IST \"Approve all six days\" (4-9 Jan flagship, thread \"Launch premium daily content series\")",
+  "video": "2027-01-08-fl-bh2.mp4",
+  "sha256": "0cd57598e743ea87c8349e72572bda2b77ed092781f7be26893dec1738ad369c"
+ },
+ {
+  "id": "2027-01-09-fl-fl3-threads",
+  "type": "video",
+  "cta": false,
+  "publish_after_ist": "2027-01-09T15:15",
+  "text": "Kisan Path ke kinare service lane. Ban gayi? Abhi nahi.\n\nSeptember 2026 ki khabar tak yeh prastaav hai. Manzoori, paisa aur kaam baaki.\n\nKoi service lane dikha kar plot dikhaye, to manzoori ki tareekh poochhiye.\n\nAwaaz: AI #Dharalekh",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 5:09 PM IST \"Approve all six days\" (4-9 Jan flagship, thread \"Launch premium daily content series\")",
+  "video": "2027-01-09-fl-fl3.mp4",
+  "sha256": "0c10f211f455019b5c52036f30b1d524ac848a3e5ff8517ba88cb11bf924413e"
  }
 ]
