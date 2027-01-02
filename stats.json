@@ -150,8 +150,8 @@
  "ig_posts": [
   {
    "id": "17982697409935672",
-   "comments_count": 1,
-   "like_count": 6,
+   "comments_count": 5,
+   "like_count": 8,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhsVcFtgyga/",
    "timestamp": "2027-01-02T12:05:46+0000"
@@ -159,7 +159,7 @@
   {
    "id": "18114943559252636",
    "comments_count": 1,
-   "like_count": 2,
+   "like_count": 3,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dhp-NkuB99u/",
    "timestamp": "2027-01-01T14:03:43+0000"
@@ -167,7 +167,7 @@
   {
    "id": "18122525222588616",
    "comments_count": 1,
-   "like_count": 2,
+   "like_count": 3,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dhpwh2IRUEi/",
    "timestamp": "2027-01-01T12:05:18+0000"
@@ -175,7 +175,7 @@
   {
    "id": "17953417158364729",
    "comments_count": 0,
-   "like_count": 0,
+   "like_count": 1,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhpOKPShW4b/",
    "timestamp": "2027-01-01T07:04:00+0000"
@@ -183,7 +183,7 @@
   {
    "id": "18126090752074954",
    "comments_count": 1,
-   "like_count": 2,
+   "like_count": 3,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhpD6K0Bhow/",
    "timestamp": "2027-01-01T05:35:16+0000"
@@ -191,7 +191,7 @@
   {
    "id": "18210259426331479",
    "comments_count": 0,
-   "like_count": 1,
+   "like_count": 2,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhnZZ55INao/",
    "timestamp": "2026-12-31T14:03:36+0000"
@@ -199,7 +199,7 @@
   {
    "id": "18008127066040794",
    "comments_count": 1,
-   "like_count": 33,
+   "like_count": 34,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhnLnj_B8mZ/",
    "timestamp": "2026-12-31T12:03:18+0000"
@@ -207,7 +207,7 @@
   {
    "id": "18030971129926639",
    "comments_count": 0,
-   "like_count": 4,
+   "like_count": 5,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dhm6cu0gJA3/",
    "timestamp": "2026-12-31T09:33:54+0000"
@@ -215,7 +215,7 @@
   {
    "id": "18421980529093626",
    "comments_count": 0,
-   "like_count": 2,
+   "like_count": 3,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhmpQ6cTyYg/",
    "timestamp": "2026-12-31T07:02:56+0000"
@@ -223,7 +223,7 @@
   {
    "id": "17951002011124953",
    "comments_count": 0,
-   "like_count": 11,
+   "like_count": 12,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dhk0i4xBMnE/",
    "timestamp": "2026-12-30T14:03:01+0000"
@@ -231,7 +231,7 @@
   {
    "id": "18146807476715383",
    "comments_count": 1,
-   "like_count": 20,
+   "like_count": 21,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dhkn3nMBbcl/",
    "timestamp": "2026-12-30T12:12:28+0000"
@@ -239,7 +239,7 @@
   {
    "id": "18065123714560227",
    "comments_count": 0,
-   "like_count": 4,
+   "like_count": 5,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhkEe9sqJU8/",
    "timestamp": "2026-12-30T07:03:23+0000"
@@ -257,5 +257,5 @@
   "media_count": 82,
   "username": "aviral.infratech"
  },
- "updated": "2027-01-02T18:14+05:30"
+ "updated": "2027-01-02T19:03+05:30"
 }
