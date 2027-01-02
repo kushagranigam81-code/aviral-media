@@ -721,5 +721,27 @@
    "upload_after_ist": "2027-01-05T17:35",
    "playlist": "Unit Ka Jaadu"
   }
+ },
+ {
+  "held_on": "2027-01-02",
+  "held_reason": "YouTube 3 Jan 5:35 PM slot given to Future Lucknow IT City video (owner card 2 Jan 4:15 PM IST). Hold, do not delete; re-slot later.",
+  "from": "queue_youtube.json",
+  "item": {
+   "id": "2027-01-03-5b-r2-plot-ke-bahar-yt",
+   "file": "2027-01-03-5b-r2-plot-ke-bahar.mp4",
+   "title": "प्लॉट के बाहर क्या देखें? Plot Buying Tips Road Master Plan Lucknow #Shorts",
+   "description": "Plot ke bahar ki ye 5 cheezein dekhe bina sauda mat karo\n\nRaasta, high tension taar, barish ka paani, master plan, boundary. Aap sabse pehle kya dekhte ho? Family mein jo plot dekh raha hai, usko bhejo.\n\nSawaal ho toh WhatsApp: 70806 66665 | Call: 63927 71476\nVoiceover: AI · AI illustration\n#LucknowPlot #PlotBuyingTips #LucknowRealEstate #MasterPlan #Dharalekh\n\n#Shorts",
+   "tags": [
+    "plot buying tips",
+    "master plan",
+    "Lucknow plot",
+    "Aviral Infratech",
+    "Dharalekh"
+   ],
+   "sha256": "6abcc6e38faa52c45c91f4e6c063bc241f3d663e4f96642674b6591f2c58315b",
+   "privacy": "public",
+   "upload_after_ist": "2027-01-03T17:35",
+   "ocr_rera_reviewed": "2027-01-01: frame 057 viewed, end card + \"AI illustration\" tag misread, no RERA text"
+  }
  }
 ]

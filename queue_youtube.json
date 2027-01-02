@@ -888,23 +888,6 @@
   "ocr_rera_reviewed": "2027-01-01: frame 040 viewed, \"Bhar-mukt praman patra\" caption misread, no RERA text"
  },
  {
-  "id": "2027-01-03-5b-r2-plot-ke-bahar-yt",
-  "file": "2027-01-03-5b-r2-plot-ke-bahar.mp4",
-  "title": "प्लॉट के बाहर क्या देखें? Plot Buying Tips Road Master Plan Lucknow #Shorts",
-  "description": "Plot ke bahar ki ye 5 cheezein dekhe bina sauda mat karo\n\nRaasta, high tension taar, barish ka paani, master plan, boundary. Aap sabse pehle kya dekhte ho? Family mein jo plot dekh raha hai, usko bhejo.\n\nSawaal ho toh WhatsApp: 70806 66665 | Call: 63927 71476\nVoiceover: AI · AI illustration\n#LucknowPlot #PlotBuyingTips #LucknowRealEstate #MasterPlan #Dharalekh\n\n#Shorts",
-  "tags": [
-   "plot buying tips",
-   "master plan",
-   "Lucknow plot",
-   "Aviral Infratech",
-   "Dharalekh"
-  ],
-  "sha256": "6abcc6e38faa52c45c91f4e6c063bc241f3d663e4f96642674b6591f2c58315b",
-  "privacy": "public",
-  "upload_after_ist": "2027-01-03T17:35",
-  "ocr_rera_reviewed": "2027-01-01: frame 057 viewed, end card + \"AI illustration\" tag misread, no RERA text"
- },
- {
   "id": "2027-01-04-5b-r1-site-visit-yt",
   "file": "2027-01-04-5b-r1-site-visit.mp4",
   "title": "साइट विज़िट पर क्या चेक करें? Plot Site Visit Checklist Lucknow #Shorts",
@@ -1102,5 +1085,45 @@
   "privacy": "public",
   "upload_after_ist": "2027-01-05T17:35",
   "ocr_rera_reviewed": "2027-01-01: frame 033 viewed, aerial houses + \"Upar ki manzil\" caption misread, no RERA text"
+ },
+ {
+  "id": "2027-01-03-fl1-it-city-yt",
+  "file": "2027-01-03-fl1-it-city-v2.mp4",
+  "title": "Lucknow IT City 2027: kitna kaam hua, kya baaki hai? लखनऊ IT City #Shorts",
+  "description": "लखनऊ में 2,800 एकड़ का नया शहर: कितना काम हुआ, क्या बाकी है?\n\nBAN CHUKA: Kisan Path outer ring road, 104 km, udghatan 11 March 2024 (Knocksense)\nCHAL RAHA: LDA IT City. Zameen jutana aur zameen par kaam, dono jaari. 2,858 mein se 1,900 acre se zyada zameen jud chuki hai (Amar Ujala, 29 Dec 2026). Zameen par kaam June 2025 mein shuru hua (Amar Ujala, 3 June 2025).\nABHI BAAKI: Poora shehar. Plan mein lagbhag 5,000 ghar ke plot, industry aur offices hain. Plot abhi sirf zameen dene walon ko mile hain (Amar Ujala, 5 Aug 2026). Aam public ka registration khula nahi (Amar Ujala, 10 Dec 2026).\n\nKisi bhi seller se poochhiye: bana hai, ban raha hai, ya sirf plan hai?\n\nIT City LDA ki yojana hai, Aviral ka project nahi.\n\nAwaaz AI se bani hai. Map samjhane ke liye hai, ilaaka andaazan. Map © OpenStreetMap contributors.\n\nAviral Infratech, Lucknow | 63927 71476 | aviralinfratech.com\n\n#Lucknow #KisanPath #LucknowITCity #Dharalekh",
+  "tags": [
+   "Lucknow IT City",
+   "Kisan Path",
+   "Lucknow",
+   "Aviral Infratech",
+   "Dharalekh"
+  ],
+  "sha256": "5c12880b52b6fbdf46a7cefba12dfdaaab49a484ee47ba18775900ec7570c23d",
+  "privacy": "public",
+  "upload_after_ist": "2027-01-03T15:05",
+  "thumbnail": "2027-01-03-fl1-it-city-cover.jpg",
+  "thumbnail_sha256": "fc5d9898470e288cc81da5e00fd0196e3cfe002d1067fe3b1d04523c6e1ff3b6",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 4:15 PM IST \"Yes, with the new cut\" (3 Jan package, captions v2 without RERA lines); OCR checked, f068 noise",
+  "ocr_rera_reviewed": "2027-01-02: v2 cut, only frame 068 hit (OCR noise \"tarelfsuarerak\"), viewed: no RERA on screen"
+ },
+ {
+  "id": "2027-01-10-rc1-4-biswa-9-biswa-yt",
+  "file": "2027-01-03-rc1-4-biswa-9-biswa.mp4",
+  "title": "बैनामा में 4 बिस्वा की जगह 9 बिस्वा? Bainama Draft Check Before Registry Lucknow #Shorts",
+  "description": "Sign karne se ek din pehle bainama ka draft maangiye aur ye 5 cheezein khud padhiye:\n\n1. Dono paksh ke naam\n2. Gata / khasra number\n3. Rakba: ankon mein bhi, shabdon mein bhi\n4. Chaaron taraf ki chauhaddi\n5. Kitna paisa, kab aur kaise diya\n\nJo likha hai aur jo tay hua tha, alag ho to sign se pehle poochiye. Zarurat ho to apne vakil se jaanch karayein.\n\nSave kijiye, registry wale din kaam aayega.\n\nAI illustration, awaaz AI se. Aam jaankari, kanooni salah nahi.\n\nCall 63927 71476 | WhatsApp 70806 66665\n\n#Bainama #Registry #LucknowPlot #PropertyTips #Dharalekh",
+  "tags": [
+   "bainama",
+   "registry",
+   "Lucknow plot",
+   "Aviral Infratech",
+   "Dharalekh"
+  ],
+  "sha256": "ff71d9524242e733812755549917e6f3e10b85b2a31c44b1069159fe8b752caa",
+  "privacy": "public",
+  "upload_after_ist": "2027-01-10T12:35",
+  "thumbnail": "2027-01-03-rc1-4-biswa-cover.jpg",
+  "thumbnail_sha256": "2016266575d47cd2829b5177cd8838fd8157590163695d18895fd7579e399167",
+  "checked_by": "claude 2 Jan: owner card 2 Jan 4:15 PM IST \"Yes, with the new cut\" (3 Jan package, captions v2 without RERA lines); OCR checked, f068 noise",
+  "ocr_rera_reviewed": "2027-01-02: only frame 030 hit (blurred receipt text, OCR noise), viewed: no RERA on screen"
  }
 ]
