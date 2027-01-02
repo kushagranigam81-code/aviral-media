@@ -663,10 +663,10 @@
   "type": "video",
   "cta": false,
   "publish_after_ist": "2027-01-03T15:15",
-  "text": "Bana hai, ban raha hai, ya abhi baaki? Lucknow se misaal:\n\n✅ Bana: Kisan Path ring road, 104 km (udghatan Mar 2024)\n🚧 Chal raha: LDA IT City. Zameen jutana aur zameen par kaam, dono. 2,858 me se 1,900+ acre judi (29 Dec report)\n📝 Baaki: poora shehar. Plot abhi sirf zameen dene walon ko mile, aam public ka registration nahi khula (10 Dec report)\n\nSeller se poochiye: jo dikha rahe ho, wo in teeno me se kya hai?\n\nAap kis project ka status check karwana chahenge?\n\n#Dharalekh",
+  "text": "Bana hai, ban raha hai, ya abhi baaki? Lucknow se misaal:\n\n✅ Bana: Kisan Path ring road, 104 km (Mar 2024), IT City se alag\n🚧 Chal raha: LDA IT City. Zameen jutana aur zameen par kaam, dono. 2,858 me se 1,900+ acre judi (29 Dec report)\n📝 Baaki: poora shehar. Plot abhi sirf zameen dene walon ko mile, aam public ka registration nahi khula (10 Dec report)\n\nSeller se poochiye: jo dikha rahe ho, wo in teeno me se kya hai?\n\nAap kis project ka status check karwana chahenge?\n\n#Dharalekh",
   "checked_by": "claude 2 Jan: owner card 2 Jan 4:15 PM IST \"Yes, with the new cut\" (3 Jan package, captions v2 without RERA lines); OCR checked, f068 noise",
-  "video": "2027-01-03-fl1-it-city-v2.mp4",
-  "sha256": "5c12880b52b6fbdf46a7cefba12dfdaaab49a484ee47ba18775900ec7570c23d"
+  "video": "2027-01-03-fl1-it-city-v3.mp4",
+  "sha256": "fe29c29f135242fdf42d1a8d643a5b0e90621ed9feed99edbf1c759626fe2fbe"
  },
  {
   "id": "2027-01-04-fl-rc2-threads",
